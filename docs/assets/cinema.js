@@ -746,7 +746,12 @@ function selectMedia(item, opts){
   updateDetailWatchedButton();
   updateCinemaMiniTitle();
 
-  if(opts.server && opts.server >= 1 && opts.server <= 4 && !item.isKdorama){
+  if(opts.lang && (opts.lang === 'latino' || opts.lang === 'subtitulado' || opts.lang === 'castellano')){
+    activeLang = opts.lang;
+    syncLanguageButtonHighlight();
+  }
+
+  if(opts.server && opts.server >= 1 && opts.server <= 4){
     activeServer = opts.server;
     syncServerButtonHighlight();
   }
@@ -827,13 +832,14 @@ function selectMedia(item, opts){
 
   if(isKdrama){
     item.isKdorama = true;
-    activeServer = 1;
-    document.querySelectorAll('.server-btn').forEach(function(b){ b.classList.remove('active'); });
-    var b1 = document.getElementById('btnServer1');
-    if(b1) b1.classList.add('active');
+    if(!opts.server){
+      activeServer = 1;
+      syncServerButtonHighlight();
+    }
   }
 
   updateServerButtonLabels();
+  saveLastActiveSession(item, currentSeason, currentEpisode);
 
   // Asynchronously resolve IMDb ID if not already present (needed by PlayLatin & Embed69)
   if(!item.imdbId && item.tmdbId){
@@ -1132,11 +1138,20 @@ function onSeasonChange(val){
   loadVideoSource();
 }
 
+function syncLanguageButtonHighlight(){
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+  var targetId = activeLang === 'subtitulado' ? 'btnLangSub' : (activeLang === 'castellano' ? 'btnLangCastellano' : 'btnLangLatino');
+  var btn = document.getElementById(targetId);
+  if(btn) btn.classList.add('active');
+}
+
 function switchLanguage(lang, btn){
   activeLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
   if(btn) btn.classList.add('active');
+  else syncLanguageButtonHighlight();
   updateServerButtonLabels();
+  if(currentItem) saveLastActiveSession(currentItem, currentSeason, currentEpisode);
   loadVideoSource();
   var langLabel = lang === 'latino' ? 'Español Latino' : lang === 'castellano' ? 'Español Castellano' : 'Inglés Subtitulado ES';
   showCinemaToast('🎧 Preferencia: ' + langLabel + ' · También puedes cambiar pista en ⚙️ del reproductor.', 'info');
@@ -1224,6 +1239,8 @@ function loadVideoSource(){
   var tmdbId = currentItem.tmdbId;
   var playLatinId = currentItem.imdbId || currentItem.tmdbId;
   var subLangParam = '&sub_lang=es';
+  var resumeSec = getResumeSecondsForItem(currentItem, currentSeason, currentEpisode);
+  var startAtParam = (resumeSec >= 15) ? ('&startAt=' + Math.floor(resumeSec)) : '';
 
   var isKdrama = currentItem.isKdorama || currentItem.originalLanguage === 'ko' || (currentItem.genres && currentItem.genres.indexOf('kdoramas') !== -1) || (currentItem.originCountry && currentItem.originCountry.indexOf('KR') !== -1);
 
@@ -1235,12 +1252,12 @@ function loadVideoSource(){
           : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
       } else if(activeServer === 2){
         url = isTv
-          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
-          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
+          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam
+          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam;
       } else if(activeServer === 3){
         url = isTv
-          ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e'
-          : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e';
+          ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e' + startAtParam
+          : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e' + startAtParam;
       } else {
         url = isTv
           ? 'https://player.smashystream.com/tv/' + tmdbId + '?s=' + currentSeason + '&e=' + currentEpisode
@@ -1273,26 +1290,26 @@ function loadVideoSource(){
       } else {
         // Servidor 4: VidLink Pro 4K (Multi-Audio / Sub ES)
         url = isTv
-          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
-          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
+          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam
+          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam;
       }
     }
   } else {
     if(activeServer === 1){
-      // Servidor 1: VidLink Pro 4K (Verificado 200 OK)
+      // Servidor 1: VidLink Pro 4K (Verificado 200 OK · Soporta ?startAt)
       url = isTv
-        ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
-        : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
+        ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam
+        : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam;
     } else if(activeServer === 2){
       // Servidor 2: VidSrc PM (Verificado 200 OK)
       url = isTv
         ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es'
         : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
     } else if(activeServer === 3){
-      // Servidor 3: VidFast Pro 4K (Verificado 200 OK)
+      // Servidor 3: VidFast Pro 4K (Verificado 200 OK · Soporta ?startAt)
       url = isTv
-        ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e'
-        : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e';
+        ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e' + startAtParam
+        : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e' + startAtParam;
     } else {
       // Servidor 4: PlayLatin Español Latino / VidSrc Global Sub
       if(activeLang === 'subtitulado'){
@@ -1353,6 +1370,7 @@ function switchServer(serverNum, btn){
   else syncServerButtonHighlight();
   if(currentItem){
     saveToHistory(currentItem, currentSeason, currentEpisode);
+    saveLastActiveSession(currentItem, currentSeason, currentEpisode);
   }
   loadVideoSource();
 }
@@ -2561,8 +2579,10 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   syncServerButtonHighlight();
+  syncLanguageButtonHighlight();
   initHeroSwipe();
   initCinemaMiniPlayer();
+  initNetflixContinuity();
 
   activeItemsList = catalog.slice();
   renderCatalog(activeItemsList, false);
@@ -2579,7 +2599,38 @@ document.addEventListener('DOMContentLoaded', function(){
   if(deepId && /^\d+$/.test(deepId)){
     bootFromDeepLink(parseInt(deepId, 10), deepType === 'tv' ? 'tv' : 'movie', deepSeason, deepEp);
   } else {
-    selectMedia(catalog[0], { recordHistory: false, scroll: false });
+    // Netflix-style automatic continuity: restore exact last watched movie/episode, server, language & minute
+    var lastSess = getLastActiveSession();
+    if(!lastSess){
+      var savedHist = getHistory();
+      if(savedHist.length > 0 && savedHist[0] && savedHist[0].item){
+        lastSess = {
+          item: savedHist[0].item,
+          season: savedHist[0].season || 1,
+          episode: savedHist[0].episode || 1,
+          server: savedHist[0].server || activeServer,
+          lang: savedHist[0].lang || activeLang
+        };
+      }
+    }
+    if(lastSess && lastSess.item){
+      selectMedia(lastSess.item, {
+        season: lastSess.season || 1,
+        episode: lastSess.episode || 1,
+        server: lastSess.server || activeServer,
+        lang: lastSess.lang || activeLang,
+        recordHistory: false,
+        scroll: false
+      });
+      var resumeAt = getResumeSecondsForItem(lastSess.item, lastSess.season || 1, lastSess.episode || 1);
+      var epTag = lastSess.item.type === 'tv' ? (' · T' + (lastSess.season || 1) + ' E' + (lastSess.episode || 1)) : '';
+      var timeTag = (resumeAt >= 15) ? (' en ' + formatTimeClock(resumeAt)) : '';
+      setTimeout(function(){
+        showCinemaToast('▶ Reanudando: ' + lastSess.item.title + epTag + timeTag, 'info');
+      }, 450);
+    } else {
+      selectMedia(catalog[0], { recordHistory: false, scroll: false });
+    }
   }
 
   if(initCat === 'favs' || initCat === 'favorites'){
@@ -2901,24 +2952,32 @@ function getHistory(){
 
 function saveToHistory(item, season, episode){
   if(!item) return;
+  var s = season || 1;
+  var e = episode || 1;
   var history = getHistory();
   // Remove existing entry for same item
   history = history.filter(function(h){
     return h.item.id !== item.id && (!h.item.tmdbId || h.item.tmdbId !== item.tmdbId);
   });
+  var prog = getPlaybackProgress(item, s, e);
   // Add new to front
   history.unshift({
     item: item,
-    season: season || 1,
-    episode: episode || 1,
+    season: s,
+    episode: e,
     server: activeServer || 1,
+    lang: activeLang || 'latino',
+    watched: prog ? prog.watched : 0,
+    duration: prog ? prog.duration : 0,
+    pct: prog ? prog.pct : 0,
     timestamp: Date.now()
   });
   // Keep last 10
   if(history.length > 10) history = history.slice(0, 10);
   try {
     localStorage.setItem('duartecinema_history', JSON.stringify(history));
-  } catch(e) {}
+  } catch(err) {}
+  saveLastActiveSession(item, s, e);
   renderContinueWatching();
 }
 
@@ -2945,6 +3004,7 @@ function renderContinueWatching(){
         season: h.season || 1,
         episode: h.episode || 1,
         server: h.server || activeServer,
+        lang: h.lang || activeLang,
         recordHistory: true,
         scroll: true
       });
@@ -2953,19 +3013,30 @@ function renderContinueWatching(){
       if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); card.click(); }
     };
 
+    var prog = getPlaybackProgress(h.item, h.season || 1, h.episode || 1);
+    var pct = prog ? prog.pct : (h.pct || 0);
+    var watchedSec = prog ? prog.watched : (h.watched || 0);
+    var durationSec = prog ? prog.duration : (h.duration || 0);
     var badgeText = h.item.type === 'tv' ? ('T' + h.season + ': Cap ' + h.episode) : 'Película';
+    var timeSub = (watchedSec >= 15)
+      ? ('▶ ' + formatTimeClock(watchedSec) + (durationSec > 0 ? (' / ' + formatTimeClock(durationSec)) : ''))
+      : 'Continuar';
+    var progressBarHtml = pct > 0
+      ? '<div class="cw-progress-track"><div class="cw-progress-fill" style="width:' + Math.min(100, Math.max(3, pct)) + '%;"></div></div>'
+      : '';
     var safeHTitle = escapeHtml(h.item.title);
 
     card.innerHTML = `
       <div class="shelf-card-img-wrap">
         <img class="shelf-card-img" src="${escapeHtml(h.item.poster || 'assets/brand_avatar.jpg')}" alt="${safeHTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/brand_avatar.jpg';">
         <button type="button" class="history-remove-btn" title="Quitar de Continuar Viendo">✕</button>
-        <span style="position:absolute;bottom:6px;left:6px;background:rgba(244,63,94,0.9);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;">▶ ${escapeHtml(badgeText)}</span>
+        <span style="position:absolute;bottom:${pct > 0 ? '10px' : '6px'};left:6px;background:rgba(244,63,94,0.92);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;">▶ ${escapeHtml(badgeText)}</span>
+        ${progressBarHtml}
       </div>
       <div class="shelf-card-info">
         <div class="shelf-card-title">${safeHTitle}</div>
         <div class="shelf-card-sub">
-          <span style="color:#34d399;">Continuar</span>
+          <span style="color:#34d399;font-weight:700;">${escapeHtml(timeSub)}</span>
           <span>⭐ ${escapeHtml(h.item.rating)}</span>
         </div>
       </div>
@@ -3366,7 +3437,10 @@ function clearWatchHistory(){
   var history = getHistory();
   if(history.length === 0) return;
   if(confirm('¿Deseas borrar todo tu historial de "Continuar Viendo"?')){
-    try { localStorage.removeItem('duartecinema_history'); } catch(e){}
+    try {
+      localStorage.removeItem('duartecinema_history');
+      localStorage.removeItem('duartecinema_last_session');
+    } catch(e){}
     renderContinueWatching();
     showCinemaToast('🧹 Historial de reproducción limpiado.', 'info');
   }
@@ -3863,6 +3937,8 @@ function buildBackupPayload(){
     favorites: getFavorites(),
     history: getHistory(),
     watched: getWatchedData(),
+    progress: getPlaybackProgressMap(),
+    lastSession: getLastActiveSession(),
     recentSearches: getRecentSearches()
   };
 }
@@ -3916,6 +3992,20 @@ function applyImportedBackup(rawText){
     }
     if(data.watched && typeof data.watched === 'object'){
       mergeWatchedData(data.watched);
+    }
+    if(data.progress && typeof data.progress === 'object'){
+      var curProg = getPlaybackProgressMap();
+      Object.keys(data.progress).forEach(function(k){
+        var incoming = data.progress[k];
+        if(incoming && typeof incoming === 'object' && (!curProg[k] || (incoming.updatedAt || 0) > (curProg[k].updatedAt || 0))){
+          curProg[k] = incoming;
+        }
+      });
+      try { localStorage.setItem('duartecinema_progress', JSON.stringify(curProg)); } catch(e){}
+      renderContinueWatching();
+    }
+    if(data.lastSession && data.lastSession.item){
+      try { localStorage.setItem('duartecinema_last_session', JSON.stringify(data.lastSession)); } catch(e){}
     }
     if(Array.isArray(data.recentSearches)){
       localStorage.setItem('duartecinema_recent_searches', JSON.stringify(data.recentSearches.slice(0, 6)));
@@ -4490,3 +4580,224 @@ window.addEventListener('resize', function(){
   var ecoMenu = document.getElementById('ecoDropdownMenu');
   if(ecoMenu && ecoMenu.style.display !== 'none') positionEcoDropdown();
 });
+
+
+// ==========================================
+// NETFLIX-STYLE AUTOMATIC CONTINUITY ENGINE (v3.4)
+// Zero manual buttons: auto-captures exact timestamps via postMessage
+// + auto-saves active session (movie/episode/server/lang) on exit/reopen
+// ==========================================
+var _lastProgressWriteAt = 0;
+
+function getProgressKey(item, season, episode){
+  if(!item) return '';
+  var baseId = item.tmdbId || item.id;
+  if(!baseId) return '';
+  if(item.type === 'tv'){
+    return 'tv_' + baseId + '_s' + (season || 1) + '_e' + (episode || 1);
+  }
+  return 'movie_' + baseId;
+}
+
+function getPlaybackProgressMap(){
+  try {
+    var raw = JSON.parse(localStorage.getItem('duartecinema_progress') || '{}');
+    return (raw && typeof raw === 'object') ? raw : {};
+  } catch(e){
+    return {};
+  }
+}
+
+function getPlaybackProgress(item, season, episode){
+  var key = getProgressKey(item, season, episode);
+  if(!key) return null;
+  var map = getPlaybackProgressMap();
+  return map[key] || null;
+}
+
+function getResumeSecondsForItem(item, season, episode){
+  var prog = getPlaybackProgress(item, season, episode);
+  if(!prog || !prog.watched || prog.watched < 15) return 0;
+  // If user already reached >= 92% (end credits), start fresh next time
+  if(prog.pct && prog.pct >= 92) return 0;
+  return Math.floor(prog.watched);
+}
+
+function formatTimeClock(sec){
+  var total = Math.max(0, Math.floor(Number(sec) || 0));
+  var h = Math.floor(total / 3600);
+  var m = Math.floor((total % 3600) / 60);
+  var s = total % 60;
+  var mm = (h > 0 && m < 10) ? ('0' + m) : String(m);
+  var ss = s < 10 ? ('0' + s) : String(s);
+  return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+}
+
+function saveLastActiveSession(item, season, episode){
+  if(!item) return;
+  try {
+    localStorage.setItem('duartecinema_last_session', JSON.stringify({
+      item: item,
+      season: season || 1,
+      episode: episode || 1,
+      server: activeServer || 1,
+      lang: activeLang || 'latino',
+      updatedAt: Date.now()
+    }));
+  } catch(e){}
+}
+
+function getLastActiveSession(){
+  try {
+    var raw = JSON.parse(localStorage.getItem('duartecinema_last_session') || 'null');
+    if(raw && raw.item && (raw.item.tmdbId || raw.item.id)) return raw;
+    return null;
+  } catch(e){
+    return null;
+  }
+}
+
+function savePlaybackProgress(item, season, episode, watchedSec, durationSec, forceNow){
+  if(!item) return;
+  var w = Number(watchedSec) || 0;
+  var d = Number(durationSec) || 0;
+  if(w < 5) return;
+
+  var now = Date.now();
+  if(!forceNow && (now - _lastProgressWriteAt) < 3500) return;
+  _lastProgressWriteAt = now;
+
+  var key = getProgressKey(item, season, episode);
+  if(!key) return;
+  var pct = (d > 30) ? Math.min(100, Math.round((w / d) * 100)) : 0;
+
+  var map = getPlaybackProgressMap();
+  map[key] = {
+    watched: Math.floor(w),
+    duration: Math.floor(d),
+    pct: pct,
+    updatedAt: now
+  };
+
+  // Prune oldest entries if > 120 items stored
+  var keys = Object.keys(map);
+  if(keys.length > 120){
+    keys.sort(function(a, b){ return (map[a].updatedAt || 0) - (map[b].updatedAt || 0); });
+    keys.slice(0, keys.length - 120).forEach(function(oldK){ delete map[oldK]; });
+  }
+  try { localStorage.setItem('duartecinema_progress', JSON.stringify(map)); } catch(e){}
+
+  // Sync progress into Continue Watching history card & auto-mark watched at >= 90%
+  var hist = getHistory();
+  var updatedHist = false;
+  for(var i = 0; i < hist.length; i++){
+    var h = hist[i];
+    if(h && h.item && (h.item.id === item.id || (h.item.tmdbId && item.tmdbId && String(h.item.tmdbId) === String(item.tmdbId)))){
+      h.season = season || h.season || 1;
+      h.episode = episode || h.episode || 1;
+      h.server = activeServer || h.server || 1;
+      h.lang = activeLang || h.lang || 'latino';
+      h.watched = Math.floor(w);
+      h.duration = Math.floor(d);
+      h.pct = pct;
+      h.timestamp = now;
+      updatedHist = true;
+      break;
+    }
+  }
+  if(updatedHist){
+    try { localStorage.setItem('duartecinema_history', JSON.stringify(hist)); } catch(e){}
+    renderContinueWatching();
+  }
+
+  // Auto-mark watched in Watched Tracker when >= 90% completed
+  if(pct >= 90 && item.tmdbId){
+    if(item.type === 'tv'){
+      if(!isEpisodeWatched(item.tmdbId, season || 1, episode || 1)){
+        markEpisodeWatched(item.tmdbId, season || 1, episode || 1, true);
+        renderEpisodePills(season || 1);
+      }
+    } else if(!isMovieWatched(item.tmdbId)){
+      var wData = getWatchedData();
+      wData.movies[String(item.tmdbId)] = now;
+      saveWatchedData(wData);
+      updateDetailWatchedButton();
+    }
+  }
+}
+
+function handlePlayerProgressMessage(ev){
+  if(!currentItem || !ev || !ev.data) return;
+  var origin = String(ev.origin || '').toLowerCase();
+  var trusted = origin.indexOf('vidlink.pro') !== -1 ||
+                origin.indexOf('vidfast.pro') !== -1 ||
+                origin.indexOf('vidsrc.') !== -1 ||
+                origin.indexOf('playlatinsrc.co') !== -1 ||
+                origin.indexOf('embed69.org') !== -1 ||
+                origin.indexOf('smashystream.com') !== -1 ||
+                origin === window.location.origin;
+  if(!trusted) return;
+
+  var payload = ev.data;
+  if(typeof payload === 'string'){
+    if(payload.charAt(0) !== '{') return;
+    try { payload = JSON.parse(payload); } catch(e){ return; }
+  }
+  if(!payload || typeof payload !== 'object') return;
+
+  // 1) VidLink Pro 4K format: { type: 'MEDIA_DATA', data: { [tmdbId]: { progress: { watched, duration }, show_progress: ... } } }
+  if(payload.type === 'MEDIA_DATA' && payload.data && typeof payload.data === 'object'){
+    var entry = payload.data[String(currentItem.tmdbId)] || payload.data[currentItem.tmdbId];
+    if(!entry){
+      var firstKey = Object.keys(payload.data)[0];
+      if(firstKey) entry = payload.data[firstKey];
+    }
+    if(entry && typeof entry === 'object'){
+      var s = entry.last_season_watched ? (parseInt(entry.last_season_watched, 10) || currentSeason) : currentSeason;
+      var e = entry.last_episode_watched ? (parseInt(entry.last_episode_watched, 10) || currentEpisode) : currentEpisode;
+      var pObj = entry.progress;
+      if(currentItem.type === 'tv' && entry.show_progress){
+        var spKey = 's' + s + 'e' + e;
+        if(entry.show_progress[spKey] && entry.show_progress[spKey].progress){
+          pObj = entry.show_progress[spKey].progress;
+        }
+      }
+      if(pObj && typeof pObj.watched === 'number'){
+        savePlaybackProgress(currentItem, s, e, pObj.watched, pObj.duration || 0, false);
+        saveLastActiveSession(currentItem, s, e);
+      }
+    }
+    return;
+  }
+
+  // 2) VidFast Pro / VidSrc / standard PLAYER_EVENT format
+  var evData = (payload.type === 'PLAYER_EVENT' && payload.data && typeof payload.data === 'object') ? payload.data : payload;
+  var curTime = (typeof evData.currentTime === 'number') ? evData.currentTime
+              : (typeof evData.watched === 'number') ? evData.watched
+              : (typeof evData.time === 'number') ? evData.time
+              : (typeof evData.position === 'number') ? evData.position : null;
+  var dur = (typeof evData.duration === 'number') ? evData.duration : 0;
+
+  if(curTime !== null && curTime >= 5){
+    var evName = String(evData.event || payload.event || '').toLowerCase();
+    var force = (evName === 'pause' || evName === 'seeked' || evName === 'ended');
+    var evSeason = evData.season ? (parseInt(evData.season, 10) || currentSeason) : currentSeason;
+    var evEp = evData.episode ? (parseInt(evData.episode, 10) || currentEpisode) : currentEpisode;
+    savePlaybackProgress(currentItem, evSeason, evEp, curTime, dur, force);
+    saveLastActiveSession(currentItem, evSeason, evEp);
+  }
+}
+
+function initNetflixContinuity(){
+  window.addEventListener('message', handlePlayerProgressMessage);
+  var flushSession = function(){
+    if(currentItem){
+      saveLastActiveSession(currentItem, currentSeason, currentEpisode);
+    }
+  };
+  window.addEventListener('pagehide', flushSession);
+  window.addEventListener('beforeunload', flushSession);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden') flushSession();
+  });
+}

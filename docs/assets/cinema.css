@@ -2389,3 +2389,22 @@ header.cinema-navbar .nav-btn {
     bottom: 74px !important;
   }
 }
+
+
+/* Netflix-Style Red Playback Progress Bar on Continue Watching Cards */
+.cw-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: 4;
+  overflow: hidden;
+}
+.cw-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e50914 0%, #f43f5e 100%);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.85);
+  transition: width 0.3s ease;
+}
