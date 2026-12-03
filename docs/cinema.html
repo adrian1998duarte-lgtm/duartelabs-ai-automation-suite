@@ -66,38 +66,83 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/cinema.css?v=3.1">
+<link rel="stylesheet" href="assets/cinema.css?v=3.2.2">
 </head>
 <body>
 
 <div class="wrap">
-  <!-- Header -->
-  <header>
-    <a href="index.html" class="brand">
-      <img src="assets/brand_avatar.jpg" alt="DuarteLabs Avatar">
-      <div>Duarte<span>Cinema</span> <span style="font-size:11px;background:rgba(244,63,94,0.18);color:#f43f5e;border:1px solid rgba(244,63,94,0.35);padding:2px 7px;border-radius:999px;margin-left:6px;">PRO</span></div>
+  <!-- Premium Glass Main Navigation Header -->
+  <header class="cinema-navbar" id="cinemaNavbar">
+    <a href="#top" onclick="navigateCinemaMenu('home', event)" class="brand" aria-label="DuarteCinema Inicio">
+      <img src="assets/icon_cinema.png" alt="DuarteCinema Logo" onerror="this.onerror=null;this.src='assets/brand_avatar.jpg';">
+      <div class="brand-wordmark">Duarte<span>Cinema</span> <span class="brand-pro-pill">PRO</span></div>
     </a>
-    <div class="nav-actions">
-      <button id="pwaHeaderBtn" onclick="openDownloadModal()" class="nav-btn" style="background:linear-gradient(135deg, rgba(244,63,94,0.38) 0%, rgba(6,182,212,0.38) 100%);border:1px solid rgba(244,63,94,0.75);color:#fff;font-weight:800;box-shadow:0 0 16px rgba(244,63,94,0.45);cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:10px;" title="Descargar o instalar DuarteCinema App en tu teléfono o PC">
-        📥 <span>Descargar App</span>
+
+    <!-- Primary Cinema Menu Links (Desktop Pill Rail) -->
+    <nav class="primary-menu-rail" id="primaryMenuRail" aria-label="Menú principal de DuarteCinema">
+      <button type="button" class="menu-link active" data-menu="home" onclick="navigateCinemaMenu('home')">
+        <span class="menu-ico">🏠</span><span>Inicio</span>
       </button>
-      <a href="tv.html" class="nav-btn" style="color: #c084fc; border-color: rgba(139,92,246,0.45);">
+      <button type="button" class="menu-link" data-menu="movie" onclick="navigateCinemaMenu('movie')">
+        <span class="menu-ico">🍿</span><span>Películas</span>
+      </button>
+      <button type="button" class="menu-link" data-menu="tv" onclick="navigateCinemaMenu('tv')">
+        <span class="menu-ico">📺</span><span>Series</span>
+      </button>
+      <button type="button" class="menu-link" data-menu="estrenos" onclick="navigateCinemaMenu('estrenos')">
+        <span class="menu-ico">⚡</span><span>Estrenos</span>
+      </button>
+      <button type="button" class="menu-link" data-menu="kdoramas" onclick="navigateCinemaMenu('kdoramas')">
+        <span class="menu-ico">🇰🇷</span><span>K-Doramas</span>
+      </button>
+      <button type="button" class="menu-link menu-link-fav" data-menu="favorites" onclick="navigateCinemaMenu('favorites')">
+        <span class="menu-ico">❤️</span><span>Mi Lista</span>
+        <span class="menu-badge-count" id="navFavBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- Right Quick Actions & Ecosystem Dropdown -->
+    <div class="nav-actions">
+      <button type="button" id="navSearchBtn" onclick="focusQuickSearch()" class="nav-icon-btn" title="Buscar película, serie o actor (tecla /)">
+        🔍
+      </button>
+      <button type="button" id="navRadioToggleBtn" onclick="toggleRadioDrawer()" class="nav-icon-btn" title="Abrir o cerrar Radio Lofi & Synthwave 24/7">
+        📻 <span id="navRadioDot" class="nav-radio-dot" style="display:none;"></span>
+      </button>
+      <a href="tv.html" class="nav-btn nav-btn-tv" title="Ir a DuarteTV en Vivo y Partidos">
         📺 <span>DuarteTV</span>
       </a>
-      <a href="arcade.html" class="nav-btn" style="color: #38bdf8; border-color: rgba(6,182,212,0.4);">
-        🕹️ <span>DuarteArcade</span>
-      </a>
-      <a href="tools.html" class="nav-btn" style="color: #34d399; border-color: rgba(16,185,129,0.4);">
-        🛠️ <span>Web Suite PRO</span>
-      </a>
-      <a href="index.html" class="nav-btn">
-        🏠 <span>Inicio</span>
-      </a>
+      <div class="eco-dropdown-wrap" id="ecoDropdownWrap">
+        <button type="button" id="ecoMenuBtn" onclick="toggleEcoDropdown(event)" class="nav-btn nav-btn-eco" aria-expanded="false" title="Más apps y herramientas">
+          🧭 <span>Más</span> <span class="eco-caret">▾</span>
+        </button>
+      </div>
+      <button id="pwaHeaderBtn" onclick="openDownloadModal()" class="nav-btn nav-btn-install" title="Descargar o instalar DuarteCinema App en tu teléfono o PC">
+        📥 <span>App</span>
+      </button>
+      <button type="button" id="mobileMenuBtn" onclick="toggleMobileDrawer(event)" class="nav-icon-btn mobile-hamburger-btn" aria-label="Abrir menú móvil">
+        ☰
+      </button>
     </div>
   </header>
 
-  <!-- Radio Sticky Player Bar -->
-  <div class="radio-bar">
+  <!-- Mobile Slide-Down Navigation Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" style="display:none;">
+    <div class="mobile-drawer-grid">
+      <button type="button" class="mobile-drawer-item" onclick="closeMobileDrawer(); navigateCinemaMenu('estrenos');">⚡ Estrenos</button>
+      <button type="button" class="mobile-drawer-item" onclick="closeMobileDrawer(); navigateCinemaMenu('kdoramas');">🇰🇷 K-Doramas</button>
+      <button type="button" class="mobile-drawer-item" onclick="closeMobileDrawer(); toggleRadioDrawer();">📻 Radio 24/7</button>
+      <button type="button" class="mobile-drawer-item" onclick="closeMobileDrawer(); openBackupModal();">💾 Respaldo</button>
+      <button type="button" class="mobile-drawer-item" onclick="closeMobileDrawer(); openDownloadModal();">📥 Instalar App</button>
+      <a href="tv.html" class="mobile-drawer-item">📡 DuarteTV</a>
+      <a href="arcade.html" class="mobile-drawer-item">🕹️ Arcade</a>
+      <a href="tools.html" class="mobile-drawer-item">🛠️ Web Suite</a>
+      <a href="index.html" class="mobile-drawer-item">🌐 Portada</a>
+    </div>
+  </div>
+
+  <!-- Collapsible Radio Sticky Player Bar -->
+  <div class="radio-bar radio-bar-collapsed" id="radioBarWrap">
     <div class="radio-info">
       <div class="radio-pulse-circle">📻</div>
       <div>
@@ -119,6 +164,7 @@ if ('serviceWorker' in navigator) {
         <span id="radioIcon">▶️</span> <span id="radioBtnLabel">Radio</span>
       </button>
       <input type="range" min="0" max="1" step="0.05" value="0.7" id="radioVolume" oninput="setRadioVolume(this.value)" style="width:65px;accent-color:var(--violet);" title="Volumen">
+      <button type="button" onclick="toggleRadioDrawer(false)" class="nav-icon-btn" style="width:28px;height:28px;font-size:12px;" title="Ocultar barra de radio">✕</button>
     </div>
   </div>
 
@@ -538,24 +584,40 @@ if ('serviceWorker' in navigator) {
       <button type="button" onclick="clearActorFilter()" class="nav-btn" style="padding:5px 12px;font-size:12px;cursor:pointer;">✕ Volver al Catálogo</button>
     </div>
 
-    <!-- Category & Platform Live Filter Pills -->
+    <!-- Streaming Platform Brand Hub Cards -->
+    <div class="platform-hub-grid" aria-label="Explorar por plataforma">
+      <button type="button" class="catalog-pill platform-hub-card plat-netflix" data-cat="netflix" onclick="filterCatalog('netflix', this)">
+        <span class="plat-icon">🔴</span><span class="plat-name">Netflix</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-disney" data-cat="disney" onclick="filterCatalog('disney', this)">
+        <span class="plat-icon">🏰</span><span class="plat-name">Disney+</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-hbo" data-cat="hbo" onclick="filterCatalog('hbo', this)">
+        <span class="plat-icon">👑</span><span class="plat-name">HBO Max</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-apple" data-cat="apple" onclick="filterCatalog('apple', this)">
+        <span class="plat-icon">🍏</span><span class="plat-name">Apple TV+</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-prime" data-cat="prime" onclick="filterCatalog('prime', this)">
+        <span class="plat-icon">📦</span><span class="plat-name">Prime Video</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-kdoramas" data-cat="kdoramas" onclick="filterCatalog('kdoramas', this)">
+        <span class="plat-icon">🇰🇷</span><span class="plat-name">K-Doramas</span>
+      </button>
+    </div>
+
+    <!-- Clean Category & Genre Filter Pills -->
     <div class="filter-pills-row">
-      <button class="catalog-pill active" onclick="filterCatalog('all', this)">🔥 Todos</button>
-      <button class="catalog-pill" onclick="filterCatalog('tv', this)">📺 Series</button>
-      <button class="catalog-pill" onclick="filterCatalog('movie', this)">🍿 Películas</button>
-      <button class="catalog-pill" onclick="filterCatalog('estrenos', this)" style="border-color:rgba(244,63,94,0.4);color:#fda4af;">⚡ Estrenos</button>
-      <button class="catalog-pill" onclick="filterFavorites(this)" style="border-color:rgba(244,63,94,0.5);color:#fda4af;font-weight:700;">❤️ Mi Lista (<span id="favCountPill">0</span>)</button>
-      <button class="catalog-pill" onclick="filterCatalog('netflix', this)" style="border-color:rgba(239,68,68,0.4);color:#fca5a5;">🔴 Netflix</button>
-      <button class="catalog-pill" onclick="filterCatalog('disney', this)" style="border-color:rgba(56,189,248,0.4);color:#7dd3fc;">🏰 Disney+</button>
-      <button class="catalog-pill" onclick="filterCatalog('hbo', this)" style="border-color:rgba(168,85,247,0.4);color:#d8b4fe;">👑 HBO Max</button>
-      <button class="catalog-pill" onclick="filterCatalog('apple', this)" style="border-color:rgba(156,163,175,0.4);color:#e5e7eb;">🍏 Apple TV+</button>
-      <button class="catalog-pill" onclick="filterCatalog('prime', this)" style="border-color:rgba(14,165,233,0.4);color:#38bdf8;">📦 Prime Video</button>
-      <button class="catalog-pill" onclick="filterCatalog('kdoramas', this)" style="border-color:rgba(236,72,153,0.5);color:#f472b6;font-weight:700;">🇰🇷 K-Doramas</button>
-      <button class="catalog-pill" onclick="filterCatalog('accion', this)">💥 Acción &amp; Marvel</button>
-      <button class="catalog-pill" onclick="filterCatalog('ciencia-ficcion', this)">🚀 Ciencia Ficción</button>
-      <button class="catalog-pill" onclick="filterCatalog('terror', this)">😱 Terror &amp; Suspenso</button>
-      <button class="catalog-pill" onclick="filterCatalog('animacion', this)">🍰 Animación &amp; Anime</button>
-      <button class="catalog-pill" onclick="filterCatalog('clasicos', this)">✨ Clásicos Inmortales</button>
+      <button class="catalog-pill active" data-cat="all" onclick="filterCatalog('all', this)">🔥 Todos</button>
+      <button class="catalog-pill" data-cat="movie" onclick="filterCatalog('movie', this)">🍿 Películas</button>
+      <button class="catalog-pill" data-cat="tv" onclick="filterCatalog('tv', this)">📺 Series</button>
+      <button class="catalog-pill" data-cat="estrenos" onclick="filterCatalog('estrenos', this)" style="border-color:rgba(244,63,94,0.4);color:#fda4af;">⚡ Estrenos</button>
+      <button class="catalog-pill" data-cat="favorites" onclick="filterFavorites(this)" style="border-color:rgba(244,63,94,0.5);color:#fda4af;font-weight:700;">❤️ Mi Lista (<span id="favCountPill">0</span>)</button>
+      <button class="catalog-pill" data-cat="accion" onclick="filterCatalog('accion', this)">💥 Acción &amp; Marvel</button>
+      <button class="catalog-pill" data-cat="ciencia-ficcion" onclick="filterCatalog('ciencia-ficcion', this)">🚀 Ciencia Ficción</button>
+      <button class="catalog-pill" data-cat="terror" onclick="filterCatalog('terror', this)">😱 Terror &amp; Suspenso</button>
+      <button class="catalog-pill" data-cat="animacion" onclick="filterCatalog('animacion', this)">🎨 Animación &amp; Anime</button>
+      <button class="catalog-pill" data-cat="clasicos" onclick="filterCatalog('clasicos', this)">✨ Clásicos</button>
     </div>
 
     <!-- Dynamic Floating Submenu Bar (Inside Controls for Instant Visibility) -->
@@ -802,7 +864,39 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 
+<!-- Mobile App-Style Bottom Navigation Dock -->
+<nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+  <button type="button" class="mob-tab active" data-menu="home" onclick="navigateCinemaMenu('home')">
+    <span>🏠</span><small>Inicio</small>
+  </button>
+  <button type="button" class="mob-tab" data-menu="movie" onclick="navigateCinemaMenu('movie')">
+    <span>🍿</span><small>Cine</small>
+  </button>
+  <button type="button" class="mob-tab" data-menu="tv" onclick="navigateCinemaMenu('tv')">
+    <span>📺</span><small>Series</small>
+  </button>
+  <button type="button" class="mob-tab" onclick="focusQuickSearch()">
+    <span>🔍</span><small>Buscar</small>
+  </button>
+  <button type="button" class="mob-tab" data-menu="favorites" onclick="navigateCinemaMenu('favorites')">
+    <span>❤️</span><small>Lista</small>
+  </button>
+</nav>
+
+<!-- Ecosystem Global Floating Mega-Menu (2-Column Compact Grid) -->
+<div class="eco-dropdown-menu" id="ecoDropdownMenu" style="display:none;">
+  <div class="eco-dd-header">Ecosistema DuarteLabs</div>
+  <div class="eco-dd-grid">
+    <a href="tv.html" class="eco-dd-item"><span>📺</span><div><strong>DuarteTV Pro</strong><small>Canales HD y deportes</small></div></a>
+    <a href="arcade.html" class="eco-dd-item"><span>🕹️</span><div><strong>DuarteArcade</strong><small>44 juegos retro gratis</small></div></a>
+    <a href="tools.html" class="eco-dd-item"><span>🛠️</span><div><strong>Web Suite PRO</strong><small>Utilidades y apps IA</small></div></a>
+    <a href="index.html" class="eco-dd-item"><span>🏠</span><div><strong>Portada Principal</strong><small>Inicio de DuarteLabs</small></div></a>
+    <button type="button" onclick="closeEcoDropdown(); openBackupModal();" class="eco-dd-item eco-dd-btn"><span>💾</span><div><strong>Respaldo Lista</strong><small>Exportar / Importar JSON</small></div></button>
+    <button type="button" onclick="closeEcoDropdown(); openDownloadModal();" class="eco-dd-item eco-dd-btn"><span>📥</span><div><strong>Instalar App PWA</strong><small>Móvil, PC y Smart TV</small></div></button>
+  </div>
+</div>
+
 <div id="cinemaToast" role="status" aria-live="polite" style="position:fixed;bottom:22px;right:22px;z-index:99999999;max-width:380px;padding:12px 18px;border-radius:14px;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid rgba(6,182,212,0.65);box-shadow:0 16px 40px rgba(0,0,0,0.75);font-size:13px;font-weight:600;line-height:1.4;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 0.25s ease, transform 0.25s ease;"></div>
-<script src="assets/cinema.js?v=3.1"></script>
+<script src="assets/cinema.js?v=3.2.1"></script>
 </body>
 </html>

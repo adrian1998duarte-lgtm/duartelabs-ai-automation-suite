@@ -1616,7 +1616,13 @@ function switchPlatformSub(subId, btn){
 
 function filterCatalog(cat, btn){
   document.querySelectorAll('.catalog-pill').forEach(function(b){ b.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
+  if(btn){
+    btn.classList.add('active');
+  } else {
+    var autoPill = document.querySelector('.catalog-pill[data-cat="' + cat + '"]');
+    if(autoPill) autoPill.classList.add('active');
+  }
+  if(typeof syncPrimaryMenuHighlight === 'function') syncPrimaryMenuHighlight(cat);
   hideActorBanner();
 
   currentCategory = cat;
@@ -2310,6 +2316,8 @@ document.addEventListener('keydown', function(e){
   var activeTag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toLowerCase() : '';
   if(e.key === 'Escape'){
     hideSearchDropdown();
+    closeEcoDropdown();
+    closeMobileDrawer();
     closeQuickInfo();
     closeDownloadModal();
     closeBackupModal();
@@ -2342,6 +2350,9 @@ document.addEventListener('keydown', function(e){
   } else if(e.key === ']'){
     e.preventDefault();
     nextEpisode();
+  } else if(e.key === '/'){
+    e.preventDefault();
+    focusQuickSearch();
   }
 });
 
@@ -2389,6 +2400,8 @@ function toggleRadio(){
       if(icon) icon.innerText = '⏸️';
       if(label) label.innerText = 'Pausar';
       if(playBtn) playBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)';
+      var rDot = document.getElementById('navRadioDot');
+      if(rDot) rDot.style.display = 'block';
     }).catch(function(){
       showCinemaToast('⚠️ No se pudo iniciar la radio ahora mismo. Toca de nuevo o prueba otra estación.', 'error');
     });
@@ -2400,6 +2413,8 @@ function toggleRadio(){
     if(icon) icon.innerText = '▶️';
     if(label) label.innerText = 'Radio';
     if(playBtn) playBtn.style.background = 'linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%)';
+    var rDotOff = document.getElementById('navRadioDot');
+    if(rDotOff) rDotOff.style.display = 'none';
   }
 }
 
@@ -2772,6 +2787,8 @@ function updateFavoritesUI(){
   var favs = getFavorites();
   var countSpan = document.getElementById('favCountPill');
   if(countSpan) countSpan.innerText = favs.length;
+  var navFavSpan = document.getElementById('navFavBadge');
+  if(navFavSpan) navFavSpan.innerText = favs.length;
 
   // Update heart icons across catalog and shelves
   document.querySelectorAll('.card-fav-btn').forEach(function(btn){
@@ -2793,7 +2810,13 @@ function filterFavorites(btn){
   hideActorBanner();
   currentCategory = 'favorites';
   document.querySelectorAll('.catalog-pill').forEach(function(b){ b.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
+  if(btn){
+    btn.classList.add('active');
+  } else {
+    var favPill = document.querySelector('.catalog-pill[data-cat="favorites"]');
+    if(favPill) favPill.classList.add('active');
+  }
+  if(typeof syncPrimaryMenuHighlight === 'function') syncPrimaryMenuHighlight('favorites');
   var subBar = document.getElementById('platformSubmenuBar');
   if(subBar) subBar.style.display = 'none';
 
@@ -4262,6 +4285,8 @@ function initCinemaMiniPlayer(){
         cinemaMiniDismissed = false;
       } else if(entry.boundingClientRect && entry.boundingClientRect.bottom < 80){
         cinemaAnchorOut = true;
+      } else {
+        cinemaAnchorOut = false;
       }
       applyCinemaMiniState();
     });
@@ -4270,3 +4295,140 @@ function initCinemaMiniPlayer(){
   document.addEventListener('fullscreenchange', applyCinemaMiniState);
   document.addEventListener('webkitfullscreenchange', applyCinemaMiniState);
 }
+
+// ==========================================
+// PREMIUM MAIN MENU CONTROLLER
+// ==========================================
+function syncPrimaryMenuHighlight(cat){
+  var mapped = (cat === 'all') ? 'home' : cat;
+  document.querySelectorAll('.primary-menu-rail .menu-link, .mobile-bottom-nav .mob-tab').forEach(function(el){
+    var m = el.getAttribute('data-menu');
+    if(!m) return;
+    el.classList.toggle('active', m === mapped);
+  });
+}
+
+function navigateCinemaMenu(section, ev){
+  if(ev) ev.preventDefault();
+  closeEcoDropdown();
+  closeMobileDrawer();
+  syncPrimaryMenuHighlight(section);
+
+  if(section === 'home'){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if(section === 'favorites'){
+    filterFavorites(null);
+  } else {
+    filterCatalog(section, null);
+  }
+
+  var controls = document.querySelector('.catalog-controls');
+  if(controls){
+    controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function focusQuickSearch(){
+  closeEcoDropdown();
+  closeMobileDrawer();
+  var controls = document.querySelector('.catalog-controls');
+  var input = document.getElementById('catalogSearchInput');
+  if(controls){
+    controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if(input){
+    setTimeout(function(){
+      input.focus();
+      onSearchFocus();
+    }, 220);
+  }
+}
+
+function toggleRadioDrawer(forceState){
+  var wrap = document.getElementById('radioBarWrap');
+  var btn = document.getElementById('navRadioToggleBtn');
+  if(!wrap) return;
+  var shouldOpen = (typeof forceState === 'boolean') ? forceState : wrap.classList.contains('radio-bar-collapsed');
+  wrap.classList.toggle('radio-bar-collapsed', !shouldOpen);
+  if(btn) btn.classList.toggle('is-active', shouldOpen);
+  if(shouldOpen){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function positionEcoDropdown(){
+  var menu = document.getElementById('ecoDropdownMenu');
+  var btn = document.getElementById('ecoMenuBtn');
+  if(!menu || !btn) return;
+  var rect = btn.getBoundingClientRect();
+  var topPos = Math.round(rect.bottom + 8);
+  var rightPos = Math.max(12, Math.round(window.innerWidth - rect.right));
+  menu.style.top = topPos + 'px';
+  menu.style.right = rightPos + 'px';
+}
+
+function toggleEcoDropdown(ev){
+  if(ev) ev.stopPropagation();
+  var menu = document.getElementById('ecoDropdownMenu');
+  var btn = document.getElementById('ecoMenuBtn');
+  if(!menu) return;
+  var isOpen = menu.style.display !== 'none';
+  if(!isOpen){
+    positionEcoDropdown();
+    menu.style.display = 'block';
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+  } else {
+    menu.style.display = 'none';
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function closeEcoDropdown(){
+  var menu = document.getElementById('ecoDropdownMenu');
+  var btn = document.getElementById('ecoMenuBtn');
+  if(menu) menu.style.display = 'none';
+  if(btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleMobileDrawer(ev){
+  if(ev) ev.stopPropagation();
+  var drawer = document.getElementById('mobileNavDrawer');
+  var nav = document.getElementById('cinemaNavbar');
+  if(!drawer) return;
+  var willOpen = (drawer.style.display === 'none' || !drawer.style.display);
+  if(willOpen && nav){
+    var navRect = nav.getBoundingClientRect();
+    drawer.style.top = Math.round(navRect.bottom + 8) + 'px';
+  }
+  drawer.style.display = willOpen ? 'block' : 'none';
+}
+
+function closeMobileDrawer(){
+  var drawer = document.getElementById('mobileNavDrawer');
+  if(drawer) drawer.style.display = 'none';
+}
+
+document.addEventListener('click', function(ev){
+  var ecoWrap = document.getElementById('ecoDropdownWrap');
+  var ecoMenu = document.getElementById('ecoDropdownMenu');
+  if(ecoMenu && ecoMenu.style.display !== 'none'){
+    var insideBtn = ecoWrap && ecoWrap.contains(ev.target);
+    var insideMenu = ecoMenu.contains(ev.target);
+    if(!insideBtn && !insideMenu) closeEcoDropdown();
+  }
+  var drawer = document.getElementById('mobileNavDrawer');
+  var mobBtn = document.getElementById('mobileMenuBtn');
+  if(drawer && drawer.style.display !== 'none'){
+    if(!drawer.contains(ev.target) && (!mobBtn || !mobBtn.contains(ev.target))){
+      closeMobileDrawer();
+    }
+  }
+});
+
+window.addEventListener('resize', function(){
+  var ecoMenu = document.getElementById('ecoDropdownMenu');
+  if(ecoMenu && ecoMenu.style.display !== 'none') positionEcoDropdown();
+});
