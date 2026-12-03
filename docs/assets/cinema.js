@@ -835,7 +835,7 @@ function selectMedia(item, opts){
 
   updateServerButtonLabels();
 
-  // Asynchronously resolve IMDb ID if not already present (needed by PlayLatin)
+  // Asynchronously resolve IMDb ID if not already present (needed by PlayLatin & Embed69)
   if(!item.imdbId && item.tmdbId){
     var extUrl = 'https://api.themoviedb.org/3/' + item.type + '/' + item.tmdbId + '/external_ids?api_key=' + TMDB_KEY;
     fetch(extUrl)
@@ -843,7 +843,8 @@ function selectMedia(item, opts){
       .then(function(extData){
         if(extData && extData.imdb_id){
           item.imdbId = extData.imdb_id;
-          if(myMetaReq === tvMetaRequestId && activeServer === 4 && !item.isKdorama){
+          var usesImdbServer = (item.isKdorama && activeLang !== 'subtitulado' && (activeServer === 1 || activeServer === 2)) || (!item.isKdorama && activeLang !== 'subtitulado' && activeServer === 4);
+          if(myMetaReq === tvMetaRequestId && usesImdbServer){
             loadVideoSource();
           }
         }
@@ -1141,6 +1142,11 @@ function switchLanguage(lang, btn){
   showCinemaToast('🎧 Preferencia: ' + langLabel + ' · También puedes cambiar pista en ⚙️ del reproductor.', 'info');
 }
 
+function padEp2(n){
+  var num = parseInt(n, 10) || 1;
+  return num < 10 ? ('0' + num) : String(num);
+}
+
 function updateServerButtonLabels(){
   var b1 = document.getElementById('btnServer1');
   var b2 = document.getElementById('btnServer2');
@@ -1150,10 +1156,22 @@ function updateServerButtonLabels(){
   var isKdrama = currentItem && (currentItem.isKdorama || currentItem.originalLanguage === 'ko' || (currentItem.genres && currentItem.genres.indexOf('kdoramas') !== -1) || (currentItem.originCountry && currentItem.originCountry.indexOf('KR') !== -1));
 
   if(isKdrama){
-    if(b1) b1.innerHTML = '⚡ Servidor 1 (VidSrc PM · K-Dorama HD)';
-    if(b2) b2.innerHTML = '🚀 Servidor 2 (VidLink Pro 4K)';
-    if(b3) b3.innerHTML = '🛡️ Servidor 3 (VidFast Pro 4K)';
-    if(b4) b4.innerHTML = '🌐 Servidor 4 (Smashy Multi-Host)';
+    if(activeLang === 'latino'){
+      if(b1) b1.innerHTML = '🇲🇽 Servidor 1 (PlayLatin · Dorama Latino)';
+      if(b2) b2.innerHTML = '🔥 Servidor 2 (Embed69 · Doblaje Latino)';
+      if(b3) b3.innerHTML = '⚡ Servidor 3 (VidSrc PM · Coreano Sub ES)';
+      if(b4) b4.innerHTML = '🚀 Servidor 4 (VidLink Pro 4K · Sub ES)';
+    } else if(activeLang === 'castellano'){
+      if(b1) b1.innerHTML = '🇪🇸 Servidor 1 (PlayLatin · Español)';
+      if(b2) b2.innerHTML = '🔥 Servidor 2 (Embed69 · Español)';
+      if(b3) b3.innerHTML = '⚡ Servidor 3 (VidSrc PM · Sub ES)';
+      if(b4) b4.innerHTML = '🚀 Servidor 4 (VidLink Pro 4K)';
+    } else {
+      if(b1) b1.innerHTML = '⚡ Servidor 1 (VidSrc PM · Coreano Sub ES)';
+      if(b2) b2.innerHTML = '🚀 Servidor 2 (VidLink Pro 4K · Sub ES)';
+      if(b3) b3.innerHTML = '🛡️ Servidor 3 (VidFast Pro 4K · Sub ES)';
+      if(b4) b4.innerHTML = '🌐 Servidor 4 (Smashy Multi-Host)';
+    }
   } else {
     if(activeLang === 'latino'){
       if(b1) b1.innerHTML = '⚡ Servidor 1 (VidLink Pro 4K)';
@@ -1210,22 +1228,54 @@ function loadVideoSource(){
   var isKdrama = currentItem.isKdorama || currentItem.originalLanguage === 'ko' || (currentItem.genres && currentItem.genres.indexOf('kdoramas') !== -1) || (currentItem.originCountry && currentItem.originCountry.indexOf('KR') !== -1);
 
   if(isKdrama){
-    if(activeServer === 1){
-      url = isTv
-        ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es'
-        : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
-    } else if(activeServer === 2){
-      url = isTv
-        ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
-        : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
-    } else if(activeServer === 3){
-      url = isTv
-        ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e'
-        : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e';
+    if(activeLang === 'subtitulado'){
+      if(activeServer === 1){
+        url = isTv
+          ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es'
+          : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
+      } else if(activeServer === 2){
+        url = isTv
+          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
+          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
+      } else if(activeServer === 3){
+        url = isTv
+          ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e'
+          : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e';
+      } else {
+        url = isTv
+          ? 'https://player.smashystream.com/tv/' + tmdbId + '?s=' + currentSeason + '&e=' + currentEpisode
+          : 'https://player.smashystream.com/movie/' + tmdbId;
+      }
     } else {
-      url = isTv
-        ? 'https://player.smashystream.com/tv/' + tmdbId + '?s=' + currentSeason + '&e=' + currentEpisode
-        : 'https://player.smashystream.com/movie/' + tmdbId;
+      // K-Dorama en Español Latino / Castellano
+      if(activeServer === 1){
+        // Servidor 1: PlayLatin (Latino / Castellano / Subtitulado)
+        url = isTv
+          ? 'https://playlatinsrc.co/custom/serial/' + playLatinId + '/' + currentSeason + '/' + currentEpisode
+          : 'https://playlatinsrc.co/embed/movie/' + playLatinId;
+      } else if(activeServer === 2){
+        // Servidor 2: Embed69 (Doblaje Latino real por IMDb ID)
+        if(currentItem.imdbId){
+          url = isTv
+            ? 'https://embed69.org/f/' + currentItem.imdbId + '-' + currentSeason + 'x' + padEp2(currentEpisode) + '/'
+            : 'https://embed69.org/f/' + currentItem.imdbId + '/';
+        } else {
+          // Respaldo inmediato mientras TMDB resuelve imdbId (auto-recarga al llegar)
+          url = isTv
+            ? 'https://playlatinsrc.co/custom/serial/' + tmdbId + '/' + currentSeason + '/' + currentEpisode
+            : 'https://playlatinsrc.co/embed/movie/' + tmdbId;
+        }
+      } else if(activeServer === 3){
+        // Servidor 3: VidSrc PM (Coreano + Sub Español)
+        url = isTv
+          ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es'
+          : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
+      } else {
+        // Servidor 4: VidLink Pro 4K (Multi-Audio / Sub ES)
+        url = isTv
+          ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam
+          : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam;
+      }
     }
   } else {
     if(activeServer === 1){
@@ -1255,6 +1305,14 @@ function loadVideoSource(){
           : 'https://playlatinsrc.co/embed/movie/' + playLatinId;
       }
     }
+  }
+
+  // Tag videoWrap when active embed puts LATINO/CASTELLANO/SUB overlay pills in top strip
+  // so floating mini-player crops them cleanly behind .cinema-mini-bar (main player untouched)
+  var vWrap = document.getElementById('videoWrap');
+  if(vWrap){
+    var hasTopLangOverlay = (url.indexOf('playlatinsrc.co') !== -1 || url.indexOf('embed69.org') !== -1);
+    vWrap.classList.toggle('has-top-lang-overlay', hasTopLangOverlay);
   }
 
   // Intelligent Anti-Popup Sandbox Shield: Enforces strict popup prevention
