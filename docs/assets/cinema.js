@@ -662,6 +662,15 @@ var currentSortBy = 'popularity.desc';
 var currentMinRating = 0;
 var activeActorFilter = null;
 var autocompleteTimer = null;
+var catalogRequestId = 0;
+var modalRequestId = 0;
+
+function safeFetchJson(url){
+  return fetch(url).then(function(res){
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  });
+}
 
 function updateDetailFavButton(){
   var btn = document.getElementById('detailFavBtn');
@@ -1644,6 +1653,7 @@ function filterCatalog(cat, btn){
 }
 
 function fetchCategoryPage(cat, page, appendToCurated){
+  var myCatReq = (page === 1) ? (++catalogRequestId) : catalogRequestId;
   var cfg = PLATFORM_CONFIGS[cat];
   var subCfg = null;
   if(cfg && Array.isArray(cfg.subs)){
@@ -1772,6 +1782,10 @@ function fetchCategoryPage(cat, page, appendToCurated){
 
   Promise.all(fetchPromises)
     .then(function(responses){
+      if(myCatReq !== catalogRequestId){
+        resetLoadMoreButtonState();
+        return;
+      }
       var raw = [];
       responses.forEach(function(resp, respIdx){
         var items = (resp && Array.isArray(resp.results)) ? resp.results : [];
@@ -1868,9 +1882,9 @@ function fetchCategoryPage(cat, page, appendToCurated){
           if(fbEp === 'tv') fbUrl += '&first_air_date_year=' + subCfg.year;
           else fbUrl += '&primary_release_year=' + subCfg.year;
         }
-        fetch(fbUrl)
-          .then(function(r){ return r.json(); })
+        safeFetchJson(fbUrl)
           .then(function(fbData){
+            if(myCatReq !== catalogRequestId) return;
             var fbRaw = fbData.results || [];
             var fbMapped = fbRaw.map(function(item){
               var isTv = (targetMediaType === 'tv') || (item.name && !item.title);
@@ -1983,12 +1997,14 @@ function onSearchInput(query){
   var loadWrap = document.getElementById('loadMoreWrap');
 
   if(!q){
-    if(loadWrap) loadWrap.style.display = 'block';
     renderRecentSearchDropdown();
-    var displayed = applySortAndRating(activeItemsList);
+    var isFavTab = (currentCategory === 'favorites');
+    if(loadWrap) loadWrap.style.display = (isFavTab || activeActorFilter) ? 'none' : 'block';
+    var srcList = isFavTab ? getFavorites() : activeItemsList;
+    var displayed = applySortAndRating(srcList);
     renderCatalog(displayed, false);
     var countEl = document.getElementById('resultsCount');
-    if(countEl) countEl.innerText = displayed.length;
+    if(countEl) countEl.innerText = isFavTab ? (displayed.length + ' en Mi Lista') : displayed.length;
     return;
   }
 
@@ -2012,6 +2028,7 @@ function triggerUniversalSearch(){
 }
 
 function fetchLiveTmdbSearch(q){
+  var mySearchReq = ++catalogRequestId;
   var grid = document.getElementById('catalogGrid');
   var countEl = document.getElementById('resultsCount');
   var loadWrap = document.getElementById('loadMoreWrap');
@@ -2046,6 +2063,7 @@ function fetchLiveTmdbSearch(q){
 
   searchPromise
     .then(function(data){
+      if(mySearchReq !== catalogRequestId) return;
       var raw = data.results || [];
       var valid = raw.filter(function(item){
         return (item.media_type === 'movie' || item.media_type === 'tv') && (item.poster_path || item.backdrop_path);
@@ -2111,8 +2129,9 @@ function fetchLiveTmdbSearch(q){
           mapped.unshift(officialMario);
         }
       }
-      renderCatalog(mapped, false);
-      if(countEl) countEl.innerText = mapped.length + ' resultados mundiales encontrados';
+      var sortedSearch = applySortAndRating(mapped);
+      renderCatalog(sortedSearch, false);
+      if(countEl) countEl.innerText = sortedSearch.length + ' resultados mundiales encontrados';
     })
     .catch(function(err){
       console.warn('TMDB live search error, fallback:', err);
@@ -2342,19 +2361,22 @@ if(radioAudio) radioAudio.volume = 0.7;
 
 function switchRadioChannel(chKey, btn){
   currentRadioKey = chKey;
-  document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.channel-btn').forEach(function(b){ b.classList.remove('active'); });
   if(btn) btn.classList.add('active');
   var ch = radioChannels[chKey] || radioChannels.lofi;
   var label = document.getElementById('currentRadioChannelLabel');
   if(label) label.innerText = ch.name;
-  if(isRadioPlaying){
+  if(isRadioPlaying && radioAudio){
     radioAudio.src = ch.streamUrl;
-    radioAudio.play().catch(e => {});
+    radioAudio.play().catch(function(){
+      showCinemaToast('⚠️ No se pudo conectar a esa estación. Prueba otro canal de Radio.', 'error');
+    });
   }
 }
 
 function toggleRadio(){
   if(!radioAudio) radioAudio = document.getElementById('radioAudio');
+  if(!radioAudio) return;
   var playBtn = document.getElementById('radioPlayBtn');
   var icon = document.getElementById('radioIcon');
   var label = document.getElementById('radioBtnLabel');
@@ -2362,14 +2384,18 @@ function toggleRadio(){
   if(!isRadioPlaying){
     var ch = radioChannels[currentRadioKey] || radioChannels.lofi;
     radioAudio.src = ch.streamUrl;
-    radioAudio.play().then(() => {
+    radioAudio.play().then(function(){
       isRadioPlaying = true;
       if(icon) icon.innerText = '⏸️';
       if(label) label.innerText = 'Pausar';
       if(playBtn) playBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)';
-    }).catch(err => {});
+    }).catch(function(){
+      showCinemaToast('⚠️ No se pudo iniciar la radio ahora mismo. Toca de nuevo o prueba otra estación.', 'error');
+    });
   } else {
     radioAudio.pause();
+    radioAudio.removeAttribute('src');
+    radioAudio.load();
     isRadioPlaying = false;
     if(icon) icon.innerText = '▶️';
     if(label) label.innerText = 'Radio';
@@ -2763,6 +2789,8 @@ function updateFavoritesUI(){
 }
 
 function filterFavorites(btn){
+  catalogRequestId++;
+  hideActorBanner();
   currentCategory = 'favorites';
   document.querySelectorAll('.catalog-pill').forEach(function(b){ b.classList.remove('active'); });
   if(btn) btn.classList.add('active');
@@ -2983,19 +3011,14 @@ function renderCardsIntoShelf(container, items){
   });
 }
 
-function toggleFavoriteWrapper(e, item){
-  e.stopPropagation();
-  e.preventDefault();
-  toggleFavorite(item, e);
-}
-
-
 // ==========================================
 // QUICK INFO & TRAILER MODAL
 // ==========================================
 var activeModalItem = null;
 
 function openQuickInfo(item){
+  if(!item) return;
+  var myModalReq = ++modalRequestId;
   activeModalItem = item;
   var modal = document.getElementById('quickInfoModal');
   var mBackdrop = document.getElementById('modalBackdrop');
@@ -3009,7 +3032,7 @@ function openQuickInfo(item){
   var tIframe = document.getElementById('modalTrailerIframe');
 
   if(mBackdrop) {
-    mBackdrop.style.backgroundImage = 'url("' + (item.backdrop || item.poster) + '")';
+    mBackdrop.style.backgroundImage = 'url("' + (item.backdrop || item.poster || 'assets/brand_avatar.jpg') + '")';
   }
   if(mTitle) mTitle.innerText = item.title;
   if(mRating) mRating.innerText = '⭐ ' + item.rating;
@@ -3023,32 +3046,30 @@ function openQuickInfo(item){
     mFavBtn.style.color = fav ? '#fda4af' : '#fff';
   }
 
-  // Load YouTube Trailer if available
+  // Load YouTube Trailer if available (uses about:blank to avoid recursive cinema.html reload!)
   if(tWrap && tIframe){
-    tIframe.src = '';
+    tIframe.src = 'about:blank';
     tWrap.style.display = 'none';
 
     var tmdbId = item.tmdbId;
     if(tmdbId){
       var vType = item.type === 'tv' ? 'tv' : 'movie';
       var vUrl = 'https://api.themoviedb.org/3/' + vType + '/' + tmdbId + '/videos?api_key=' + TMDB_KEY + '&language=es-MX';
-      fetch(vUrl)
-        .then(function(r){ return r.json(); })
+      safeFetchJson(vUrl)
         .then(function(vData){
-          var vids = vData.results || [];
+          var vids = (vData && vData.results) || [];
           if(vids.length === 0){
-            // Fallback to global trailers
-            return fetch('https://api.themoviedb.org/3/' + vType + '/' + tmdbId + '/videos?api_key=' + TMDB_KEY)
-              .then(function(r){ return r.json(); })
-              .then(function(gData){ return gData.results || []; });
+            return safeFetchJson('https://api.themoviedb.org/3/' + vType + '/' + tmdbId + '/videos?api_key=' + TMDB_KEY)
+              .then(function(gData){ return (gData && gData.results) || []; });
           }
           return vids;
         })
         .then(function(finalVids){
+          if(myModalReq !== modalRequestId) return; // Modal was closed or switched!
           if(finalVids && finalVids.length > 0){
             var trailer = finalVids.find(function(v){ return v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser'); }) || finalVids[0];
             if(trailer && trailer.key){
-              tIframe.src = 'https://www.youtube.com/embed/' + trailer.key + '?rel=0&autoplay=1';
+              tIframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(trailer.key) + '?rel=0&autoplay=1';
               tWrap.style.display = 'block';
             }
           }
@@ -3057,14 +3078,15 @@ function openQuickInfo(item){
     }
   }
 
-  loadModalCast(item);
+  loadModalCast(item, myModalReq);
   if(modal) modal.classList.add('active');
 }
 
 function closeQuickInfo(){
+  modalRequestId++;
   var modal = document.getElementById('quickInfoModal');
   var tIframe = document.getElementById('modalTrailerIframe');
-  if(tIframe) tIframe.src = '';
+  if(tIframe) tIframe.src = 'about:blank';
   if(modal) modal.classList.remove('active');
 }
 
@@ -3075,11 +3097,10 @@ function onModalOverlayClick(e){
 }
 
 function playCurrentModalTitle(){
-  if(!activeModalItem) return;
+  var target = activeModalItem;
+  if(!target) return;
   closeQuickInfo();
-  selectMedia(activeModalItem);
-  var stage = document.getElementById('theaterStage');
-  if(stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  selectMedia(target);
 }
 
 function toggleModalFavorite(){
@@ -3366,7 +3387,7 @@ function fetchAndRenderCast(item, reqId){
     });
 }
 
-function loadModalCast(item){
+function loadModalCast(item, reqId){
   var wrap = document.getElementById('modalCastSection');
   var row = document.getElementById('modalCastRow');
   if(!wrap || !row || !item || !item.tmdbId){
@@ -3377,9 +3398,9 @@ function loadModalCast(item){
   row.innerHTML = '';
   var mType = item.type === 'tv' ? 'tv' : 'movie';
   var url = 'https://api.themoviedb.org/3/' + mType + '/' + item.tmdbId + '/credits?api_key=' + TMDB_KEY + '&language=es-MX';
-  fetch(url)
-    .then(function(r){ return r.json(); })
+  safeFetchJson(url)
     .then(function(data){
+      if(reqId && reqId !== modalRequestId) return;
       var cast = (data && Array.isArray(data.cast)) ? data.cast.slice(0, 8) : [];
       if(cast.length === 0) return;
       wrap.style.display = 'block';
@@ -3414,6 +3435,7 @@ function renderCastChips(container, castList, fromModal){
 
 function openActorFilmography(personId, personName, avatarUrl){
   if(!personId) return;
+  var myActorReq = ++catalogRequestId;
   activeActorFilter = { id: personId, name: personName, avatar: avatarUrl };
   var banner = document.getElementById('actorFilterBanner');
   var bImg = document.getElementById('actorBannerImg');
@@ -3432,9 +3454,9 @@ function openActorFilmography(personId, personName, avatarUrl){
   if(controls) controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   var url = 'https://api.themoviedb.org/3/person/' + personId + '/combined_credits?api_key=' + TMDB_KEY + '&language=es-MX';
-  fetch(url)
-    .then(function(r){ return r.json(); })
+  safeFetchJson(url)
     .then(function(data){
+      if(myActorReq !== catalogRequestId) return;
       var raw = (data && Array.isArray(data.cast)) ? data.cast : [];
       raw.sort(function(a, b){ return (b.popularity || 0) - (a.popularity || 0); });
       var seen = {};
@@ -3968,21 +3990,43 @@ function toggleMarkSeasonWatched(){
 function playNextUnwatchedEpisode(){
   if(!currentItem || currentItem.type !== 'tv' || !currentItem.tmdbId) return;
   var totalSeasons = currentItem.seasons || 1;
-  for(var s = currentSeason; s <= totalSeasons; s++){
+  var found = null;
+
+  // 1. Scan forward from current episode in current season & subsequent seasons
+  for(var s = currentSeason; s <= totalSeasons && !found; s++){
     var eps = getSeasonEpisodeCount(s);
-    for(var e = 1; e <= eps; e++){
+    var startEp = (s === currentSeason) ? (currentEpisode + 1) : 1;
+    for(var e = startEp; e <= eps; e++){
       if(!isEpisodeWatched(currentItem.tmdbId, s, e)){
-        if(s !== currentSeason){
-          currentSeason = s;
-          var sSelect = document.getElementById('seasonSelect');
-          if(sSelect) sSelect.value = s;
-          fetchSeasonEpisodes(currentItem.tmdbId, s, tvMetaRequestId);
-        }
-        selectEpisode(e);
-        showCinemaToast('▶️ Saltando a T' + s + ' · Capítulo ' + e + ' (siguiente pendiente).', 'success');
-        return;
+        found = { s: s, e: e };
+        break;
       }
     }
+  }
+  // 2. Wrap around to earlier unwatched episodes if nothing remains ahead
+  if(!found){
+    for(var s2 = 1; s2 <= currentSeason && !found; s2++){
+      var eps2 = getSeasonEpisodeCount(s2);
+      var endEp = (s2 === currentSeason) ? (currentEpisode - 1) : eps2;
+      for(var e2 = 1; e2 <= endEp; e2++){
+        if(!isEpisodeWatched(currentItem.tmdbId, s2, e2)){
+          found = { s: s2, e: e2 };
+          break;
+        }
+      }
+    }
+  }
+
+  if(found){
+    if(found.s !== currentSeason){
+      currentSeason = found.s;
+      var sSelect = document.getElementById('seasonSelect');
+      if(sSelect) sSelect.value = found.s;
+      fetchSeasonEpisodes(currentItem.tmdbId, found.s, tvMetaRequestId);
+    }
+    selectEpisode(found.e);
+    showCinemaToast('▶️ Saltando a T' + found.s + ' · Capítulo ' + found.e + ' (siguiente pendiente).', 'success');
+    return;
   }
   showCinemaToast('🏆 ¡Ya viste todos los capítulos de esta serie!', 'success');
 }
@@ -4016,6 +4060,9 @@ function toggleCurrentWatched(){
   // Refresh catalog badges without losing scroll/filter
   var source = currentCategory === 'favorites' ? getFavorites() : activeItemsList;
   renderCatalog(applySortAndRating(source), false);
+  if(currentItem && currentItem.tmdbId && movieCollectionCache[String(currentItem.tmdbId)]){
+    fetchAndRenderCollection(currentItem, tvMetaRequestId);
+  }
   showCinemaToast(nowWatched ? ('✅ "' + currentItem.title + '" marcada como vista.') : ('○ "' + currentItem.title + '" desmarcada.'), nowWatched ? 'success' : 'info');
 }
 
