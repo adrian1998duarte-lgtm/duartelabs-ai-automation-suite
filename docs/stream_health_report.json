@@ -1,0 +1,16 @@
+{
+  "checkedAtUtc": "2026-12-03T00:31:34Z",
+  "defaultChannels": {
+    "total": 100,
+    "online": 100,
+    "offline": 0,
+    "healthPercent": 100.0,
+    "offlineList": []
+  },
+  "vipDirectStreams": {
+    "total": 33,
+    "online": 33,
+    "offline": 0,
+    "offlineList": []
+  }
+}

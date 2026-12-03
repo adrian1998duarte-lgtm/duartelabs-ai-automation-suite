@@ -1,5 +1,5 @@
 // Embedded Curated Channel Catalog
-    var defaultChannels = [{"id":"ch_2","name":"Alsacias Television","logo":"https://i.imgur.com/SbuD1UW.png","category":"General","country":"Honduras","url":"https://s.emisoras.tv:8081/atv/index.m3u8"},{"id":"ch_5","name":"Azteca Honduras","logo":"https://i.imgur.com/sxFh1dw.png","category":"General","country":"Honduras","url":"https://mdstrm.com/live-stream-playlist/65a1d2fd7e7f14355550d570.m3u8"},{"id":"ch_7","name":"Campus TV","logo":"https://i.imgur.com/E1TmADM.png","category":"Education","country":"Honduras","url":"https://5e85d90130e77.streamlock.net/6052/6052/playlist.m3u8"},{"id":"ch_9","name":"Canal 7 Talanga Vision","logo":"https://i.ibb.co/0cqcyz4/Logo-2020-azul-El-lider-de-la-zona.png","category":"General","country":"Honduras","url":"https://amixtv.com:8081/talangavision/index.m3u8"},{"id":"ch_13","name":"CCI Channel","logo":"https://i.imgur.com/c6hm03f.png","category":"Religious","country":"Honduras","url":"https://livestream.mediacci.com/ccitv/index.m3u8"},{"id":"ch_15","name":"Choluteca TV","logo":"https://i.imgur.com/mpc4Isd.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/cholutecatv/index.m3u8"},{"id":"ch_16","name":"CHTV","logo":"https://i.imgur.com/QLQgwc6.png","category":"General","country":"Honduras","url":"https://viewhn.com/chtv/live/playlist.m3u8"},{"id":"ch_18","name":"Deportes TVC Honduras HD (Liga Nacional & Selección)","logo":"https://i.imgur.com/Y1t8xkL.png","category":"Deportes","country":"Honduras","url":"https://streamxhd.sbs/live1.php?stream=deportestvc","isEmbed":true,"servers":[{"label":"⚡ Señal 1 (Deportes TVC HD)","url":"https://streamxhd.sbs/live1.php?stream=deportestvc","isEmbed":true},{"label":"🛰️ Señal 2 (Concacaf / Disney+ 5)","url":"https://streamxhd.sbs/live1.php?stream=disney5","isEmbed":true},{"label":"🛰️ Señal 3 (ESPN Norte / MX HD)","url":"https://streamxhd.sbs/live1.php?stream=espnmx","isEmbed":true}]},{"id":"ch_19","name":"Dios Te Ve","logo":"https://i.imgur.com/7hNwUV2.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/diostevetv/index.m3u8"},{"id":"ch_20","name":"Dios Te Ve Kids","logo":"https://i.imgur.com/GnZicVH.png","category":"Kids","country":"Honduras","url":"https://s.emisoras.tv:8081/diostevekids/index.m3u8"},{"id":"ch_22","name":"Ebenezer TV","logo":"https://i.imgur.com/IC30j61.png","category":"Religious","country":"Honduras","url":"https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/playlist.m3u8"},{"id":"ch_24","name":"Girasol TV (1080i)","logo":"https://i.imgur.com/2t7A2yg.png","category":"Entertainment","country":"Honduras","url":"https://s.emisoras.tv:8081/girasoltv/index.m3u8"},{"id":"ch_25","name":"Globo TV","logo":"https://i.imgur.com/hxGvZ77.png","category":"General","country":"Honduras","url":"https://stream.radiosmundiales.com/hls/globotvhonduras/globotvhonduras.m3u8"},{"id":"ch_28","name":"ICN Digital","logo":"https://i.imgur.com/UCZVQgj.png","category":"News","country":"Honduras","url":"https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8"},{"id":"ch_29","name":"Imagen FM 105.1","logo":"https://i.ibb.co/C9zjz9p/343159606-190989583743350-3489987129696505785-n.jpg","category":"Music","country":"Honduras","url":"https://streaming.imagenfm105-1.com/hls/stream.m3u8"},{"id":"ch_31","name":"JBN TV","logo":"https://i.imgur.com/4EbHIvf.png","category":"Religious","country":"Honduras","url":"https://tv.webmedialive.com/jbn_live/enlace/playlist.m3u8"},{"id":"ch_33","name":"JEMR TV","logo":"https://i.imgur.com/CnR2m66.png","category":"Religious","country":"Honduras","url":"https://tv.webmedialive.com/jmrtv/live/playlist.m3u8"},{"id":"ch_34","name":"Kerusso TV","logo":"https://i.imgur.com/S79uof0.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/kerussotv/index.m3u8"},{"id":"ch_36","name":"8NTV","logo":"https://i.imgur.com/7ecgGIG.png","category":"General","country":"México","url":"https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8"},{"id":"ch_39","name":"ADN 40","logo":"https://i.imgur.com/Og17U9N.png","category":"News","country":"México","url":"https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8"},{"id":"ch_40","name":"Alcance TV","logo":"https://i.imgur.com/5nYjRlb.png","category":"Religious","country":"México","url":"https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8"},{"id":"ch_41","name":"AMX Noticias","logo":"https://i.imgur.com/snIU1UA.jpg","category":"News","country":"México","url":"https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8"},{"id":"ch_42","name":"Antena TV","logo":"https://i.imgur.com/1sAgSME.png","category":"General","country":"México","url":"https://5ca9af4645e15.streamlock.net/grd/videogrd/playlist.m3u8"},{"id":"ch_44","name":"Sony One Hits Acción HD","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png","category":"Cine & Series","country":"México","url":"https://de9yx47crxs6l.cloudfront.net/playlist.m3u8"},{"id":"ch_46","name":"Azteca 7 HD","logo":"https://i.imgur.com/UtFXjIn.png","category":"General","country":"México","url":"https://zonatv.sbs/canales/azteca7/","isEmbed":true},{"id":"ch_47","name":"Azteca Deportes Network","logo":"https://match-images.icdb.tv/5913207f2494844101287828e87625eb.jpg","category":"Sports","country":"México","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_48","name":"Azteca Internacional","logo":"https://upload.wikimedia.org/wikipedia/commons/e/eb/Azteca_Internacional_logo_2023.png","category":"Entertainment","country":"México","url":"https://azt-mun.otteravision.com/azt/mun/mun.m3u8"},{"id":"ch_49","name":"Azteca Uno HD","logo":"https://i.imgur.com/rRxgBtI.png","category":"General","country":"México","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_50","name":"B15 Fresnillo","logo":"https://i.imgur.com/kaUhEQy.png","category":"General","country":"México","url":"https://s5.mexside.net:1936/lsac/lsac/playlist.m3u8"},{"id":"ch_51","name":"B15 Zacatecas","logo":"https://i.imgur.com/kaUhEQy.png","category":"General","country":"México","url":"https://s5.mexside.net:1936/envio2/envio2/playlist.m3u8"},{"id":"ch_53","name":"Bandamax HD","logo":"https://i.imgur.com/4DfnOTA.png","category":"Music","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/5wmhxwdb4l/out/v1/d7b375eb0f1c462f9090428cf2a1e132/cenc.mpd","drm":{"42095c4a98de2d937e8dd9d59a0da424":"8a4f2ab708e8af3daf9e5bf071f98d05"}},{"id":"ch_54","name":"BitMe HD","logo":"https://i.imgur.com/79hrcx8.png","category":"Entertainment","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/qej0n9zmvv/out/v1/93a227dbeef84293b95683c10fd88da2/cenc.mpd","drm":{"391ad12844fdb7c127e2c7ba23582b3b":"6c9b3103cd519fcad556e84f918998cd"}},{"id":"ch_56","name":"Canal 5 HD","logo":"https://i.imgur.com/uZdVSoW.png","category":"General","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd","drm":{"d695093ea3e66d75a4d213a3e2cbf360":"01be3f645e89a067d2786c295f68dde4"}},{"id":"ch_58","name":"Canal 5 TV Cozumel","logo":"https://i.imgur.com/0nzNMuP.jpeg","category":"General","country":"México","url":"https://video0.rogohosting.com:19360/tvcozumel/tvcozumel.m3u8"},{"id":"ch_60","name":"Canal 10 Durango","logo":"https://i.imgur.com/H34quHQ.png","category":"General","country":"México","url":"https://5e50264bd6766.streamlock.net/canal10durango/videocanal10durango/playlist.m3u8"},{"id":"ch_70","name":"Canal 22 Nacional","logo":"https://i.imgur.com/6qiYvhe.png","category":"General","country":"México","url":"https://5fc584f3f19c9.streamlock.net/canal22/smil:canal22.smil/playlist.m3u8"},{"id":"ch_71","name":"3Cat Cameres del temps","logo":"https://i.imgur.com/zXy2kbe.png","category":"Public","country":"España","url":"https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8"},{"id":"ch_75","name":"3Cat Plats bruts","logo":"https://i.imgur.com/49ZENis.png","category":"Classic","country":"España","url":"https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8"},{"id":"ch_76","name":"3CatInfo","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/3CatInfo_logo.svg/960px-3CatInfo_logo.svg.png","category":"News","country":"España","url":"https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8"},{"id":"ch_77","name":"7TV","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://especial7tv.gestec-video.com/hls/regional.m3u8"},{"id":"ch_78","name":"7TV Cordoba","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8"},{"id":"ch_79","name":"7TV Jaen","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8"},{"id":"ch_80","name":"7TV Jerez","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8"},{"id":"ch_81","name":"7TV Malaga","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8"},{"id":"ch_82","name":"7TV Sevilla","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8"},{"id":"ch_83","name":"8 La Marina TV","logo":"https://i.imgur.com/BTJvvBK.png","category":"General","country":"España","url":"https://streaming005.gestec-video.com/hls/canal24.m3u8"},{"id":"ch_85","name":"12tv","logo":"https://i.imgur.com/VSTgXsh.png","category":"General","country":"España","url":"https://cloud.fastchannel.es/mic/manifiest/hls/12tv/12tv.m3u8"},{"id":"ch_86","name":"24 Horas","logo":"https://i.ibb.co/21sXZ3GT/24h.png","category":"News","country":"España","url":"https://ztnr.rtve.es/ztnr/1694255.m3u8"},{"id":"ch_88","name":"24 Horas Catalunya","logo":"https://i.ibb.co/21sXZ3GT/24h.png","category":"News","country":"España","url":"https://ztnr.rtve.es/ztnr/4952053.m3u8"},{"id":"ch_89","name":"28 kanala","logo":"https://i.imgur.com/DyvK28q.png","category":"General","country":"España","url":"https://streaming.28kanala.eus/hls/z.m3u8"},{"id":"ch_94","name":"A Punt","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Logotip_d%27%C3%80_Punt_%282017-%29.svg/960px-Logotip_d%27%C3%80_Punt_%282017-%29.svg.png","category":"General","country":"España","url":"https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8"},{"id":"ch_95","name":"Activa TV","logo":"https://i.imgur.com/VCUZKiw.png","category":"Music","country":"España","url":"https://streamtv.mediasector.es/hls/activatv/index.m3u8"},{"id":"ch_97","name":"Alacanti TV","logo":"https://i.imgur.com/pcWU6e1.png","category":"General","country":"España","url":"https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8"},{"id":"ch_103","name":"30A Golf Kingdom","logo":"https://i.imgur.com/Lv53nh4.png","category":"Sports","country":"Internacional","url":"https://30a-tv.com/feeds/vidaa/golf.m3u8"},{"id":"ch_104","name":"A Spor SD","logo":"https://i.imgur.com/ZhkZzLf.png","category":"Sports","country":"Internacional","url":"https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"},{"id":"ch_105","name":"ACC Digital Network","logo":"https://i.imgur.com/V6Kaqha.png","category":"Sports","country":"Internacional","url":"https://raycom-accdn-firetv.amagi.tv/playlist.m3u8"},{"id":"ch_107","name":"ACI Sport TV SD","logo":"https://i.imgur.com/U8cHMOt.png","category":"Sports","country":"Internacional","url":"https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8"},{"id":"ch_109","name":"ADO TV","logo":"https://i.imgur.com/pxFamLr.png","category":"Kids","country":"Internacional","url":"https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8"},{"id":"ch_110","name":"Africa 24 Sport","logo":"https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1","category":"News","country":"Internacional","url":"https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8"},{"id":"ch_111","name":"Al Iraqia Sport","logo":"https://i.imgur.com/DrrlxTO.png","category":"Sports","country":"Internacional","url":"https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"},{"id":"ch_113","name":"American Ninja Warrior","logo":"https://raw.githubusercontent.com/RoqueDJ/iptv-svg/main/1792421696158.png","category":"Sports","country":"Internacional","url":"https://d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads.xumo_channelId=99951318&ads.asnw=169843&ads.afid=405342864&ads.sfid=19647852&ads.csid=xumo_web_NBCUAmericanNinjaWarrior_ssai_cro&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads._fw_did=a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_vcid2=512116:a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads.appName=XumoPlay&ads.xumo_contentId=4063&ads.xumo_contentName=NBCUAmericanNinjaWarrior&ads.xumo_providerId=4063&ads.xumo_providerName=NBCUAmericanNinjaWarrior&ads.channelId=99951318"},{"id":"ch_123","name":"AS3 Sport TV","logo":"https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg","category":"Sports","country":"Internacional","url":"https://streamtv.as3sport.online:3394/hybrid/play.m3u8"},{"id":"ch_124","name":"Astrahan.Ru Sport","logo":"https://i.imgur.com/BKaEtqL.png","category":"Sports","country":"Internacional","url":"https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8"},{"id":"ch_125","name":"ATG Live","logo":"https://i.imgur.com/bPWFXkL.png","category":"Sports","country":"Internacional","url":"https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8"},{"id":"ch_128","name":"Azteca Deportes Network","logo":"https://match-images.icdb.tv/5913207f2494844101287828e87625eb.jpg","category":"Sports","country":"Internacional","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_129","name":"Bahrain Sports 1","logo":"https://i.imgur.com/fBpLsbC.png","category":"Sports","country":"Internacional","url":"https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"},{"id":"ch_130","name":"Bahrain Sports 2","logo":"https://i.imgur.com/ZkuZmIo.png","category":"Sports","country":"Internacional","url":"https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"},{"id":"ch_131","name":"4Dmas Noticias TV","logo":"https://i.ibb.co/1fb5BtN/unnamed.png","category":"News","country":"Internacional","url":"https://rds3.desdeparaguay.net/4dmasnoticiastv/4dmasnoticiastv/playlist.m3u8"},{"id":"ch_132","name":"4TV News","logo":"https://jiotvimages.cdn.jio.com/dare_images/images/4_TV.png","category":"News","country":"Internacional","url":"https://cdn.pishow.tv/ott/live/1007/master.m3u8"},{"id":"ch_134","name":"9 Plus News","logo":"https://jiotvimages.cdn.jio.com/dare_images/images/9plusnews.png","category":"News","country":"Internacional","url":"https://stream.ottlive.co.in/9plusnews/index.m3u8"},{"id":"ch_136","name":"24/7 Canal de Noticias","logo":"https://i.imgur.com/4hDCB1M.png","category":"News","country":"Internacional","url":"https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8"},{"id":"ch_137","name":"24 News","logo":"https://sund-images.sunnxt.com/202222/300x300_24News_202222_d63feca0-79ae-47ea-b75a-66c17d456f4c.png","category":"News","country":"Internacional","url":"https://mumt07.tangotv.in/zHjX9OFlTWENTYFOURNEWS/index.m3u8"},{"id":"ch_138","name":"24 News HD","logo":"https://upload.wikimedia.org/wikipedia/en/9/93/24_News_HD_Logo.png","category":"News","country":"Internacional","url":"https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8"},{"id":"ch_141","name":"360° News","logo":"https://i.imgur.com/YXDeX8q.png","category":"News","country":"Internacional","url":"https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-03-srt.smil/playlist.m3u8"},{"id":"ch_142","name":"365 News","logo":"https://i.imgur.com/8I6PWof.png","category":"News","country":"Internacional","url":"https://cdn4.mjunoon.tv:8087/streamtest/140M/chunks.m3u8"},{"id":"ch_144","name":"ABC News","logo":"https://i.imgur.com/BrW7gk8.png","category":"News","country":"Internacional","url":"https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8"},{"id":"ch_145","name":"ABC News Live 1","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8"},{"id":"ch_146","name":"ABC News Live 2","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8"},{"id":"ch_147","name":"ABC News Live 3","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023562/abcnewshudson3/master.m3u8"},{"id":"ch_148","name":"ABC News Live 4","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023563/abcnewshudson4/master.m3u8"},{"id":"ch_149","name":"ABC News Live 5","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023564/abcnewshudson5/master.m3u8"},{"id":"ch_150","name":"ABC News Live 6","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023565/abcnewshudson6/master.m3u8"},{"id":"ch_151","name":"ABC News Live 7","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023566/abcnewshudson7/master.m3u8"},{"id":"ch_152","name":"ABC News Live 8","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023567/abcnewshudson8/master.m3u8"},{"id":"ch_153","name":"ABC News Live 9","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023568/abcnewshudson9/master.m3u8"},{"id":"ch_154","name":"ABC News Live 10","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023569/abcnewshudson10/master.m3u8"},{"id":"ch_157","name":"ABP News","logo":"https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540","category":"News","country":"Internacional","url":"https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-472500/abpnews/master.m3u8"},{"id":"ch_158","name":"Africanews English","logo":"https://i.imgur.com/5UxU4zc.png","category":"News","country":"Internacional","url":"https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"},{"id":"ch_159","name":"Africanews French","logo":"https://i.imgur.com/5UxU4zc.png","category":"News","country":"Internacional","url":"https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8"},{"id":"ch_161","name":"3ABN Kids","logo":"https://i.imgur.com/z3npqO1.png","category":"Animation","country":"Internacional","url":"https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8"},{"id":"ch_162","name":"4 Fun Kids (576i)","logo":"https://i.imgur.com/2JO5Y8c.png","category":"Kids","country":"Internacional","url":"https://stream.4fun.tv:8889/hls/4fk.m3u8"},{"id":"ch_164","name":"13 Kids","logo":"https://i.imgur.com/8WJUbSD.png","category":"Kids","country":"Internacional","url":"https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8"},{"id":"ch_167","name":"ABC Entertains","logo":"https://upload.wikimedia.org/wikipedia/en/thumb/3/35/ABC_Entertains_logo.svg/960px-ABC_Entertains_logo.svg.png","category":"Education","country":"Internacional","url":"https://c.mjh.nz/abc-me.m3u8"},{"id":"ch_168","name":"ABC Kids","logo":"https://static.wikia.nocookie.net/logopedia/images/2/29/ABC_Kids_%282020%29.svg/revision/latest/scale-to-width-down/512","category":"Kids","country":"Internacional","url":"https://c.mjh.nz/abc-kids.m3u8"},{"id":"ch_169","name":"ADO TV","logo":"https://i.imgur.com/pxFamLr.png","category":"Kids","country":"Internacional","url":"https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8"},{"id":"ch_170","name":"Afarin Baxcha","logo":"https://i.postimg.cc/4xRkBDRx/Afarin-Baxcha-200.png","category":"Kids","country":"Internacional","url":"https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8"},{"id":"ch_171","name":"Afarin TV","logo":"https://i.imgur.com/6MnXD7g.png","category":"Kids","country":"Internacional","url":"https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"},{"id":"ch_172","name":"Akili Kids!","logo":"https://i.imgur.com/xFm2co6.png","category":"Kids","country":"Internacional","url":"https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8"},{"id":"ch_175","name":"Aqlvoy","logo":"https://i.imgur.com/ekF5cAi.png","category":"Kids","country":"Internacional","url":"https://stream8.cinerama.uz/1205/tracks-v1a1/mono.m3u8"},{"id":"ch_176","name":"Atfal & Mawaheb TV","logo":"https://i.imgur.com/Y2BqP9m.png","category":"Kids","country":"Internacional","url":"https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"}];
+    var defaultChannels = [{"id":"ch_2","name":"Alsacias Television","logo":"https://i.imgur.com/SbuD1UW.png","category":"General","country":"Honduras","url":"https://s.emisoras.tv:8081/atv/index.m3u8"},{"id":"ch_5","name":"Azteca Honduras","logo":"https://i.imgur.com/sxFh1dw.png","category":"General","country":"Honduras","url":"https://mdstrm.com/live-stream-playlist/65a1d2fd7e7f14355550d570.m3u8"},{"id":"ch_7","name":"Campus TV","logo":"https://i.imgur.com/E1TmADM.png","category":"Education","country":"Honduras","url":"https://5e85d90130e77.streamlock.net/6052/6052/playlist.m3u8"},{"id":"ch_9","name":"Canal 7 Talanga Vision","logo":"https://i.ibb.co/0cqcyz4/Logo-2020-azul-El-lider-de-la-zona.png","category":"General","country":"Honduras","url":"https://amixtv.com:8081/talangavision/index.m3u8"},{"id":"ch_13","name":"CCI Channel","logo":"https://i.imgur.com/c6hm03f.png","category":"Religious","country":"Honduras","url":"https://livestream.mediacci.com/ccitv/index.m3u8"},{"id":"ch_15","name":"Choluteca TV","logo":"https://i.imgur.com/mpc4Isd.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/cholutecatv/index.m3u8"},{"id":"ch_16","name":"CHTV","logo":"https://i.imgur.com/QLQgwc6.png","category":"General","country":"Honduras","url":"https://viewhn.com/chtv/live/playlist.m3u8"},{"id":"ch_18","name":"Deportes TVC Honduras HD (Liga Nacional & Selección)","logo":"https://i.imgur.com/Y1t8xkL.png","category":"Deportes","country":"Honduras","url":"https://streamxhd.sbs/live1.php?stream=deportestvc","isEmbed":true,"servers":[{"label":"⚡ Señal 1 (Deportes TVC HD)","url":"https://streamxhd.sbs/live1.php?stream=deportestvc","isEmbed":true},{"label":"🛰️ Señal 2 (Concacaf / Disney+ 5)","url":"https://streamxhd.sbs/live1.php?stream=disney5","isEmbed":true},{"label":"🛰️ Señal 3 (ESPN Norte / MX HD)","url":"https://streamxhd.sbs/live1.php?stream=espnmx","isEmbed":true}]},{"id":"ch_19","name":"Dios Te Ve","logo":"https://i.imgur.com/7hNwUV2.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/diostevetv/index.m3u8"},{"id":"ch_20","name":"Dios Te Ve Kids","logo":"https://i.imgur.com/GnZicVH.png","category":"Kids","country":"Honduras","url":"https://s.emisoras.tv:8081/diostevekids/index.m3u8"},{"id":"ch_22","name":"Ebenezer TV","logo":"https://i.imgur.com/IC30j61.png","category":"Religious","country":"Honduras","url":"https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/playlist.m3u8"},{"id":"ch_24","name":"Girasol TV (1080i)","logo":"https://i.imgur.com/2t7A2yg.png","category":"Entertainment","country":"Honduras","url":"https://s.emisoras.tv:8081/girasoltv/index.m3u8"},{"id":"ch_25","name":"Globo TV","logo":"https://i.imgur.com/hxGvZ77.png","category":"General","country":"Honduras","url":"https://stream.radiosmundiales.com/hls/globotvhonduras/globotvhonduras.m3u8"},{"id":"ch_28","name":"ICN Digital","logo":"https://i.imgur.com/UCZVQgj.png","category":"News","country":"Honduras","url":"https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8"},{"id":"ch_29","name":"Imagen FM 105.1","logo":"https://i.ibb.co/C9zjz9p/343159606-190989583743350-3489987129696505785-n.jpg","category":"Music","country":"Honduras","url":"https://streaming.imagenfm105-1.com/hls/stream.m3u8"},{"id":"ch_31","name":"JBN TV","logo":"https://i.imgur.com/4EbHIvf.png","category":"Religious","country":"Honduras","url":"https://tv.webmedialive.com/jbn_live/enlace/playlist.m3u8"},{"id":"ch_33","name":"JEMR TV","logo":"https://i.imgur.com/CnR2m66.png","category":"Religious","country":"Honduras","url":"https://tv.webmedialive.com/jmrtv/live/playlist.m3u8"},{"id":"ch_34","name":"Kerusso TV","logo":"https://i.imgur.com/S79uof0.png","category":"Religious","country":"Honduras","url":"https://s.emisoras.tv:8081/kerussotv/index.m3u8"},{"id":"ch_36","name":"8NTV","logo":"https://i.imgur.com/7ecgGIG.png","category":"General","country":"México","url":"https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8"},{"id":"ch_39","name":"ADN 40","logo":"https://i.imgur.com/Og17U9N.png","category":"News","country":"México","url":"https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8"},{"id":"ch_40","name":"Alcance TV","logo":"https://i.imgur.com/5nYjRlb.png","category":"Religious","country":"México","url":"https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8"},{"id":"ch_41","name":"AMX Noticias","logo":"https://i.imgur.com/snIU1UA.jpg","category":"News","country":"México","url":"https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8"},{"id":"ch_42","name":"Antena TV","logo":"https://i.imgur.com/1sAgSME.png","category":"General","country":"México","url":"https://5ca9af4645e15.streamlock.net/grd/videogrd/playlist.m3u8"},{"id":"ch_44","name":"Sony One Hits Acción HD","logo":"assets/logos/axn.svg","category":"Cine & Series","country":"México","url":"https://de9yx47crxs6l.cloudfront.net/playlist.m3u8"},{"id":"ch_46","name":"Azteca 7 HD","logo":"https://i.imgur.com/UtFXjIn.png","category":"General","country":"México","url":"https://zonatv.sbs/canales/azteca7/","isEmbed":true},{"id":"ch_47","name":"Azteca Deportes Network","logo":"https://match-images.icdb.tv/5913207f2494844101287828e87625eb.jpg","category":"Sports","country":"México","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_48","name":"Azteca Internacional","logo":"assets/logos/azteca_int.svg","category":"Entertainment","country":"México","url":"https://azt-mun.otteravision.com/azt/mun/mun.m3u8"},{"id":"ch_49","name":"Azteca Uno HD","logo":"https://i.imgur.com/rRxgBtI.png","category":"General","country":"México","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_50","name":"B15 Fresnillo","logo":"https://i.imgur.com/kaUhEQy.png","category":"General","country":"México","url":"https://s5.mexside.net:1936/lsac/lsac/playlist.m3u8"},{"id":"ch_51","name":"B15 Zacatecas","logo":"https://i.imgur.com/kaUhEQy.png","category":"General","country":"México","url":"https://s5.mexside.net:1936/envio2/envio2/playlist.m3u8"},{"id":"ch_53","name":"Bandamax HD","logo":"https://i.imgur.com/4DfnOTA.png","category":"Music","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/5wmhxwdb4l/out/v1/d7b375eb0f1c462f9090428cf2a1e132/cenc.mpd","drm":{"42095c4a98de2d937e8dd9d59a0da424":"8a4f2ab708e8af3daf9e5bf071f98d05"}},{"id":"ch_54","name":"BitMe HD","logo":"https://i.imgur.com/79hrcx8.png","category":"Entertainment","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/qej0n9zmvv/out/v1/93a227dbeef84293b95683c10fd88da2/cenc.mpd","drm":{"391ad12844fdb7c127e2c7ba23582b3b":"6c9b3103cd519fcad556e84f918998cd"}},{"id":"ch_56","name":"Canal 5 HD","logo":"https://i.imgur.com/uZdVSoW.png","category":"General","country":"México","url":"https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd","drm":{"d695093ea3e66d75a4d213a3e2cbf360":"01be3f645e89a067d2786c295f68dde4"}},{"id":"ch_58","name":"Canal 5 TV Cozumel","logo":"https://i.imgur.com/0nzNMuP.jpeg","category":"General","country":"México","url":"https://video0.rogohosting.com:19360/tvcozumel/tvcozumel.m3u8"},{"id":"ch_60","name":"Canal 10 Durango","logo":"https://i.imgur.com/H34quHQ.png","category":"General","country":"México","url":"https://5e50264bd6766.streamlock.net/canal10durango/videocanal10durango/playlist.m3u8"},{"id":"ch_70","name":"Canal 22 Nacional","logo":"https://i.imgur.com/6qiYvhe.png","category":"General","country":"México","url":"https://5fc584f3f19c9.streamlock.net/canal22/smil:canal22.smil/playlist.m3u8"},{"id":"ch_71","name":"3Cat Cameres del temps","logo":"https://i.imgur.com/zXy2kbe.png","category":"Public","country":"España","url":"https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8"},{"id":"ch_75","name":"3Cat Plats bruts","logo":"https://i.imgur.com/49ZENis.png","category":"Classic","country":"España","url":"https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8"},{"id":"ch_76","name":"3CatInfo","logo":"assets/logos/3catinfo.svg","category":"News","country":"España","url":"https://directes-tv-int.3catdirectes.cat/live-origin/canal324-hls/master.m3u8"},{"id":"ch_77","name":"7TV","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://especial7tv.gestec-video.com/hls/regional.m3u8"},{"id":"ch_78","name":"7TV Cordoba","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8"},{"id":"ch_79","name":"7TV Jaen","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8"},{"id":"ch_80","name":"7TV Jerez","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8"},{"id":"ch_81","name":"7TV Malaga","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8"},{"id":"ch_82","name":"7TV Sevilla","logo":"https://i.imgur.com/rnzMR9R.png","category":"General","country":"España","url":"https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8"},{"id":"ch_83","name":"8 La Marina TV","logo":"https://i.imgur.com/BTJvvBK.png","category":"General","country":"España","url":"https://streaming005.gestec-video.com/hls/canal24.m3u8"},{"id":"ch_85","name":"12tv","logo":"https://i.imgur.com/VSTgXsh.png","category":"General","country":"España","url":"https://cloud.fastchannel.es/mic/manifiest/hls/12tv/12tv.m3u8"},{"id":"ch_86","name":"24 Horas","logo":"https://i.ibb.co/21sXZ3GT/24h.png","category":"News","country":"España","url":"https://ztnr.rtve.es/ztnr/1694255.m3u8"},{"id":"ch_88","name":"24 Horas Catalunya","logo":"https://i.ibb.co/21sXZ3GT/24h.png","category":"News","country":"España","url":"https://ztnr.rtve.es/ztnr/4952053.m3u8"},{"id":"ch_89","name":"28 kanala","logo":"https://i.imgur.com/DyvK28q.png","category":"General","country":"España","url":"https://streaming.28kanala.eus/hls/z.m3u8"},{"id":"ch_94","name":"A Punt","logo":"assets/logos/apunt.svg","category":"General","country":"España","url":"https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8"},{"id":"ch_95","name":"Activa TV","logo":"https://i.imgur.com/VCUZKiw.png","category":"Music","country":"España","url":"https://streamtv.mediasector.es/hls/activatv/index.m3u8"},{"id":"ch_97","name":"Alacanti TV","logo":"https://i.imgur.com/pcWU6e1.png","category":"General","country":"España","url":"https://streaming01.gestec-video.com/hls/artequatreAlacanti.m3u8"},{"id":"ch_103","name":"30A Golf Kingdom","logo":"https://i.imgur.com/Lv53nh4.png","category":"Sports","country":"Internacional","url":"https://30a-tv.com/feeds/vidaa/golf.m3u8"},{"id":"ch_104","name":"A Spor SD","logo":"https://i.imgur.com/ZhkZzLf.png","category":"Sports","country":"Internacional","url":"https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"},{"id":"ch_105","name":"ACC Digital Network","logo":"https://i.imgur.com/V6Kaqha.png","category":"Sports","country":"Internacional","url":"https://raycom-accdn-firetv.amagi.tv/playlist.m3u8"},{"id":"ch_107","name":"ACI Sport TV SD","logo":"https://i.imgur.com/U8cHMOt.png","category":"Sports","country":"Internacional","url":"https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8"},{"id":"ch_109","name":"ADO TV","logo":"https://i.imgur.com/pxFamLr.png","category":"Kids","country":"Internacional","url":"https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8"},{"id":"ch_110","name":"Africa 24 Sport","logo":"https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1","category":"News","country":"Internacional","url":"https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8"},{"id":"ch_111","name":"Al Iraqia Sport","logo":"https://i.imgur.com/DrrlxTO.png","category":"Sports","country":"Internacional","url":"https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"},{"id":"ch_113","name":"American Ninja Warrior","logo":"https://raw.githubusercontent.com/RoqueDJ/iptv-svg/main/1792421696158.png","category":"Sports","country":"Internacional","url":"https://d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads.xumo_channelId=99951318&ads.asnw=169843&ads.afid=405342864&ads.sfid=19647852&ads.csid=xumo_web_NBCUAmericanNinjaWarrior_ssai_cro&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads._fw_did=a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_vcid2=512116:a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads.appName=XumoPlay&ads.xumo_contentId=4063&ads.xumo_contentName=NBCUAmericanNinjaWarrior&ads.xumo_providerId=4063&ads.xumo_providerName=NBCUAmericanNinjaWarrior&ads.channelId=99951318"},{"id":"ch_123","name":"AS3 Sport TV","logo":"https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg","category":"Sports","country":"Internacional","url":"https://streamtv.as3sport.online:3394/hybrid/play.m3u8"},{"id":"ch_124","name":"Astrahan.Ru Sport","logo":"https://i.imgur.com/BKaEtqL.png","category":"Sports","country":"Internacional","url":"https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8"},{"id":"ch_125","name":"ATG Live","logo":"https://i.imgur.com/bPWFXkL.png","category":"Sports","country":"Internacional","url":"https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8"},{"id":"ch_128","name":"Azteca Deportes Network","logo":"https://match-images.icdb.tv/5913207f2494844101287828e87625eb.jpg","category":"Sports","country":"Internacional","url":"https://azt-oo.otteravision.com/out/v1/da53d7d388be437e92bf8f464018eb48/index.m3u8"},{"id":"ch_129","name":"Bahrain Sports 1","logo":"https://i.imgur.com/fBpLsbC.png","category":"Sports","country":"Internacional","url":"https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"},{"id":"ch_130","name":"Bahrain Sports 2","logo":"https://i.imgur.com/ZkuZmIo.png","category":"Sports","country":"Internacional","url":"https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"},{"id":"ch_131","name":"4Dmas Noticias TV","logo":"https://i.ibb.co/1fb5BtN/unnamed.png","category":"News","country":"Internacional","url":"https://rds3.desdeparaguay.net/4dmasnoticiastv/4dmasnoticiastv/playlist.m3u8"},{"id":"ch_132","name":"4TV News","logo":"https://jiotvimages.cdn.jio.com/dare_images/images/4_TV.png","category":"News","country":"Internacional","url":"https://cdn.pishow.tv/ott/live/1007/master.m3u8"},{"id":"ch_134","name":"9 Plus News","logo":"https://jiotvimages.cdn.jio.com/dare_images/images/9plusnews.png","category":"News","country":"Internacional","url":"https://stream.ottlive.co.in/9plusnews/index.m3u8"},{"id":"ch_136","name":"24/7 Canal de Noticias","logo":"https://i.imgur.com/4hDCB1M.png","category":"News","country":"Internacional","url":"https://panel.host-live.com:19360/cn247tv/cn247tv.m3u8"},{"id":"ch_137","name":"24 News","logo":"https://sund-images.sunnxt.com/202222/300x300_24News_202222_d63feca0-79ae-47ea-b75a-66c17d456f4c.png","category":"News","country":"Internacional","url":"https://mumt07.tangotv.in/zHjX9OFlTWENTYFOURNEWS/index.m3u8"},{"id":"ch_138","name":"24 News HD","logo":"assets/logos/24news.svg","category":"News","country":"Internacional","url":"https://cdn4.mjunoon.tv:8087/streamtest/146M/chunks.m3u8"},{"id":"ch_141","name":"360° News","logo":"https://i.imgur.com/YXDeX8q.png","category":"News","country":"Internacional","url":"https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-03-srt.smil/playlist.m3u8"},{"id":"ch_142","name":"365 News","logo":"https://i.imgur.com/8I6PWof.png","category":"News","country":"Internacional","url":"https://cdn4.mjunoon.tv:8087/streamtest/140M/chunks.m3u8"},{"id":"ch_144","name":"ABC News","logo":"https://i.imgur.com/BrW7gk8.png","category":"News","country":"Internacional","url":"https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8"},{"id":"ch_145","name":"ABC News Live 1","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8"},{"id":"ch_146","name":"ABC News Live 2","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8"},{"id":"ch_147","name":"ABC News Live 3","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023562/abcnewshudson3/master.m3u8"},{"id":"ch_148","name":"ABC News Live 4","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023563/abcnewshudson4/master.m3u8"},{"id":"ch_149","name":"ABC News Live 5","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023564/abcnewshudson5/master.m3u8"},{"id":"ch_150","name":"ABC News Live 6","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023565/abcnewshudson6/master.m3u8"},{"id":"ch_151","name":"ABC News Live 7","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023566/abcnewshudson7/master.m3u8"},{"id":"ch_152","name":"ABC News Live 8","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023567/abcnewshudson8/master.m3u8"},{"id":"ch_153","name":"ABC News Live 9","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023568/abcnewshudson9/master.m3u8"},{"id":"ch_154","name":"ABC News Live 10","logo":"assets/logos/abc_news.svg","category":"News","country":"Internacional","url":"https://abcnews-streams.akamaized.net/hls/live/2023569/abcnewshudson10/master.m3u8"},{"id":"ch_157","name":"ABP News","logo":"https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540","category":"News","country":"Internacional","url":"https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-472500/abpnews/master.m3u8"},{"id":"ch_158","name":"Africanews English","logo":"https://i.imgur.com/5UxU4zc.png","category":"News","country":"Internacional","url":"https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8"},{"id":"ch_159","name":"Africanews French","logo":"https://i.imgur.com/5UxU4zc.png","category":"News","country":"Internacional","url":"https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8"},{"id":"ch_161","name":"3ABN Kids","logo":"https://i.imgur.com/z3npqO1.png","category":"Animation","country":"Internacional","url":"https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8"},{"id":"ch_162","name":"4 Fun Kids (576i)","logo":"https://i.imgur.com/2JO5Y8c.png","category":"Kids","country":"Internacional","url":"https://stream.4fun.tv:8889/hls/4fk.m3u8"},{"id":"ch_164","name":"13 Kids","logo":"https://i.imgur.com/8WJUbSD.png","category":"Kids","country":"Internacional","url":"https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8"},{"id":"ch_167","name":"ABC Entertains","logo":"assets/logos/abc_ent.svg","category":"Education","country":"Internacional","url":"https://c.mjh.nz/abc-me.m3u8"},{"id":"ch_168","name":"ABC Kids","logo":"https://static.wikia.nocookie.net/logopedia/images/2/29/ABC_Kids_%282020%29.svg/revision/latest/scale-to-width-down/512","category":"Kids","country":"Internacional","url":"https://c.mjh.nz/abc-kids.m3u8"},{"id":"ch_169","name":"ADO TV","logo":"https://i.imgur.com/pxFamLr.png","category":"Kids","country":"Internacional","url":"https://strhls.streamakaci.tv/ortb/ortb2-multi/playlist.m3u8"},{"id":"ch_170","name":"Afarin Baxcha","logo":"https://i.postimg.cc/4xRkBDRx/Afarin-Baxcha-200.png","category":"Kids","country":"Internacional","url":"https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8"},{"id":"ch_171","name":"Afarin TV","logo":"https://i.imgur.com/6MnXD7g.png","category":"Kids","country":"Internacional","url":"https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"},{"id":"ch_172","name":"Akili Kids!","logo":"https://i.imgur.com/xFm2co6.png","category":"Kids","country":"Internacional","url":"https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8"},{"id":"ch_175","name":"Aqlvoy","logo":"https://i.imgur.com/ekF5cAi.png","category":"Kids","country":"Internacional","url":"https://stream8.cinerama.uz/1205/tracks-v1a1/mono.m3u8"},{"id":"ch_176","name":"Atfal & Mawaheb TV","logo":"https://i.imgur.com/Y2BqP9m.png","category":"Kids","country":"Internacional","url":"https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"}];
 
     // State
     var customChannels = [];
@@ -133,6 +133,7 @@
       updateCounts();
       renderChannels();
       renderRecentChannels();
+      initMiniFloatingPlayer();
 
       // Check if URL has a specific channel
       var params = new URLSearchParams(window.location.search);
@@ -442,6 +443,7 @@
       updateActiveChannelCard(c.id);
       recordTvHistory(c);
       updateChannelDeepLink(c);
+      markMiniPlayerActive(c.name);
 
       // Scroll to player smoothly on small screens
       if(window.innerWidth < 800){
@@ -829,7 +831,7 @@
         {
           id: 'vip_olimpia_concacaf',
           name: 'Copa Centroamericana CONCACAF HD (Olimpia vs Cartaginés / Internacional)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Honduras',
           url: 'https://streamxhd.sbs/live1.php?stream=disney5',
@@ -863,7 +865,7 @@
         {
           id: 'vip_tigo_sports_ca',
           name: 'Tigo Sports & Fútbol Centroamericano HD (Liga Nacional, Concacaf & Centroamérica)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Tigo_Sports_2025.png/960px-Tigo_Sports_2025.png',
+          logo: 'assets/logos/tigo_sports.svg',
           category: 'Deportes',
           country: 'Honduras',
           url: 'https://streamxhd.sbs/live1.php?stream=futv',
@@ -880,7 +882,7 @@
         {
           id: 'vip_dsports',
           name: 'DSports 1 HD (DirecTV Sports - LaLiga & Sudamericana)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/DSports_logo.png/640px-DSports_logo.png',
+          logo: 'assets/logos/dsports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://a49live-pv-ta-amazon.akamaized.net/gru-nitro/live/clients/dash/enc/p2uelx03f8/out/v1/6394db35d71a4f48bf34300ae9ec9889/cenc.mpd',
@@ -897,7 +899,7 @@
         {
           id: 'vip_dsports_plus',
           name: 'DSports Plus HD (Eventos Especiales & Copa)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/DSports_logo.png/640px-DSports_logo.png',
+          logo: 'assets/logos/dsports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://a49live-pv-ta-amazon.akamaized.net/gru-nitro/live/clients/dash/enc/9bwnwl4oqk/out/v1/3fda5baf7b1b47e8b80ff18979d55b52/cenc.mpd',
@@ -913,7 +915,7 @@
         {
           id: 'vip_dsports_2',
           name: 'DSports 2 HD (LaLiga & Fútbol Europeo)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/DSports_logo.png/640px-DSports_logo.png',
+          logo: 'assets/logos/dsports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=dsports2',
@@ -928,7 +930,7 @@
         {
           id: 'vip_tudn_mx',
           name: 'TUDN HD (Liga MX, Concacaf & Champions)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/TUDN_logo.svg/800px-TUDN_logo.svg.png',
+          logo: 'assets/logos/tudn.svg',
           category: 'Deportes',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd',
@@ -945,7 +947,7 @@
         {
           id: 'vip_tyc_sports',
           name: 'TyC Sports HD (Fútbol Argentino & Copa)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/TyC_Sports_logo_2020.svg/800px-TyC_Sports_logo_2020.svg.png',
+          logo: 'assets/logos/tyc_sports.svg',
           category: 'Deportes',
           country: 'Argentina',
           url: 'https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8',
@@ -961,7 +963,7 @@
         {
           id: 'vip_realmadrid_tv',
           name: 'Real Madrid TV (Oficial HD 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Real_Madrid_TV_logo.svg/800px-Real_Madrid_TV_logo.svg.png',
+          logo: 'assets/logos/realmadrid.svg',
           category: 'Deportes',
           country: 'España',
           url: 'https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8',
@@ -975,7 +977,7 @@
         {
           id: 'vip_adrenalina_sports',
           name: 'Adrenalina Sports HD (UFC, MMA & Boxeo)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/UFC_logo.svg/800px-UFC_logo.svg.png',
+          logo: 'assets/logos/ufc.svg',
           category: 'Deportes',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ntkdl68eob/out/v1/bd5dfb7676994383881bc6e71877d29d/cenc.mpd',
@@ -990,7 +992,7 @@
         {
           id: 'vip_espn_1',
           name: 'ESPN 1 HD (Champions League, Concacaf & Premier)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=espn',
@@ -1006,7 +1008,7 @@
         {
           id: 'vip_espn_2',
           name: 'ESPN 2 HD (Premier League, Concacaf & Serie A)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=espn2',
@@ -1022,7 +1024,7 @@
         {
           id: 'vip_espn_3',
           name: 'ESPN 3 HD (Bundesliga, NBA, Tenis & F1)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamtp99a.sbs/global1.php?stream=espn3',
@@ -1038,7 +1040,7 @@
         {
           id: 'vip_espn_4',
           name: 'ESPN 4 HD (Ligue 1, Concacaf & Libertadores)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamtp99a.sbs/global1.php?stream=espn4',
@@ -1053,7 +1055,7 @@
         {
           id: 'vip_espn_5',
           name: 'ESPN 5 HD (NBA, NFL & Fútbol Internacional)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamtp99a.sbs/global1.php?stream=espn5',
@@ -1068,7 +1070,7 @@
         {
           id: 'vip_espn_6',
           name: 'ESPN 6 HD (Eventos & Torneos)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamtp99a.sbs/global1.php?stream=espn6',
@@ -1083,7 +1085,7 @@
         {
           id: 'vip_espn_7',
           name: 'ESPN 7 HD (Multideporte 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamtp99a.sbs/global1.php?stream=espn7',
@@ -1098,7 +1100,7 @@
         {
           id: 'vip_espn_premium',
           name: 'ESPN Premium HD (Fútbol Argentino)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png',
+          logo: 'assets/logos/espn.svg',
           category: 'Deportes',
           country: 'Argentina',
           url: 'https://streamtp99a.sbs/global1.php?stream=espnpremium',
@@ -1114,7 +1116,7 @@
         {
           id: 'vip_fox_sports_1',
           name: 'Fox Sports 1 HD (Concacaf, Libertadores & UFC)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Fox_Sports_logo.svg/800px-Fox_Sports_logo.svg.png',
+          logo: 'assets/logos/fox_sports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=fox1ar',
@@ -1130,7 +1132,7 @@
         {
           id: 'vip_fox_sports_2',
           name: 'Fox Sports 2 HD (Libertadores & WWE)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Fox_Sports_logo.svg/800px-Fox_Sports_logo.svg.png',
+          logo: 'assets/logos/fox_sports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=fox2ar',
@@ -1145,7 +1147,7 @@
         {
           id: 'vip_fox_sports_3',
           name: 'Fox Sports 3 HD (Fórmula 1 & Motor)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Fox_Sports_logo.svg/800px-Fox_Sports_logo.svg.png',
+          logo: 'assets/logos/fox_sports.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://streamxhd.sbs/live1.php?stream=foxsports3mx',
@@ -1160,7 +1162,7 @@
         {
           id: 'vip_tnt_sports',
           name: 'TNT Sports HD (Fútbol Argentino & Chile)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/TNT_Sports_2023.svg/800px-TNT_Sports_2023.svg.png',
+          logo: 'assets/logos/tnt_sports.svg',
           category: 'Deportes',
           country: 'Argentina',
           url: 'https://streamxhd.sbs/live1.php?stream=tntsports',
@@ -1176,7 +1178,7 @@
         {
           id: 'vip_win_sports_plus',
           name: 'Win Sports + HD (Fútbol Colombiano)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Win_Sports%2B_logo.png/640px-Win_Sports%2B_logo.png',
+          logo: 'assets/logos/win_sports.svg',
           category: 'Deportes',
           country: 'Colombia',
           url: 'https://streamxhd.sbs/live1.php?stream=winplus',
@@ -1192,7 +1194,7 @@
         {
           id: 'vip_dazn_laliga',
           name: 'DAZN LaLiga HD (LaLiga EA Sports)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/DAZN_Logo.svg/800px-DAZN_Logo.svg.png',
+          logo: 'assets/logos/dazn.svg',
           category: 'Deportes',
           country: 'España',
           url: 'https://streamxhd.sbs/live1.php?stream=daznlaliga',
@@ -1207,7 +1209,7 @@
         {
           id: 'vip_movistar_laliga',
           name: 'Movistar LaLiga TV HD (España)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Movistar_Plus%2B_logo.svg/800px-Movistar_Plus%2B_logo.svg.png',
+          logo: 'assets/logos/movistar.svg',
           category: 'Deportes',
           country: 'España',
           url: 'https://streamxhd.sbs/live1.php?stream=mlaliga',
@@ -1222,7 +1224,7 @@
         {
           id: 'vip_dazn_f1',
           name: 'DAZN Fórmula 1 & Motor HD (24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/F1.svg/800px-F1.svg.png',
+          logo: 'assets/logos/f1.svg',
           category: 'Deportes',
           country: 'España',
           url: 'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8',
@@ -1237,7 +1239,7 @@
         {
           id: 'vip_gol_tv',
           name: 'GOL TV Latino HD (Fútbol Sudamericano)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Gol_Play_logo.svg/800px-Gol_Play_logo.svg.png',
+          logo: 'assets/logos/goltv.svg',
           category: 'Deportes',
           country: 'Internacional',
           url: 'https://zonatv.sbs/canales/goltvlatino/',
@@ -1260,7 +1262,7 @@
         {
           id: 'ent_distrito_comedia',
           name: 'Distrito Comedia HD (Humor & Series 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Distrito_Comedia_logo_2018.png/640px-Distrito_Comedia_logo_2018.png',
+          logo: 'assets/logos/distrito_comedia.svg',
           category: 'Comedia',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/jainwiiq5g/out/v1/1094f5319566443cb6a9000810384a1a/cenc.mpd',
@@ -1275,7 +1277,7 @@
         {
           id: 'ent_universal_comedy',
           name: 'Universal Comedy HD (Sitcoms & Comedia)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Universal_TV_logo_2018.svg/800px-Universal_TV_logo_2018.svg.png',
+          logo: 'assets/logos/universal.svg',
           category: 'Comedia',
           country: 'Latinoamérica',
           url: 'https://a194live-pv-ta-amazon.akamaized.net/iad-nitro/live/clients/dash/enc/tcwhp6ginq/out/v1/a7f63b59eee140389a64ad9f23a9270c/cenc.mpd',
@@ -1290,7 +1292,7 @@
         {
           id: 'ent_sony_comedia',
           name: 'Sony One Series Comedia HD (24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sony_Channel_logo_2019.svg/800px-Sony_Channel_logo_2019.svg.png',
+          logo: 'assets/logos/sony.svg',
           category: 'Comedia',
           country: 'Latinoamérica',
           url: 'https://d1fhd07bw4d2d6.cloudfront.net/playlist.m3u8',
@@ -1300,7 +1302,7 @@
         {
           id: 'ent_runtime_comedia',
           name: 'Runtime Comedia HD (Cine de Humor 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Comedy_Central_2018.svg/800px-Comedy_Central_2018.svg.png',
+          logo: 'assets/logos/comedy.svg',
           category: 'Comedia',
           country: 'Latinoamérica',
           url: 'https://stream.ads.ottera.tv/playlist.m3u8?network_id=2553',
@@ -1310,7 +1312,7 @@
         {
           id: 'ent_las_estrellas',
           name: 'Las Estrellas HD (Comedia, Shows & Novelas)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Las_Estrellas_2016.svg/800px-Las_Estrellas_2016.svg.png',
+          logo: 'assets/logos/las_estrellas.svg',
           category: 'Comedia',
           country: 'México',
           url: 'https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8',
@@ -1324,7 +1326,7 @@
         {
           id: 'ent_unicable',
           name: 'Unicable HD (Late Nights, Comedia & Shows)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Las_Estrellas_2016.svg/800px-Las_Estrellas_2016.svg.png',
+          logo: 'assets/logos/las_estrellas.svg',
           category: 'Comedia',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/rgx3cl4qyp/out/v1/11445a00c6cb4ddabf440068396cd2f0/cenc.mpd',
@@ -1346,7 +1348,7 @@
         {
           id: 'ent_telehit',
           name: 'Telehit HD (Humor, Entretenimiento & Música)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/800px-Cartoon_Network_2010_logo.svg.png',
+          logo: 'assets/logos/telehit.svg',
           category: 'Comedia',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/69onjpmgph/out/v1/bffe5e192607426d850350fcb751674b/cenc.mpd',
@@ -1357,7 +1359,7 @@
         {
           id: 'ent_tbs_comedy',
           name: 'TBS Comedy & Series HD',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Comedy_Central_2018.svg/800px-Comedy_Central_2018.svg.png',
+          logo: 'assets/logos/comedy.svg',
           category: 'Comedia',
           country: 'Internacional',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/jainwiiq5g/out/v1/1094f5319566443cb6a9000810384a1a/cenc.mpd',
@@ -1376,7 +1378,7 @@
         {
           id: 'ent_golden',
           name: 'Golden HD (Éxitos de Cine 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Canal_Golden_logo.png/640px-Canal_Golden_logo.png',
+          logo: 'assets/logos/golden.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/ox4csgyamg/out/v1/95cf9c4df3d542f6812f382a52771327/cenc.mpd',
@@ -1387,7 +1389,7 @@
         {
           id: 'ent_golden_premier',
           name: 'Golden Premier HD (Estrenos VIP de Taquilla)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Canal_Golden_logo.png/640px-Canal_Golden_logo.png',
+          logo: 'assets/logos/golden.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/1pyrprmguo/out/v1/e63748f718754f6ca76df9ce757b10f5/cenc.mpd',
@@ -1398,7 +1400,7 @@
         {
           id: 'ent_golden_edge',
           name: 'Golden Edge HD (Cine de Acción & Suspenso)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Canal_Golden_logo.png/640px-Canal_Golden_logo.png',
+          logo: 'assets/logos/golden.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/xv3tnoayi8/out/v1/46aaaeb778de4cd39893d88a7f93b05a/cenc.mpd',
@@ -1409,7 +1411,7 @@
         {
           id: 'ent_golden_plus',
           name: 'Golden Plus HD (Blockbusters de Hollywood)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Canal_Golden_logo.png/640px-Canal_Golden_logo.png',
+          logo: 'assets/logos/golden.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/dash/enc/o09knwldwh/out/v1/15f9f74c888e4fdd9815ea94635ae4db/cenc.mpd',
@@ -1420,7 +1422,7 @@
         {
           id: 'ent_universal_cinema',
           name: 'Universal Cinema HD (Películas de Hollywood)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Universal_TV_logo_2018.svg/800px-Universal_TV_logo_2018.svg.png',
+          logo: 'assets/logos/universal.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://a194live-pv-ta-amazon.akamaized.net/iad-nitro/live/clients/dash/enc/4zoxgjxgur/out/v1/390ab02862ab46e5a6c8bbffe63287aa/cenc.mpd',
@@ -1431,7 +1433,7 @@
         {
           id: 'ent_universal_premiere',
           name: 'Universal Premiere HD (Series Estreno)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Universal_TV_logo_2018.svg/800px-Universal_TV_logo_2018.svg.png',
+          logo: 'assets/logos/universal.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://a194live-pv-ta-amazon.akamaized.net/iad-nitro/live/clients/dash/enc/ciqsqqxp8g/out/v1/e9283351f50849a8ab602a894772649f/cenc.mpd',
@@ -1442,7 +1444,7 @@
         {
           id: 'ent_universal_crime',
           name: 'Universal Crime HD (Series Policiales & Acción)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Universal_TV_logo_2018.svg/800px-Universal_TV_logo_2018.svg.png',
+          logo: 'assets/logos/universal.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://a194live-pv-ta-amazon.akamaized.net/iad-nitro/live/clients/dash/enc/xuvkx1kkfl/out/v1/6a977f46a77b4a03a1e55db484c1695a/cenc.mpd',
@@ -1453,7 +1455,7 @@
         {
           id: 'ent_universal_reality',
           name: 'Universal Reality HD (Realities & Drama)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Universal_TV_logo_2018.svg/800px-Universal_TV_logo_2018.svg.png',
+          logo: 'assets/logos/universal.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://a194live-pv-ta-amazon.akamaized.net/iad-nitro/live/clients/dash/enc/tezhlmgs1w/out/v1/362fef2b778b4531b4e0dd3db6acf805/cenc.mpd',
@@ -1464,7 +1466,7 @@
         {
           id: 'ent_sony_cine',
           name: 'Sony Cine HD (Películas en Español 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sony_Channel_logo_2019.svg/800px-Sony_Channel_logo_2019.svg.png',
+          logo: 'assets/logos/sony.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://a-cdn.klowdtv.com:443/803B48A/a-klowdtv.com/live1/cine_720p/playlist.m3u8',
@@ -1474,7 +1476,7 @@
         {
           id: 'ent_sony_accion',
           name: 'Sony One Hits Acción HD (Cine de Acción)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sony_Channel_logo_2019.svg/800px-Sony_Channel_logo_2019.svg.png',
+          logo: 'assets/logos/sony.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://de9yx47crxs6l.cloudfront.net/playlist.m3u8',
@@ -1484,7 +1486,7 @@
         {
           id: 'ent_sony_blacklist',
           name: 'Sony One: The Blacklist HD (Serie 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sony_Channel_logo_2019.svg/800px-Sony_Channel_logo_2019.svg.png',
+          logo: 'assets/logos/sony.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://db57ce9cb585443b89cc08f6e6d00a61.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-834-ES-SONYONETHEBLACKLIST-LG_ES/playlist.m3u8',
@@ -1494,7 +1496,7 @@
         {
           id: 'ent_depelicula',
           name: 'De Película HD (Cine Mexicano Clásico)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/De_Pel%C3%ADcula_logo.png/640px-De_Pel%C3%ADcula_logo.png',
+          logo: 'assets/logos/depelicula.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/qhi3aitwuj/out/v1/188aaa2e1fce4dfa809d22d690795df5/cenc.mpd',
@@ -1509,7 +1511,7 @@
         {
           id: 'ent_tlnovelas',
           name: 'TLNovelas HD (Grandes Telenovelas 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/TNT_Novelas_logo.svg/800px-TNT_Novelas_logo.svg.png',
+          logo: 'assets/logos/tlnovelas.svg',
           category: 'Cine & Series',
           country: 'México',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/dash/enc/tzgm3ypc9h/out/v1/df58cea12d064dd5b579f99d55c650b7/cenc.mpd',
@@ -1520,7 +1522,7 @@
         {
           id: 'ent_sony_novelas',
           name: 'Sony Novelas HD (Series & Dramas Latinos)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sony_Channel_logo_2019.svg/800px-Sony_Channel_logo_2019.svg.png',
+          logo: 'assets/logos/sony.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://teleon.tv/stream/cG5wODQ1NTkxMHBucDg0.m3u8',
@@ -1530,7 +1532,7 @@
         {
           id: 'ent_cine_estrella',
           name: 'Todo Cine HD (Películas en Español 24/7)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Cinecanal_logo_2019.svg/800px-Cinecanal_logo_2019.svg.png',
+          logo: 'assets/logos/cine_hd.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://aegis-cloudfront-1.tubi.video/be9224ff-0bff-440d-aa84-40afcb2150b5/playlist.m3u8',
@@ -1544,7 +1546,7 @@
         {
           id: 'ent_runtime_accion',
           name: 'Runtime Acción HD (Películas de Acción)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Canal_Space_2020.svg/800px-Canal_Space_2020.svg.png',
+          logo: 'assets/logos/space.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://stream.ads.ottera.tv/playlist.m3u8?network_id=2552',
@@ -1564,7 +1566,7 @@
         {
           id: 'ent_hbo',
           name: 'HBO HD (Cine Premium & Series)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/800px-HBO_logo.svg.png',
+          logo: 'assets/logos/hbo.svg',
           category: 'Cine & Series',
           country: 'Latinoamérica',
           url: 'https://zonatv.sbs/canales/hbo/',
@@ -1580,7 +1582,7 @@
         {
           id: 'ent_tnt_series',
           name: 'TNT & AMC Series HD (Acción & Drama)',
-          logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TNT_Series_logo_2016.svg/800px-TNT_Series_logo_2016.svg.png',
+          logo: 'assets/logos/tnt_series.svg',
           category: 'Cine & Series',
           country: 'Internacional',
           url: 'https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash/enc/1pyrprmguo/out/v1/e63748f718754f6ca76df9ce757b10f5/cenc.mpd',
@@ -2228,6 +2230,7 @@
       document.getElementById('playingCategory').textContent = serverName;
       document.getElementById('playingCountry').textContent = '⚽ Deportes';
       setStreamHealth('🟢 ' + serverName, 'ok');
+      markMiniPlayerActive(matchTitle);
 
       // Render Match Server Switcher Bar if match has multiple options
       var bar = document.getElementById('channelServerBar');
@@ -2639,4 +2642,83 @@
       }
       applyTvBackup(val);
       if(ta) ta.value = '';
+    }
+
+    // 6. Sticky Floating Mini-Player Engine (IntersectionObserver - Zero Playback Reload)
+    var miniFloatEnabled = (function(){
+      try {
+        var v = localStorage.getItem('duarte_tv_minifloat');
+        return v === null ? true : (v === '1');
+      } catch(e){ return true; }
+    })();
+    var miniFloatDismissed = false;
+    var hasActiveTvStream = false;
+    var isAnchorOutOfView = false;
+
+    function updateMiniFloatToggleUI(){
+      var btn = document.getElementById('btnMiniFloatToggle');
+      var lbl = document.getElementById('miniFloatLabel');
+      if(lbl) lbl.textContent = miniFloatEnabled ? 'Mini-Flotante: ON' : 'Mini-Flotante: OFF';
+      if(btn){
+        btn.style.color = miniFloatEnabled ? '#34d399' : '#94a3b8';
+        btn.style.borderColor = miniFloatEnabled ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.12)';
+      }
+    }
+
+    function applyMiniPlayerState(){
+      var wrapper = document.getElementById('videoWrapper');
+      var anchor = document.getElementById('videoSlotAnchor');
+      if(!wrapper || !anchor) return;
+      var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      var shouldFloat = hasActiveTvStream && miniFloatEnabled && !miniFloatDismissed && isAnchorOutOfView && !isFs;
+      wrapper.classList.toggle('is-mini-floating', shouldFloat);
+      anchor.classList.toggle('has-floating', shouldFloat);
+    }
+
+    function markMiniPlayerActive(title){
+      hasActiveTvStream = true;
+      miniFloatDismissed = false;
+      var t = document.getElementById('miniPlayerTitle');
+      if(t && title) t.textContent = title;
+      applyMiniPlayerState();
+    }
+
+    function toggleMiniFloatMode(){
+      miniFloatEnabled = !miniFloatEnabled;
+      miniFloatDismissed = false;
+      try { localStorage.setItem('duarte_tv_minifloat', miniFloatEnabled ? '1' : '0'); } catch(e){}
+      updateMiniFloatToggleUI();
+      applyMiniPlayerState();
+      showToast(miniFloatEnabled ? '🧲 Mini-reproductor flotante activado al bajar.' : '🧲 Mini-reproductor flotante desactivado.', 'info');
+    }
+
+    function dismissMiniPlayer(){
+      miniFloatDismissed = true;
+      applyMiniPlayerState();
+    }
+
+    function scrollBackToPlayer(){
+      miniFloatDismissed = false;
+      var stage = document.getElementById('playerStage');
+      if(stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function initMiniFloatingPlayer(){
+      updateMiniFloatToggleUI();
+      var anchor = document.getElementById('videoSlotAnchor');
+      if(!anchor || typeof IntersectionObserver === 'undefined') return;
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            isAnchorOutOfView = false;
+            miniFloatDismissed = false;
+          } else if(entry.boundingClientRect && entry.boundingClientRect.bottom < 80){
+            isAnchorOutOfView = true;
+          }
+          applyMiniPlayerState();
+        });
+      }, { threshold: 0.05 });
+      obs.observe(anchor);
+      document.addEventListener('fullscreenchange', applyMiniPlayerState);
+      document.addEventListener('webkitfullscreenchange', applyMiniPlayerState);
     }

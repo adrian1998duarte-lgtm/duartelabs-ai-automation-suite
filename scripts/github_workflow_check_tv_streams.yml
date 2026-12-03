@@ -1,0 +1,51 @@
+name: DuarteTV Weekly Stream Health Check
+
+on:
+  schedule:
+    # Runs every Monday at 08:00 UTC
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      prune_dead:
+        description: 'Auto-remove offline channels from defaultChannels'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  verify-streams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run DuarteTV Stream Health Verifier
+        run: |
+          if [ "${{ github.event.inputs.prune_dead }}" = "true" ]; then
+            python scripts/check_tv_streams.py --prune-dead
+          else
+            python scripts/check_tv_streams.py
+          fi
+
+      - name: Commit updated health report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/stream_health_report.json docs/assets/tv.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tv): update automated weekly stream health report"
+            git push
+          else
+            echo "No changes to commit."
+          fi

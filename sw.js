@@ -1,5 +1,5 @@
 // DuarteCinema & DuarteTV Pro - High Performance PWA Service Worker
-const CACHE_NAME = 'duartelabs-media-v1.6.0';
+const CACHE_NAME = 'duartelabs-media-v1.7.0';
 const STATIC_ASSETS = [
   './cinema.html',
   './tv.html',
