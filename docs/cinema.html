@@ -66,7 +66,7 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/cinema.css?v=2.0">
+<link rel="stylesheet" href="assets/cinema.css?v=3.0">
 </head>
 <body>
 
@@ -146,6 +146,9 @@ if ('serviceWorker' in navigator) {
         <a id="externalWatchBtn" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:4px 10px;font-size:12px;color:var(--cyan);border-color:rgba(6,182,212,0.4);" title="Abrir reproductor en pestaña externa">
           ↗ Reproductor Externo
         </a>
+        <button id="btnCinemaMiniFloat" onclick="toggleCinemaMiniFloat()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;cursor:pointer;" title="Mantener la película o serie flotando en una esquina mientras exploras el catálogo">
+          🧲 <span id="cinemaMiniFloatLabel">Mini-Flotante: ON</span>
+        </button>
         <button onclick="toggleCinemaLights()" class="nav-btn" id="cinemaLightsBtn" style="padding:4px 10px;font-size:12px;">
           💡 Modo Cine: OFF
         </button>
@@ -241,6 +244,19 @@ if ('serviceWorker' in navigator) {
           <!-- Dynamically populated episode pills -->
         </div>
       </div>
+      <!-- Season Watched Progress Row -->
+      <div id="seasonProgressRow" class="season-progress-row">
+        <div class="season-progress-meta">
+          <span id="seasonProgressText">✅ 0 / 0 vistos (0%)</span>
+          <div class="season-progress-track">
+            <div id="seasonProgressFill" class="season-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="season-progress-actions">
+          <button type="button" class="ep-nav-btn" onclick="playNextUnwatchedEpisode()" title="Saltar al siguiente episodio que aún no has visto">▶️ Siguiente no visto</button>
+          <button type="button" id="btnMarkSeasonWatched" class="ep-nav-btn" onclick="toggleMarkSeasonWatched()" title="Marcar o desmarcar toda la temporada como vista">✓ Marcar T vista</button>
+        </div>
+      </div>
     </div>
 
     <!-- Expandable Visual Episode Guide (TMDB Stills, Titles, Runtime & Synopsis) -->
@@ -252,24 +268,39 @@ if ('serviceWorker' in navigator) {
       <div id="episodeGuideGrid" class="episode-guide-grid"></div>
     </div>
 
-    <!-- Video Wrap Container -->
-    <div class="video-responsive-wrap" id="videoWrap" style="position:relative;">
-      <!-- Floating Exit Fullscreen Button -->
-      <button id="exitFsFloatingBtn" onclick="theaterFullscreen()" style="display:none;position:absolute;top:16px;right:16px;z-index:2147483647;background:rgba(15,23,42,0.92);backdrop-filter:blur(10px);border:1px solid rgba(244,63,94,0.6);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 25px rgba(0,0,0,0.7);align-items:center;gap:6px;transition:all 0.2s;" title="Salir de pantalla completa (o presiona tecla ESC)">
-        <span>✖</span> <span>Salir de Pantalla Completa (ESC)</span>
-      </button>
-
-      <!-- Stream Preload Spinner Overlay -->
-      <div id="playerBufferingOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,5,13,0.92);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.3s ease;">
-        <div style="width:42px;height:42px;border:3px solid rgba(244,63,94,0.2);border-top-color:#f43f5e;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
-        <div style="font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;">
-          <span style="color:#38bdf8;">⚡</span> Conectando al Servidor CDN en Alta Velocidad...
-        </div>
-        <div style="font-size:12px;color:#94a3b8;">
-          Cargando buffer de video en Full HD · Si tarda, cambia de servidor en 1 clic
-        </div>
+    <!-- Video Wrap Container with Floating Mini-Player Anchor -->
+    <div class="cinema-video-anchor" id="cinemaVideoAnchor">
+      <div class="cinema-mini-placeholder" id="cinemaMiniPlaceholder" onclick="scrollBackToCinemaPlayer()">
+        <span>🎬 Reproduciendo en mini-reproductor flotante · <strong>Toca aquí para volver</strong></span>
       </div>
-      <iframe id="cinemaIframe" loading="eager" fetchpriority="high" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen *" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      <div class="video-responsive-wrap" id="videoWrap" style="position:relative;">
+        <!-- Mini Floating Header Bar (only shown when docked in corner) -->
+        <div class="cinema-mini-bar" id="cinemaMiniBar">
+          <span class="cinema-mini-dot"></span>
+          <span class="cinema-mini-title" id="cinemaMiniTitle">DuarteCinema Pro</span>
+          <div class="cinema-mini-actions">
+            <button type="button" class="cinema-mini-btn" onclick="scrollBackToCinemaPlayer()" title="Volver al teatro principal">⬆</button>
+            <button type="button" class="cinema-mini-btn" onclick="dismissCinemaMiniPlayer()" title="Cerrar mini-ventana">✕</button>
+          </div>
+        </div>
+
+        <!-- Floating Exit Fullscreen Button -->
+        <button id="exitFsFloatingBtn" onclick="theaterFullscreen()" style="display:none;position:absolute;top:16px;right:16px;z-index:2147483647;background:rgba(15,23,42,0.92);backdrop-filter:blur(10px);border:1px solid rgba(244,63,94,0.6);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 25px rgba(0,0,0,0.7);align-items:center;gap:6px;transition:all 0.2s;" title="Salir de pantalla completa (o presiona tecla ESC)">
+          <span>✖</span> <span>Salir de Pantalla Completa (ESC)</span>
+        </button>
+
+        <!-- Stream Preload Spinner Overlay -->
+        <div id="playerBufferingOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,5,13,0.92);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.3s ease;">
+          <div style="width:42px;height:42px;border:3px solid rgba(244,63,94,0.2);border-top-color:#f43f5e;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+          <div style="font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;">
+            <span style="color:#38bdf8;">⚡</span> Conectando al Servidor CDN en Alta Velocidad...
+          </div>
+          <div style="font-size:12px;color:#94a3b8;">
+            Cargando buffer de video en Full HD · Si tarda, cambia de servidor en 1 clic
+          </div>
+        </div>
+        <iframe id="cinemaIframe" loading="eager" fetchpriority="high" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen *" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      </div>
     </div>
   </div>
 
@@ -287,6 +318,7 @@ if ('serviceWorker' in navigator) {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div id="detailGenres" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="detailWatchedBtn" onclick="toggleCurrentWatched()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(16,185,129,0.45);color:#6ee7b7;font-weight:700;cursor:pointer;">☑️ Marcar Vista</button>
           <button id="detailFavBtn" onclick="toggleCurrentDetailFavorite()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(244,63,94,0.45);color:#fda4af;font-weight:700;cursor:pointer;">🤍 + Mi Lista</button>
           <button onclick="openCurrentDetailTrailer()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(6,182,212,0.45);color:#38bdf8;font-weight:700;cursor:pointer;">🎬 Ver Tráiler</button>
           <button onclick="shareCurrentTitle()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(168,85,247,0.45);color:#c084fc;font-weight:700;cursor:pointer;">🔗 Compartir</button>
@@ -298,6 +330,20 @@ if ('serviceWorker' in navigator) {
         <div id="detailCastRow" class="cast-strip-row"></div>
       </div>
     </div>
+  </div>
+
+  <!-- SAGA / FRANQUICIA COMPLETA EN ORDEN CRONOLÓGICO (TMDB COLLECTION) -->
+  <div class="shelf-section collection-shelf-box" id="collectionShelfSection" style="display:none;">
+    <div class="shelf-header">
+      <div class="shelf-title">
+        <span>📚</span> <span id="collectionShelfHeading">Saga Completa en Orden</span>
+      </div>
+      <div class="shelf-controls">
+        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', -1)" aria-label="Anterior">‹</button>
+        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', 1)" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+    <div class="shelf-row" id="shelfCollection"></div>
   </div>
 
   <!-- SIMILARES / RECOMENDADOS (SHELF DINÁMICO SEGÚN TÍTULO ACTUAL) -->
@@ -757,6 +803,6 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <div id="cinemaToast" role="status" aria-live="polite" style="position:fixed;bottom:22px;right:22px;z-index:99999999;max-width:380px;padding:12px 18px;border-radius:14px;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid rgba(6,182,212,0.65);box-shadow:0 16px 40px rgba(0,0,0,0.75);font-size:13px;font-weight:600;line-height:1.4;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 0.25s ease, transform 0.25s ease;"></div>
-<script src="assets/cinema.js?v=2.0"></script>
+<script src="assets/cinema.js?v=3.0"></script>
 </body>
 </html>

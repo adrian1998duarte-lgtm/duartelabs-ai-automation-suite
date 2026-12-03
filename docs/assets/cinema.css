@@ -1592,3 +1592,264 @@ input:focus-visible,
   .hero-nav-arrow { display: none; }
   .episode-guide-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================
+   DUARTECINEMA PRO 3.0 — WATCHED, SAGAS & MINI-PLAYER
+   ========================================== */
+
+/* Season Watched Progress Row */
+.season-progress-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.season-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 210px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+.season-progress-track {
+  flex: 1;
+  max-width: 220px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.season-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+  transition: width 0.3s ease;
+}
+.season-progress-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Watched Episode Pill & Card Check */
+.episode-pill.is-watched:not(.active) {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+}
+.episode-watched-toggle {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 4;
+  transition: all 0.18s ease;
+}
+.episode-watched-toggle:hover {
+  border-color: #34d399;
+  color: #fff;
+}
+.episode-watched-toggle.is-watched {
+  background: rgba(16, 185, 129, 0.9);
+  border-color: #34d399;
+  color: #020617;
+}
+
+/* Watched Badge on Poster Cards */
+.watched-poster-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 4;
+  background: rgba(16, 185, 129, 0.92);
+  color: #020617;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.2px;
+}
+
+/* Collection / Saga Complete Shelf */
+.collection-shelf-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  border-radius: 18px;
+  padding: 16px 18px 14px;
+  margin-bottom: 28px;
+}
+.saga-order-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 4;
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+.shelf-card.is-current-saga {
+  border: 2px solid #f43f5e !important;
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.45) !important;
+}
+.saga-now-badge {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  z-index: 4;
+  background: rgba(244, 63, 94, 0.95);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+/* Cinema Floating Mini-Player (Zero-Reload Dock) */
+.cinema-video-anchor {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #050814;
+}
+.cinema-video-anchor > .video-responsive-wrap:not(.is-mini-floating):not(.is-pseudo-fullscreen):not(:fullscreen) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding-top: 0 !important;
+}
+.cinema-mini-placeholder {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.94) 0%, #020617 100%);
+  color: #94a3b8;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+}
+.cinema-mini-placeholder strong {
+  color: #38bdf8;
+}
+.cinema-video-anchor.has-floating > .cinema-mini-placeholder {
+  display: flex;
+}
+.cinema-mini-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.96) 100%);
+  border-bottom: 1px solid rgba(244, 63, 94, 0.4);
+  position: relative;
+  z-index: 20;
+}
+.cinema-mini-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f43f5e;
+  box-shadow: 0 0 8px #f43f5e;
+  flex-shrink: 0;
+}
+.cinema-mini-title {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cinema-mini-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.cinema-mini-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.cinema-mini-btn:hover {
+  background: #f43f5e;
+  border-color: #f43f5e;
+  color: #fff;
+}
+.video-responsive-wrap.is-mini-floating:not(.is-pseudo-fullscreen):not(:fullscreen) {
+  position: fixed !important;
+  bottom: 18px;
+  right: 18px;
+  width: 360px !important;
+  height: 238px !important;
+  padding-top: 0 !important;
+  z-index: 99990 !important;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(244, 63, 94, 0.72);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.92), 0 0 28px rgba(244, 63, 94, 0.32);
+  display: flex !important;
+  flex-direction: column;
+  animation: cinemaMiniIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.video-responsive-wrap.is-mini-floating .cinema-mini-bar {
+  display: flex;
+}
+.video-responsive-wrap.is-mini-floating iframe {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  flex: 1;
+  width: 100% !important;
+  height: calc(100% - 36px) !important;
+}
+@keyframes cinemaMiniIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 768px) {
+  .video-responsive-wrap.is-mini-floating:not(.is-pseudo-fullscreen):not(:fullscreen) {
+    width: 264px !important;
+    height: 184px !important;
+    bottom: 12px;
+    right: 12px;
+  }
+}
