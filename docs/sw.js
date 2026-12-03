@@ -1,9 +1,16 @@
 // DuarteCinema & DuarteTV Pro - High Performance PWA Service Worker
-const CACHE_NAME = 'duartecinema-v1.3.1';
+const CACHE_NAME = 'duartelabs-media-v1.6.0';
 const STATIC_ASSETS = [
   './cinema.html',
+  './tv.html',
+  './assets/cinema.css',
+  './assets/cinema.js',
+  './assets/tv.css',
+  './assets/tv.js',
   './manifest.json',
+  './tv-manifest.json',
   './assets/icon_cinema.png',
+  './assets/icon_tv.png',
   './assets/brand_avatar.jpg'
 ];
 
@@ -13,7 +20,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_ASSETS).catch((err) => {
-        console.warn('[DuarteCinema SW] Pre-cache warning:', err);
+        console.warn('[DuarteLabs SW] Pre-cache warning:', err);
       });
     })
   );
@@ -26,7 +33,6 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
-            console.log('[DuarteCinema SW] Removing outdated cache:', key);
             return caches.delete(key);
           }
         })
@@ -35,16 +41,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch: Network First strategy with Cache Fallback for shell
+// Fetch: Network First for HTML/CSS/JS, Cache First for static images
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-
-  // Only handle GET requests
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
 
-  // Bypass third-party streaming embeds, HLS/DASH streams, and TMDB API from SW interception
+  // Bypass third-party streaming embeds, HLS/DASH streams, radio, and APIs
   if (
     url.hostname !== self.location.hostname ||
     url.pathname.endsWith('.m3u8') ||
@@ -56,8 +60,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network First for HTML, Fallback to Cache
-  if (req.headers.get('accept') && req.headers.get('accept').includes('text/html')) {
+  const isDocOrCode =
+    (req.headers.get('accept') && req.headers.get('accept').includes('text/html')) ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js');
+
+  if (isDocOrCode) {
     event.respondWith(
       fetch(req)
         .then((response) => {
@@ -67,12 +75,15 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./cinema.html')))
+        .catch(() => {
+          const fallback = url.pathname.includes('tv') ? './tv.html' : './cinema.html';
+          return caches.match(req).then((cached) => cached || caches.match(fallback));
+        })
     );
     return;
   }
 
-  // Cache First for static images & assets
+  // Cache First for static images & icons
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

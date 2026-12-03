@@ -26,6 +26,10 @@
       "destination": "/docs/sw.js"
     },
     {
+      "source": "/assets/:path*",
+      "destination": "/docs/assets/:path*"
+    },
+    {
       "source": "/downloads/:path*",
       "destination": "/docs/downloads/:path*"
     }
