@@ -66,7 +66,9 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/cinema.css?v=3.4">
+<link rel="preconnect" href="https://embed69.org" crossorigin>
+<link rel="dns-prefetch" href="https://embed69.org">
+<link rel="stylesheet" href="assets/cinema.css?v=4.0.1">
 </head>
 <body>
 
@@ -168,365 +170,256 @@ if ('serviceWorker' in navigator) {
     </div>
   </div>
 
-  <!-- THEATER STAGE CONTAINER -->
-  <div class="theater-stage" id="theaterStage">
-    <div class="ambient-glow-back" id="ambientGlowBack"></div>
-    
-    <!-- Top Bar -->
-    <div class="theater-topbar">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span class="cinema-pill-tag" id="currentMovieBadge">PELÍCULA</span>
-        <strong style="color:#fff;font-size:15px;" id="currentMovieTitle">Deadpool &amp; Wolverine</strong>
-        <span style="font-size:12px;color:var(--txt-muted);" id="currentMovieYear">(2024)</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <button id="adShieldBtn" onclick="toggleAdShield()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,0.4);font-weight:700;" title="Bloquea ventanas emergentes y redirecciones no deseadas">
-          🛡️ Escudo Anti-Popups: ACTIVO
-        </button>
-        <a href="https://microsoftedge.microsoft.com/addons/detail/volume-master-amplificador-/amfclgnpkhpnplfcdkchbllfglclglle" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#fbbf24;border-color:rgba(251,191,36,0.4);font-weight:700;" title="Amplifica el sonido hasta 600% con 1 clic en Microsoft Edge">
-          🔊 Subir Volumen a 600%
-        </a>
-        <button onclick="shareCurrentTitle()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#c084fc;border-color:rgba(168,85,247,0.45);font-weight:700;cursor:pointer;" title="Copiar enlace directo a esta película o capítulo">
-          🔗 Compartir
-        </button>
-        <a id="externalWatchBtn" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:4px 10px;font-size:12px;color:var(--cyan);border-color:rgba(6,182,212,0.4);" title="Abrir reproductor en pestaña externa">
-          ↗ Reproductor Externo
-        </a>
-        <button id="btnCinemaMiniFloat" onclick="toggleCinemaMiniFloat()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;cursor:pointer;" title="Mantener la película o serie flotando en una esquina mientras exploras el catálogo">
-          🧲 <span id="cinemaMiniFloatLabel">Mini-Flotante: ON</span>
-        </button>
-        <button onclick="toggleCinemaLights()" class="nav-btn" id="cinemaLightsBtn" style="padding:4px 10px;font-size:12px;">
-          💡 Modo Cine: OFF
-        </button>
-        <button onclick="theaterFullscreen()" class="nav-btn" id="fullscreenToggleBtn" style="padding:4px 10px;font-size:12px;" title="Pantalla Completa (o presiona la tecla F)">⛶ Pantalla Completa (F)</button>
-      </div>
-    </div>
-
-        <!-- Audio & Language Selector Bar -->
-    <div class="language-selector-bar">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span style="font-size:12px;color:#fff;font-weight:800;display:flex;align-items:center;gap:5px;">
-          🎧 IDIOMA:
-        </span>
-        <div class="lang-tabs">
-          <button class="lang-btn active" id="btnLangLatino" onclick="switchLanguage('latino', this)">
-            🇲🇽 Español Latino <span class="lang-badge">Predeterminado</span>
+  <!-- ==========================================
+       ACTIVE THEATER PLAYER REGION (Hidden on Home Hub until a title is clicked)
+       ========================================== -->
+  <div id="cinemaPlayerRegion" class="cinema-player-region" style="display:none;">
+    <!-- THEATER STAGE CONTAINER -->
+    <div class="theater-stage" id="theaterStage">
+      <div class="ambient-glow-back" id="ambientGlowBack"></div>
+      
+      <!-- Top Bar -->
+      <div class="theater-topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btnCloseTheater" onclick="closeTheaterPlayer()" class="nav-btn theater-close-btn" title="Cerrar reproductor y volver al inicio">
+            ✕ Cerrar
           </button>
-          <button class="lang-btn" id="btnLangSub" onclick="switchLanguage('subtitulado', this)">
-            🇺🇸 Inglés (Subtitulado al Español)
+          <span class="cinema-pill-tag" id="currentMovieBadge">PELÍCULA</span>
+          <strong style="color:#fff;font-size:15px;" id="currentMovieTitle">DuarteCinema Pro</strong>
+          <span style="font-size:12px;color:var(--txt-muted);" id="currentMovieYear">(2025)</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="adShieldBtn" onclick="toggleAdShield()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,0.4);font-weight:700;" title="Bloquea ventanas emergentes y redirecciones no deseadas">
+            🛡️ Escudo Anti-Popups: ACTIVO
           </button>
-          <button class="lang-btn" id="btnLangCastellano" onclick="switchLanguage('castellano', this)">
-            🇪🇸 Español Castellano
+          <a href="https://microsoftedge.microsoft.com/addons/detail/volume-master-amplificador-/amfclgnpkhpnplfcdkchbllfglclglle" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#fbbf24;border-color:rgba(251,191,36,0.4);font-weight:700;" title="Amplifica el sonido hasta 600% con 1 clic en Microsoft Edge">
+            🔊 Subir Volumen a 600%
+          </a>
+          <button onclick="shareCurrentTitle()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#c084fc;border-color:rgba(168,85,247,0.45);font-weight:700;cursor:pointer;" title="Copiar enlace directo a esta película o capítulo">
+            🔗 Compartir
           </button>
+          <a id="externalWatchBtn" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:4px 10px;font-size:12px;color:var(--cyan);border-color:rgba(6,182,212,0.4);" title="Abrir reproductor en pestaña externa">
+            ↗ Reproductor Externo
+          </a>
+          <button id="btnCinemaMiniFloat" onclick="toggleCinemaMiniFloat()" class="nav-btn" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;cursor:pointer;" title="Mantener la película o serie flotando en una esquina mientras exploras el catálogo">
+            🧲 <span id="cinemaMiniFloatLabel">Mini-Flotante: ON</span>
+          </button>
+          <button onclick="toggleCinemaLights()" class="nav-btn" id="cinemaLightsBtn" style="padding:4px 10px;font-size:12px;">
+            💡 Modo Cine: OFF
+          </button>
+          <button onclick="theaterFullscreen()" class="nav-btn" id="fullscreenToggleBtn" style="padding:4px 10px;font-size:12px;" title="Pantalla Completa (o presiona la tecla F)">⛶ Pantalla Completa (F)</button>
         </div>
       </div>
-      <div class="lang-info-tip">
-        <span style="color:#34d399;">●</span>
-        <span>Audio y subtítulos sincronizados Full HD</span>
-      </div>
-    </div>
 
-    <!-- Multi-Server Selector Bar -->
-    <div class="server-selector-bar">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-size:11.5px;color:var(--txt-dim);font-weight:700;">SERVIDOR:</span>
-        <div class="server-tabs">
+      <!-- Audio & Language Selector Bar -->
+      <div class="language-selector-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:#fff;font-weight:800;display:flex;align-items:center;gap:5px;">
+            🎧 IDIOMA:
+          </span>
+          <div class="lang-tabs">
+            <button class="lang-btn active" id="btnLangLatino" onclick="switchLanguage('latino', this)">
+              🇲🇽 Español Latino <span class="lang-badge">Auto</span>
+            </button>
+            <button class="lang-btn" id="btnLangSub" onclick="switchLanguage('subtitulado', this)">
+              🇺🇸 Inglés (Subtitulado al Español)
+            </button>
+            <button class="lang-btn" id="btnLangCastellano" onclick="switchLanguage('castellano', this)">
+              🇪🇸 Español Castellano
+            </button>
+          </div>
+        </div>
+        <div class="lang-info-tip" id="autoServerReasonBadge">
+          <span style="color:#34d399;">●</span>
+          <span id="autoServerReasonText">Selección inteligente del mejor servidor en Español Latino</span>
+        </div>
+      </div>
+
+      <!-- Multi-Server Selector Bar -->
+      <div class="server-selector-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11.5px;color:var(--txt-dim);font-weight:700;">SERVIDOR:</span>
+          <div class="server-tabs">
             <button class="server-btn active" id="btnServer1" onclick="switchServer(1, this)">
-              ⚡ Servidor 1 (VidLink Pro 4K)
+              🇲🇽 Servidor 1 (PlayLatin Latino)
             </button>
             <button class="server-btn" id="btnServer2" onclick="switchServer(2, this)">
-              🚀 Servidor 2 (VidSrc PM Nítido HD)
+              🔥 Servidor 2 (Embed69 Latino)
             </button>
             <button class="server-btn" id="btnServer3" onclick="switchServer(3, this)">
-              🛡️ Servidor 3 (VidFast Pro 4K)
+              ⚡ Servidor 3 (VidLink Pro 4K)
             </button>
             <button class="server-btn" id="btnServer4" onclick="switchServer(4, this)">
-              🇲🇽 Servidor 4 (PlayLatin Español Latino)
+              🚀 Servidor 4 (VidSrc PM HD)
             </button>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" onclick="autoSwitchWorkingServer()" style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s;" title="Si un servidor dice offline, toca aquí para cambiar al servidor que sí lo tiene">
-          🔄 ¿Dice Offline? Toca aquí
+            🔄 ¿Dice Offline? Toca aquí
+          </button>
+        </div>
+      </div>
+
+      <!-- Anti-Ad Smart Tip Bar -->
+      <div style="background:rgba(15,23,42,0.8);border-bottom:1px solid rgba(255,255,255,0.06);padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#94a3b8;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#fbbf24;">💡</span>
+          <span><strong>Tip de reproducción limpia:</strong> Los servidores abren 1 pestaña publicitaria en los primeros clics. Ciérrala y dale Play de nuevo; o usa <a href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:700;">uBlock Origin</a> en PC o el navegador <strong>Brave</strong> en celular para bloquear el 100% de la publicidad.</span>
+        </div>
+      </div>
+
+      <!-- Unreleased Movie Warning Banner -->
+      <div id="unreleasedWarningBanner" style="display:none;background:linear-gradient(135deg,rgba(239,68,68,0.2) 0%,rgba(245,158,11,0.2) 100%);border-bottom:1px solid rgba(239,68,68,0.4);padding:10px 20px;color:#fecaca;font-size:12.5px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:18px;">⚠️</span>
+          <span id="unreleasedWarningText">Esta película aún no ha sido estrenada oficialmente en cines. Los servidores externos no disponen del video oficial y pueden mostrar contenido de prueba.</span>
+        </div>
+        <button id="unreleasedSwitchBtn" onclick="switchToOfficialMario()" class="nav-btn" style="background:#10b981;color:#fff;border-color:#34d399;font-weight:700;padding:5px 14px;font-size:12px;cursor:pointer;">
+          🍄 Ver "Super Mario Bros (2023)" Oficial 4K
         </button>
       </div>
-    </div>
 
-        <!-- Anti-Ad Smart Tip Bar -->
-    <div style="background:rgba(15,23,42,0.8);border-bottom:1px solid rgba(255,255,255,0.06);padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#94a3b8;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span style="color:#fbbf24;">💡</span>
-        <span><strong>Tip de reproducción limpia:</strong> Los servidores abren 1 pestaña publicitaria en los primeros clics. Ciérrala y dale Play de nuevo; o usa <a href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:underline;font-weight:700;">uBlock Origin</a> en PC o el navegador <strong>Brave</strong> en celular para bloquear el 100% de la publicidad.</span>
-      </div>
-    </div>
-
-    <!-- Unreleased Movie Warning Banner -->
-    <div id="unreleasedWarningBanner" style="display:none;background:linear-gradient(135deg,rgba(239,68,68,0.2) 0%,rgba(245,158,11,0.2) 100%);border-bottom:1px solid rgba(239,68,68,0.4);padding:10px 20px;color:#fecaca;font-size:12.5px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:18px;">⚠️</span>
-        <span id="unreleasedWarningText">Esta película aún no ha sido estrenada oficialmente en cines. Los servidores externos no disponen del video oficial y pueden mostrar contenido de prueba.</span>
-      </div>
-      <button id="unreleasedSwitchBtn" onclick="switchToOfficialMario()" class="nav-btn" style="background:#10b981;color:#fff;border-color:#34d399;font-weight:700;padding:5px 14px;font-size:12px;cursor:pointer;">
-        🍄 Ver "Super Mario Bros (2023)" Oficial 4K
-      </button>
-    </div>
-
-    <!-- Series Season & Episode Bar (Only shows when type is 'tv') -->
-    <div class="series-episodes-bar" id="seriesEpisodesBar">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-size:12px;color:#fff;font-weight:700;">TEMPORADA:</span>
-        <select id="seasonSelect" class="season-select" onchange="onSeasonChange(this.value)">
-          <option value="1">Temporada 1</option>
-        </select>
-        <div class="ep-nav-controls">
-          <button type="button" id="btnPrevEpisode" class="ep-nav-btn" onclick="prevEpisode()" title="Capítulo anterior ([)">⏮️ Anterior</button>
-          <button type="button" id="btnNextEpisode" class="ep-nav-btn ep-nav-next" onclick="nextEpisode()" title="Siguiente capítulo (])">Siguiente ⏭️</button>
-          <button type="button" id="btnToggleEpGuide" class="ep-nav-btn" onclick="toggleEpisodeGuide()" title="Ver guía completa con títulos, duración y miniaturas">📋 Guía</button>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;">
-        <span style="font-size:12px;color:var(--txt-muted);font-weight:600;">EPISODIO:</span>
-        <div class="episodes-list" id="episodesList">
-          <!-- Dynamically populated episode pills -->
-        </div>
-      </div>
-      <!-- Season Watched Progress Row -->
-      <div id="seasonProgressRow" class="season-progress-row">
-        <div class="season-progress-meta">
-          <span id="seasonProgressText">✅ 0 / 0 vistos (0%)</span>
-          <div class="season-progress-track">
-            <div id="seasonProgressFill" class="season-progress-fill" style="width:0%;"></div>
+      <!-- Series Season & Episode Bar (Only shows when type is 'tv') -->
+      <div class="series-episodes-bar" id="seriesEpisodesBar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:#fff;font-weight:700;">TEMPORADA:</span>
+          <select id="seasonSelect" class="season-select" onchange="onSeasonChange(this.value)">
+            <option value="1">Temporada 1</option>
+          </select>
+          <div class="ep-nav-controls">
+            <button type="button" id="btnPrevEpisode" class="ep-nav-btn" onclick="prevEpisode()" title="Capítulo anterior ([)">⏮️ Anterior</button>
+            <button type="button" id="btnNextEpisode" class="ep-nav-btn ep-nav-next" onclick="nextEpisode()" title="Siguiente capítulo (])">Siguiente ⏭️</button>
+            <button type="button" id="btnToggleEpGuide" class="ep-nav-btn" onclick="toggleEpisodeGuide()" title="Ver guía completa con títulos, duración y miniaturas">📋 Guía</button>
           </div>
         </div>
-        <div class="season-progress-actions">
-          <button type="button" class="ep-nav-btn" onclick="playNextUnwatchedEpisode()" title="Saltar al siguiente episodio que aún no has visto">▶️ Siguiente no visto</button>
-          <button type="button" id="btnMarkSeasonWatched" class="ep-nav-btn" onclick="toggleMarkSeasonWatched()" title="Marcar o desmarcar toda la temporada como vista">✓ Marcar T vista</button>
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:220px;">
+          <span style="font-size:12px;color:var(--txt-muted);font-weight:600;">EPISODIO:</span>
+          <div class="episodes-list" id="episodesList"></div>
         </div>
-      </div>
-    </div>
-
-    <!-- Expandable Visual Episode Guide (TMDB Stills, Titles, Runtime & Synopsis) -->
-    <div id="episodeGuidePanel" class="episode-guide-panel" style="display:none;">
-      <div class="episode-guide-header">
-        <span id="episodeGuideTitle" style="font-weight:800;font-size:13px;color:#fff;">📋 Guía de Episodios</span>
-        <button type="button" onclick="toggleEpisodeGuide(false)" class="ep-nav-btn" style="padding:3px 10px;">✕ Ocultar</button>
-      </div>
-      <div id="episodeGuideGrid" class="episode-guide-grid"></div>
-    </div>
-
-    <!-- Video Wrap Container with Floating Mini-Player Anchor -->
-    <div class="cinema-video-anchor" id="cinemaVideoAnchor">
-      <div class="cinema-mini-placeholder" id="cinemaMiniPlaceholder" onclick="scrollBackToCinemaPlayer()">
-        <span>🎬 Reproduciendo en mini-reproductor flotante · <strong>Toca aquí para volver</strong></span>
-      </div>
-      <div class="video-responsive-wrap" id="videoWrap" style="position:relative;">
-        <!-- Mini Floating Header Bar (only shown when docked in corner) -->
-        <div class="cinema-mini-bar" id="cinemaMiniBar">
-          <span class="cinema-mini-dot"></span>
-          <span class="cinema-mini-title" id="cinemaMiniTitle">DuarteCinema Pro</span>
-          <div class="cinema-mini-actions">
-            <button type="button" class="cinema-mini-btn" onclick="scrollBackToCinemaPlayer()" title="Volver al teatro principal">⬆</button>
-            <button type="button" class="cinema-mini-btn" onclick="dismissCinemaMiniPlayer()" title="Cerrar mini-ventana">✕</button>
+        <!-- Season Watched Progress Row -->
+        <div id="seasonProgressRow" class="season-progress-row">
+          <div class="season-progress-meta">
+            <span id="seasonProgressText">✅ 0 / 0 vistos (0%)</span>
+            <div class="season-progress-track">
+              <div id="seasonProgressFill" class="season-progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div class="season-progress-actions">
+            <button type="button" class="ep-nav-btn" onclick="playNextUnwatchedEpisode()" title="Saltar al siguiente episodio que aún no has visto">▶️ Siguiente no visto</button>
+            <button type="button" id="btnMarkSeasonWatched" class="ep-nav-btn" onclick="toggleMarkSeasonWatched()" title="Marcar o desmarcar toda la temporada como vista">✓ Marcar T vista</button>
           </div>
         </div>
+      </div>
 
-        <!-- Floating Exit Fullscreen Button -->
-        <button id="exitFsFloatingBtn" onclick="theaterFullscreen()" style="display:none;position:absolute;top:16px;right:16px;z-index:2147483647;background:rgba(15,23,42,0.92);backdrop-filter:blur(10px);border:1px solid rgba(244,63,94,0.6);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 25px rgba(0,0,0,0.7);align-items:center;gap:6px;transition:all 0.2s;" title="Salir de pantalla completa (o presiona tecla ESC)">
-          <span>✖</span> <span>Salir de Pantalla Completa (ESC)</span>
-        </button>
+      <!-- Expandable Visual Episode Guide -->
+      <div id="episodeGuidePanel" class="episode-guide-panel" style="display:none;">
+        <div class="episode-guide-header">
+          <span id="episodeGuideTitle" style="font-weight:800;font-size:13px;color:#fff;">📋 Guía de Episodios</span>
+          <button type="button" onclick="toggleEpisodeGuide(false)" class="ep-nav-btn" style="padding:3px 10px;">✕ Ocultar</button>
+        </div>
+        <div id="episodeGuideGrid" class="episode-guide-grid"></div>
+      </div>
 
-        <!-- Stream Preload Spinner Overlay -->
-        <div id="playerBufferingOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,5,13,0.92);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.3s ease;">
-          <div style="width:42px;height:42px;border:3px solid rgba(244,63,94,0.2);border-top-color:#f43f5e;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
-          <div style="font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;">
-            <span style="color:#38bdf8;">⚡</span> Conectando al Servidor CDN en Alta Velocidad...
+      <!-- Video Wrap Container with Floating Mini-Player Anchor -->
+      <div class="cinema-video-anchor" id="cinemaVideoAnchor">
+        <div class="cinema-mini-placeholder" id="cinemaMiniPlaceholder" onclick="scrollBackToCinemaPlayer()">
+          <span>🎬 Reproduciendo en mini-reproductor flotante · <strong>Toca aquí para volver</strong></span>
+        </div>
+        <div class="video-responsive-wrap" id="videoWrap" style="position:relative;">
+          <!-- Mini Floating Header Bar (only shown when docked in corner) -->
+          <div class="cinema-mini-bar" id="cinemaMiniBar">
+            <span class="cinema-mini-dot"></span>
+            <span class="cinema-mini-title" id="cinemaMiniTitle">DuarteCinema Pro</span>
+            <div class="cinema-mini-actions">
+              <button type="button" class="cinema-mini-btn" onclick="scrollBackToCinemaPlayer()" title="Volver al teatro principal">⬆</button>
+              <button type="button" class="cinema-mini-btn" onclick="dismissCinemaMiniPlayer()" title="Cerrar mini-ventana">✕</button>
+            </div>
           </div>
-          <div style="font-size:12px;color:#94a3b8;">
-            Cargando buffer de video en Full HD · Si tarda, cambia de servidor en 1 clic
+
+          <!-- Floating Exit Fullscreen Button -->
+          <button id="exitFsFloatingBtn" onclick="theaterFullscreen()" style="display:none;position:absolute;top:16px;right:16px;z-index:2147483647;background:rgba(15,23,42,0.92);backdrop-filter:blur(10px);border:1px solid rgba(244,63,94,0.6);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 25px rgba(0,0,0,0.7);align-items:center;gap:6px;transition:all 0.2s;" title="Salir de pantalla completa (o presiona tecla ESC)">
+            <span>✖</span> <span>Salir de Pantalla Completa (ESC)</span>
+          </button>
+
+          <!-- Stream Preload Spinner Overlay -->
+          <div id="playerBufferingOverlay" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(3,5,13,0.92);z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.3s ease;">
+            <div style="width:42px;height:42px;border:3px solid rgba(244,63,94,0.2);border-top-color:#f43f5e;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+            <div style="font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;">
+              <span style="color:#38bdf8;">⚡</span> Seleccionando el mejor servidor en Español Latino...
+            </div>
+            <div style="font-size:12px;color:#94a3b8;">
+              Cargando video en Full HD · Si tarda, cambia de servidor en 1 clic
+            </div>
+          </div>
+          <div class="cinema-iframe-viewport">
+            <iframe id="cinemaIframe" loading="eager" fetchpriority="high" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen *" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
           </div>
         </div>
-        <div class="cinema-iframe-viewport">
-          <iframe id="cinemaIframe" loading="eager" fetchpriority="high" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen *" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      </div>
+    </div>
+
+    <!-- Movie Details Panel -->
+    <div class="movie-details-panel">
+      <img id="detailPoster" class="movie-details-poster" src="assets/brand_avatar.jpg" alt="Poster" onerror="this.onerror=null;this.src='assets/brand_avatar.jpg';">
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+          <h2 id="detailTitle" style="font-size:22px;color:#fff;font-weight:800;font-family:'Space Grotesk',sans-serif;">Título</h2>
+          <span id="detailRating" style="background:#fbbf24;color:#000;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:5px;">⭐ 8.4</span>
+          <span id="detailQuality" style="background:rgba(6,182,212,0.2);color:#38bdf8;border:1px solid rgba(6,182,212,0.4);font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;">4K UHD</span>
+          <span id="detailPlatform" style="background:rgba(255,255,255,0.08);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;">Netflix</span>
+        </div>
+        <p id="detailDesc" style="color:var(--txt-muted);font-size:13.5px;line-height:1.6;margin-bottom:12px;">Sinopsis...</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div id="detailGenres" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="detailWatchedBtn" onclick="toggleCurrentWatched()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(16,185,129,0.45);color:#6ee7b7;font-weight:700;cursor:pointer;">☑️ Marcar Vista</button>
+            <button id="detailFavBtn" onclick="toggleCurrentDetailFavorite()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(244,63,94,0.45);color:#fda4af;font-weight:700;cursor:pointer;">🤍 + Mi Lista</button>
+            <button onclick="openCurrentDetailTrailer()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(6,182,212,0.45);color:#38bdf8;font-weight:700;cursor:pointer;">🎬 Ver Tráiler</button>
+            <button onclick="shareCurrentTitle()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(168,85,247,0.45);color:#c084fc;font-weight:700;cursor:pointer;">🔗 Compartir</button>
+          </div>
+        </div>
+        <!-- Clickable Cast Strip -->
+        <div id="detailCastSection" class="cast-strip-wrap" style="display:none;">
+          <div class="cast-strip-label">🎭 Reparto Principal <span style="font-weight:500;color:#64748b;">(toca un actor para ver su filmografía)</span></div>
+          <div id="detailCastRow" class="cast-strip-row"></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Movie Details Panel -->
-  <div class="movie-details-panel">
-    <img id="detailPoster" class="movie-details-poster" src="assets/brand_avatar.jpg" alt="Poster" onerror="this.onerror=null;this.src='assets/brand_avatar.jpg';">
-    <div style="flex:1;">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
-        <h2 id="detailTitle" style="font-size:22px;color:#fff;font-weight:800;font-family:'Space Grotesk',sans-serif;">Título</h2>
-        <span id="detailRating" style="background:#fbbf24;color:#000;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:5px;">⭐ 8.4</span>
-        <span id="detailQuality" style="background:rgba(6,182,212,0.2);color:#38bdf8;border:1px solid rgba(6,182,212,0.4);font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;">4K UHD</span>
-        <span id="detailPlatform" style="background:rgba(255,255,255,0.08);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;">Netflix</span>
-      </div>
-      <p id="detailDesc" style="color:var(--txt-muted);font-size:13.5px;line-height:1.6;margin-bottom:12px;">Sinopsis...</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div id="detailGenres" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="detailWatchedBtn" onclick="toggleCurrentWatched()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(16,185,129,0.45);color:#6ee7b7;font-weight:700;cursor:pointer;">☑️ Marcar Vista</button>
-          <button id="detailFavBtn" onclick="toggleCurrentDetailFavorite()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(244,63,94,0.45);color:#fda4af;font-weight:700;cursor:pointer;">🤍 + Mi Lista</button>
-          <button onclick="openCurrentDetailTrailer()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(6,182,212,0.45);color:#38bdf8;font-weight:700;cursor:pointer;">🎬 Ver Tráiler</button>
-          <button onclick="shareCurrentTitle()" class="nav-btn" style="padding:5px 12px;font-size:12px;border-color:rgba(168,85,247,0.45);color:#c084fc;font-weight:700;cursor:pointer;">🔗 Compartir</button>
+    <!-- SAGA / FRANQUICIA COMPLETA EN ORDEN CRONOLÓGICO -->
+    <div class="shelf-section collection-shelf-box" id="collectionShelfSection" style="display:none;">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>📚</span> <span id="collectionShelfHeading">Saga Completa en Orden</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', -1)" aria-label="Anterior">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', 1)" aria-label="Siguiente">›</button>
         </div>
       </div>
-      <!-- Clickable Cast Strip -->
-      <div id="detailCastSection" class="cast-strip-wrap" style="display:none;">
-        <div class="cast-strip-label">🎭 Reparto Principal <span style="font-weight:500;color:#64748b;">(toca un actor para ver su filmografía)</span></div>
-        <div id="detailCastRow" class="cast-strip-row"></div>
-      </div>
+      <div class="shelf-row" id="shelfCollection"></div>
     </div>
-  </div>
 
-  <!-- SAGA / FRANQUICIA COMPLETA EN ORDEN CRONOLÓGICO (TMDB COLLECTION) -->
-  <div class="shelf-section collection-shelf-box" id="collectionShelfSection" style="display:none;">
-    <div class="shelf-header">
-      <div class="shelf-title">
-        <span>📚</span> <span id="collectionShelfHeading">Saga Completa en Orden</span>
+    <!-- SIMILARES / RECOMENDADOS -->
+    <div class="shelf-section" id="similarShelfSection" style="display:none;">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>✨</span> <span id="similarShelfHeading">Porque estás viendo...</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfSimilar', -1)" aria-label="Anterior">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfSimilar', 1)" aria-label="Siguiente">›</button>
+        </div>
       </div>
-      <div class="shelf-controls">
-        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', -1)" aria-label="Anterior">‹</button>
-        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfCollection', 1)" aria-label="Siguiente">›</button>
-      </div>
-    </div>
-    <div class="shelf-row" id="shelfCollection"></div>
-  </div>
-
-  <!-- SIMILARES / RECOMENDADOS (SHELF DINÁMICO SEGÚN TÍTULO ACTUAL) -->
-  <div class="shelf-section" id="similarShelfSection" style="display:none;">
-    <div class="shelf-header">
-      <div class="shelf-title">
-        <span>✨</span> <span id="similarShelfHeading">Porque estás viendo...</span>
-      </div>
-      <div class="shelf-controls">
-        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfSimilar', -1)" aria-label="Anterior">‹</button>
-        <button class="shelf-arrow-btn" onclick="scrollShelf('shelfSimilar', 1)" aria-label="Siguiente">›</button>
-      </div>
-    </div>
-    <div class="shelf-row" id="shelfSimilar"></div>
-  </div>
-
-
-  <!-- ==========================================
-       HERO BILLBOARD SHOWCASE (NETFLIX STYLE)
-       ========================================== -->
-  <div class="hero-billboard" id="heroBillboard">
-    <div class="hero-billboard-overlay"></div>
-    <div class="hero-billboard-content">
-      <div class="hero-tag" id="heroTag">🔥 TENDENCIA #1 MUNDIAL</div>
-      <h1 class="hero-title" id="heroTitle">Cargando Título Destacado...</h1>
-      <div class="hero-meta">
-        <span id="heroRating" style="background:#fbbf24;color:#000;font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;">⭐ 8.4</span>
-        <span id="heroYear" style="color:#fff;font-weight:700;">2024</span>
-        <span id="heroQuality" style="background:rgba(6,182,212,0.25);color:#38bdf8;border:1px solid rgba(6,182,212,0.4);font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">4K UHD</span>
-        <span id="heroPlatform" style="color:var(--txt-muted);font-size:12.5px;">Netflix Originals</span>
-      </div>
-      <p class="hero-desc" id="heroDesc">Sinopsis destacada cargando...</p>
-      <div class="hero-actions">
-        <button class="hero-btn-play" onclick="playHeroTitle()">
-          <span>▶</span> <span>Reproducir Ahora</span>
-        </button>
-        <button class="hero-btn-secondary" id="heroFavBtn" onclick="toggleHeroFavorite()">
-          <span>❤️</span> <span>Mi Lista</span>
-        </button>
-        <button class="hero-btn-secondary" onclick="openHeroQuickInfo()">
-          <span>ℹ️</span> <span>Trailer &amp; Info</span>
-        </button>
-      </div>
-    </div>
-    <div class="hero-dots" id="heroDots">
-      <!-- Dots injected dynamically -->
-    </div>
-    <button type="button" class="hero-nav-arrow hero-nav-prev" onclick="prevHeroSlide()" aria-label="Slide anterior">‹</button>
-    <button type="button" class="hero-nav-arrow hero-nav-next" onclick="nextHeroSlide(); resetHeroTimer();" aria-label="Siguiente slide">›</button>
-  </div>
-
-  <!-- CONTINUAR VIENDO (SHELF DINÁMICO) -->
-  <div class="shelf-section" id="continueWatchingShelf" style="display:none;">
-    <div class="shelf-header">
-      <div class="shelf-title">
-        <span>🕒</span> <span>Continuar Viendo</span>
-      </div>
-      <button type="button" onclick="clearWatchHistory()" class="clear-history-btn" title="Borrar todo el historial de reproducción">🗑️ Limpiar historial</button>
-    </div>
-    <div class="shelf-row" id="continueWatchingRow">
-      <!-- Injected from localStorage history -->
+      <div class="shelf-row" id="shelfSimilar"></div>
     </div>
   </div>
 
   <!-- ==========================================
-       HORIZONTAL STREAMING SHELVES (NETFLIX STYLE)
+       TOP SEARCH, PLATFORMS & CATEGORIES HUB
        ========================================== -->
-  <div id="horizontalShelvesContainer">
-    <!-- Shelf 1: Tendencias -->
-    <div class="shelf-section">
-      <div class="shelf-header">
-        <div class="shelf-title">
-          <span>🔥</span> <span>Tendencias Globales de la Semana</span>
-        </div>
-        <div class="shelf-controls">
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfTrending', -1)">‹</button>
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfTrending', 1)">›</button>
-        </div>
-      </div>
-      <div class="shelf-row" id="shelfTrending">
-        <!-- Injected via JS -->
-      </div>
-    </div>
-
-    <!-- Shelf 2: K-Doramas -->
-    <div class="shelf-section">
-      <div class="shelf-header">
-        <div class="shelf-title">
-          <span>🌸</span> <span>Los K-Doramas Más Aclamados</span>
-        </div>
-        <div class="shelf-controls">
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfKDoramas', -1)">‹</button>
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfKDoramas', 1)">›</button>
-        </div>
-      </div>
-      <div class="shelf-row" id="shelfKDoramas">
-        <!-- Injected via JS -->
-      </div>
-    </div>
-
-    <!-- Shelf 3: Disney & Marvel -->
-    <div class="shelf-section">
-      <div class="shelf-header">
-        <div class="shelf-title">
-          <span>🦸</span> <span>Universo Disney+, Pixar &amp; Marvel</span>
-        </div>
-        <div class="shelf-controls">
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfDisney', -1)">‹</button>
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfDisney', 1)">›</button>
-        </div>
-      </div>
-      <div class="shelf-row" id="shelfDisney">
-        <!-- Injected via JS -->
-      </div>
-    </div>
-
-    <!-- Shelf 4: Grandes Estrenos 4K -->
-    <div class="shelf-section">
-      <div class="shelf-header">
-        <div class="shelf-title">
-          <span>🍿</span> <span>Películas 4K Recientes</span>
-        </div>
-        <div class="shelf-controls">
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfRecent', -1)">‹</button>
-          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfRecent', 1)">›</button>
-        </div>
-      </div>
-      <div class="shelf-row" id="shelfRecent">
-        <!-- Injected via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- SEARCH & FILTERS -->
-  <div class="catalog-controls">
+  <div class="catalog-controls top-discovery-controls">
     <div class="catalog-search-row">
       <div class="search-autocomplete-wrap">
         <div class="catalog-search-box">
@@ -534,13 +427,56 @@ if ('serviceWorker' in navigator) {
           <input type="text" id="catalogSearchInput" class="catalog-search-input" autocomplete="off" placeholder="Buscar entre más de 500,000 películas, series o actores..." oninput="onSearchInput(this.value)" onfocus="onSearchFocus()" onkeydown="if(event.key === 'Enter'){ hideSearchDropdown(); triggerUniversalSearch(); }">
           <button type="button" onclick="hideSearchDropdown(); triggerUniversalSearch();" style="background:linear-gradient(135deg, #f43f5e 0%, #06b6d4 100%);color:#fff;border:none;font-weight:700;padding:6px 16px;border-radius:10px;cursor:pointer;font-size:12.5px;box-shadow:0 2px 10px rgba(244,63,94,0.3);white-space:nowrap;">Buscar</button>
         </div>
-        <!-- Instant Autocomplete & Recent Searches Dropdown -->
         <div id="searchDropdown" class="search-dropdown" style="display:none;"></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span style="font-size:11px;background:rgba(6,182,212,0.15);color:#38bdf8;border:1px solid rgba(6,182,212,0.3);padding:2px 8px;border-radius:999px;font-weight:700;">🌐 Universal TMDB</span>
         <span style="font-size:12.5px;color:var(--txt-muted);"><strong id="resultsCount">30</strong> títulos en vitrina</span>
       </div>
+    </div>
+
+    <!-- Streaming Platform Brand Hub Cards -->
+    <div class="platform-hub-grid" aria-label="Explorar por plataforma">
+      <button type="button" class="catalog-pill platform-hub-card plat-netflix" data-cat="netflix" onclick="filterCatalog('netflix', this)">
+        <span class="plat-icon">🔴</span><span class="plat-name">Netflix</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-disney" data-cat="disney" onclick="filterCatalog('disney', this)">
+        <span class="plat-icon">🏰</span><span class="plat-name">Disney+</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-hbo" data-cat="hbo" onclick="filterCatalog('hbo', this)">
+        <span class="plat-icon">👑</span><span class="plat-name">HBO Max</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-apple" data-cat="apple" onclick="filterCatalog('apple', this)">
+        <span class="plat-icon">🍏</span><span class="plat-name">Apple TV+</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-prime" data-cat="prime" onclick="filterCatalog('prime', this)">
+        <span class="plat-icon">📦</span><span class="plat-name">Prime Video</span>
+      </button>
+      <button type="button" class="catalog-pill platform-hub-card plat-kdoramas" data-cat="kdoramas" onclick="filterCatalog('kdoramas', this)">
+        <span class="plat-icon">🇰🇷</span><span class="plat-name">K-Doramas</span>
+      </button>
+    </div>
+
+    <!-- Clean Category & Genre Filter Pills -->
+    <div class="filter-pills-row">
+      <button class="catalog-pill active" data-cat="all" onclick="filterCatalog('all', this)">🔥 Todos</button>
+      <button class="catalog-pill" data-cat="movie" onclick="filterCatalog('movie', this)">🍿 Películas</button>
+      <button class="catalog-pill" data-cat="tv" onclick="filterCatalog('tv', this)">📺 Series</button>
+      <button class="catalog-pill" data-cat="estrenos" onclick="filterCatalog('estrenos', this)" style="border-color:rgba(244,63,94,0.4);color:#fda4af;">⚡ Estrenos</button>
+      <button class="catalog-pill" data-cat="favorites" onclick="filterFavorites(this)" style="border-color:rgba(244,63,94,0.5);color:#fda4af;font-weight:700;">❤️ Mi Lista (<span id="favCountPill">0</span>)</button>
+      <button class="catalog-pill" data-cat="accion" onclick="filterCatalog('accion', this)">💥 Acción &amp; Marvel</button>
+      <button class="catalog-pill" data-cat="ciencia-ficcion" onclick="filterCatalog('ciencia-ficcion', this)">🚀 Ciencia Ficción</button>
+      <button class="catalog-pill" data-cat="terror" onclick="filterCatalog('terror', this)">😱 Terror &amp; Suspenso</button>
+      <button class="catalog-pill" data-cat="animacion" onclick="filterCatalog('animacion', this)">🎨 Animación &amp; Anime</button>
+      <button class="catalog-pill" data-cat="clasicos" onclick="filterCatalog('clasicos', this)">✨ Clásicos</button>
+    </div>
+
+    <!-- Dynamic Floating Submenu Bar -->
+    <div class="platform-floating-bar" id="platformSubmenuBar" style="display:none;">
+      <div style="font-size:12px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;padding-right:12px;border-right:1px solid rgba(255,255,255,0.15);white-space:nowrap;" id="platformSubmenuTitle">
+        <span>🔴</span> <span>NETFLIX:</span>
+      </div>
+      <div class="platform-sub-pills" id="platformSubPills" style="display:flex;gap:8px;align-items:center;overflow-x:auto;"></div>
     </div>
 
     <!-- Discovery Toolbar: Sort, Min Rating, Surprise Me & Backup -->
@@ -585,66 +521,132 @@ if ('serviceWorker' in navigator) {
       </div>
       <button type="button" onclick="clearActorFilter()" class="nav-btn" style="padding:5px 12px;font-size:12px;cursor:pointer;">✕ Volver al Catálogo</button>
     </div>
+  </div>
 
-    <!-- Streaming Platform Brand Hub Cards -->
-    <div class="platform-hub-grid" aria-label="Explorar por plataforma">
-      <button type="button" class="catalog-pill platform-hub-card plat-netflix" data-cat="netflix" onclick="filterCatalog('netflix', this)">
-        <span class="plat-icon">🔴</span><span class="plat-name">Netflix</span>
-      </button>
-      <button type="button" class="catalog-pill platform-hub-card plat-disney" data-cat="disney" onclick="filterCatalog('disney', this)">
-        <span class="plat-icon">🏰</span><span class="plat-name">Disney+</span>
-      </button>
-      <button type="button" class="catalog-pill platform-hub-card plat-hbo" data-cat="hbo" onclick="filterCatalog('hbo', this)">
-        <span class="plat-icon">👑</span><span class="plat-name">HBO Max</span>
-      </button>
-      <button type="button" class="catalog-pill platform-hub-card plat-apple" data-cat="apple" onclick="filterCatalog('apple', this)">
-        <span class="plat-icon">🍏</span><span class="plat-name">Apple TV+</span>
-      </button>
-      <button type="button" class="catalog-pill platform-hub-card plat-prime" data-cat="prime" onclick="filterCatalog('prime', this)">
-        <span class="plat-icon">📦</span><span class="plat-name">Prime Video</span>
-      </button>
-      <button type="button" class="catalog-pill platform-hub-card plat-kdoramas" data-cat="kdoramas" onclick="filterCatalog('kdoramas', this)">
-        <span class="plat-icon">🇰🇷</span><span class="plat-name">K-Doramas</span>
-      </button>
+  <!-- ==========================================
+       MY NETFLIX HOME HUB: MI LISTA SPOTLIGHT + CONTINUAR VIENDO
+       ========================================== -->
+  <section class="mylist-showcase-section" id="myListShowcaseSection" aria-label="Mi Lista destacada">
+    <div class="shelf-header" style="margin-bottom:14px;">
+      <div class="shelf-title" style="font-size:21px;">
+        <span id="myListHeadingText">Mi Lista</span>
+        <span id="myListSectionHint" class="mylist-hint-pill">Destacados para empezar</span>
+      </div>
+      <div class="shelf-controls">
+        <button type="button" class="shelf-arrow-btn" onclick="scrollShelf('myListSpotlightRow', -1)" aria-label="Anterior en Mi Lista">‹</button>
+        <button type="button" class="shelf-arrow-btn" onclick="scrollShelf('myListSpotlightRow', 1)" aria-label="Siguiente en Mi Lista">›</button>
+      </div>
     </div>
 
-    <!-- Clean Category & Genre Filter Pills -->
-    <div class="filter-pills-row">
-      <button class="catalog-pill active" data-cat="all" onclick="filterCatalog('all', this)">🔥 Todos</button>
-      <button class="catalog-pill" data-cat="movie" onclick="filterCatalog('movie', this)">🍿 Películas</button>
-      <button class="catalog-pill" data-cat="tv" onclick="filterCatalog('tv', this)">📺 Series</button>
-      <button class="catalog-pill" data-cat="estrenos" onclick="filterCatalog('estrenos', this)" style="border-color:rgba(244,63,94,0.4);color:#fda4af;">⚡ Estrenos</button>
-      <button class="catalog-pill" data-cat="favorites" onclick="filterFavorites(this)" style="border-color:rgba(244,63,94,0.5);color:#fda4af;font-weight:700;">❤️ Mi Lista (<span id="favCountPill">0</span>)</button>
-      <button class="catalog-pill" data-cat="accion" onclick="filterCatalog('accion', this)">💥 Acción &amp; Marvel</button>
-      <button class="catalog-pill" data-cat="ciencia-ficcion" onclick="filterCatalog('ciencia-ficcion', this)">🚀 Ciencia Ficción</button>
-      <button class="catalog-pill" data-cat="terror" onclick="filterCatalog('terror', this)">😱 Terror &amp; Suspenso</button>
-      <button class="catalog-pill" data-cat="animacion" onclick="filterCatalog('animacion', this)">🎨 Animación &amp; Anime</button>
-      <button class="catalog-pill" data-cat="clasicos" onclick="filterCatalog('clasicos', this)">✨ Clásicos</button>
-    </div>
+    <!-- Horizontal Spotlight Row: Active Card = Wide 16:9 w/ White Border, Siblings = Vertical 2:3 Posters -->
+    <div class="ml-spotlight-row" id="myListSpotlightRow"></div>
 
-    <!-- Dynamic Floating Submenu Bar (Inside Controls for Instant Visibility) -->
-    <div class="platform-floating-bar" id="platformSubmenuBar" style="display:none;">
-      <div style="font-size:12px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;padding-right:12px;border-right:1px solid rgba(255,255,255,0.15);white-space:nowrap;" id="platformSubmenuTitle">
-        <span>🔴</span> <span>NETFLIX:</span>
+    <!-- Live Metadata & Synopsis Bar under the Spotlight Row (Netflix TV Style) -->
+    <div class="ml-spotlight-details" id="myListSpotlightDetails">
+      <div class="ml-details-copy">
+        <div class="ml-details-meta" id="mlDetailMeta">Película • 2024 • ⭐ 8.2 • 4K UHD</div>
+        <p class="ml-details-desc" id="mlDetailDesc">Explora tu lista personal y toca cualquier título para reproducirlo al instante en el mejor servidor en Español Latino.</p>
       </div>
-      <div class="platform-sub-pills" id="platformSubPills" style="display:flex;gap:8px;align-items:center;overflow-x:auto;">
-        <!-- Injected dynamically via JS -->
+      <div class="ml-details-actions">
+        <button type="button" class="ml-btn-play" onclick="playActiveSpotlightItem()">
+          <span>▶</span> <span>Reproducir en Latino</span>
+        </button>
+        <button type="button" class="ml-btn-ghost" id="mlDetailFavBtn" onclick="toggleActiveSpotlightFav()">
+          <span>❤️</span> <span>En Mi Lista</span>
+        </button>
+        <button type="button" class="ml-btn-ghost" onclick="infoActiveSpotlightItem()">
+          <span>ℹ️</span> <span>Tráiler &amp; Info</span>
+        </button>
       </div>
+    </div>
+  </section>
+
+  <!-- CONTINUAR VIENDO (WIDE 16:9 NETFLIX ROW DIRECTLY UNDER MI LISTA) -->
+  <section class="shelf-section cw-netflix-section" id="continueWatchingShelf" style="display:none;" aria-label="Continuar Viendo">
+    <div class="shelf-header">
+      <div class="shelf-title" style="font-size:19px;">
+        <span>Continuar Viendo</span>
+        <span class="cw-sub-pill">Sin terminar</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="shelf-arrow-btn" onclick="scrollShelf('continueWatchingRow', -1)" aria-label="Anterior">‹</button>
+        <button type="button" class="shelf-arrow-btn" onclick="scrollShelf('continueWatchingRow', 1)" aria-label="Siguiente">›</button>
+        <button type="button" onclick="clearWatchHistory()" class="clear-history-btn" title="Borrar todo el historial de reproducción">🗑️ Limpiar</button>
+      </div>
+    </div>
+    <div class="shelf-row cw-wide-row" id="continueWatchingRow"></div>
+  </section>
+
+  <!-- POSTERS CATALOG GRID (Right below My List & Continue Watching) -->
+  <div class="catalog-grid-section" id="catalogGridSection">
+    <div class="shelf-header" style="margin-bottom:14px;">
+      <div class="shelf-title" id="catalogSectionTitle">
+        <span>🎬</span> <span>Explorar Catálogo Completo</span>
+      </div>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="text-align:center;margin:25px 0 42px;">
+      <button id="loadMoreBtn" onclick="loadMoreContent()" style="background:linear-gradient(135deg, rgba(244,63,94,0.18) 0%, rgba(6,182,212,0.18) 100%);border:1px solid rgba(244,63,94,0.45);color:#fff;padding:14px 36px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);box-shadow:0 8px 25px rgba(0,0,0,0.45);">
+        <span id="loadMoreIcon" style="font-size:18px;">➕</span>
+        <span id="loadMoreLabel">Cargar Más Películas y Series</span>
+        <span id="loadMoreBadge" style="font-size:11px;background:rgba(255,255,255,0.15);padding:3px 9px;border-radius:999px;font-weight:800;">Pág. <span id="currentPageSpan">1</span></span>
+      </button>
     </div>
   </div>
 
-  <!-- POSTERS CATALOG GRID -->
-  <div class="catalog-grid" id="catalogGrid">
-    <!-- Populated dynamically via JS -->
-  </div>
+  <!-- HORIZONTAL STREAMING SHELVES (NETFLIX STYLE) -->
+  <div id="horizontalShelvesContainer">
+    <div class="shelf-section">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>🔥</span> <span>Tendencias Globales de la Semana</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfTrending', -1)">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfTrending', 1)">›</button>
+        </div>
+      </div>
+      <div class="shelf-row" id="shelfTrending"></div>
+    </div>
 
-  <!-- Load More / Infinite Pagination Bar -->
-  <div class="load-more-wrap" id="loadMoreWrap" style="text-align:center;margin:35px 0 55px;">
-    <button id="loadMoreBtn" onclick="loadMoreContent()" style="background:linear-gradient(135deg, rgba(244,63,94,0.18) 0%, rgba(6,182,212,0.18) 100%);border:1px solid rgba(244,63,94,0.45);color:#fff;padding:14px 36px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);box-shadow:0 8px 25px rgba(0,0,0,0.45);">
-      <span id="loadMoreIcon" style="font-size:18px;">➕</span>
-      <span id="loadMoreLabel">Cargar Más Películas y Series</span>
-      <span id="loadMoreBadge" style="font-size:11px;background:rgba(255,255,255,0.15);padding:3px 9px;border-radius:999px;font-weight:800;">Pág. <span id="currentPageSpan">1</span></span>
-    </button>
+    <div class="shelf-section">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>🌸</span> <span>Los K-Doramas Más Aclamados</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfKDoramas', -1)">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfKDoramas', 1)">›</button>
+        </div>
+      </div>
+      <div class="shelf-row" id="shelfKDoramas"></div>
+    </div>
+
+    <div class="shelf-section">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>🦸</span> <span>Universo Disney+, Pixar &amp; Marvel</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfDisney', -1)">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfDisney', 1)">›</button>
+        </div>
+      </div>
+      <div class="shelf-row" id="shelfDisney"></div>
+    </div>
+
+    <div class="shelf-section">
+      <div class="shelf-header">
+        <div class="shelf-title">
+          <span>🍿</span> <span>Películas 4K Recientes</span>
+        </div>
+        <div class="shelf-controls">
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfRecent', -1)">‹</button>
+          <button class="shelf-arrow-btn" onclick="scrollShelf('shelfRecent', 1)">›</button>
+        </div>
+      </div>
+      <div class="shelf-row" id="shelfRecent"></div>
+    </div>
   </div>
 
   <!-- Legal DMCA Notice -->
@@ -899,6 +901,6 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <div id="cinemaToast" role="status" aria-live="polite" style="position:fixed;bottom:22px;right:22px;z-index:99999999;max-width:380px;padding:12px 18px;border-radius:14px;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid rgba(6,182,212,0.65);box-shadow:0 16px 40px rgba(0,0,0,0.75);font-size:13px;font-weight:600;line-height:1.4;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 0.25s ease, transform 0.25s ease;"></div>
-<script src="assets/cinema.js?v=3.4"></script>
+<script src="assets/cinema.js?v=4.0.1"></script></script>
 </body>
 </html>
