@@ -68,7 +68,7 @@ if ('serviceWorker' in navigator) {
 
 <link rel="preconnect" href="https://embed69.org" crossorigin>
 <link rel="dns-prefetch" href="https://embed69.org">
-<link rel="stylesheet" href="assets/cinema.css?v=4.0.2">
+<link rel="stylesheet" href="assets/cinema.css?v=4.0.3">
 </head>
 <body>
 
@@ -731,7 +731,7 @@ if ('serviceWorker' in navigator) {
 
 
 <!-- Android Installation Guide Modal -->
-<div id="androidInstallModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
+<div id="androidInstallModal" onclick="if(event.target === this) this.style.display='none';" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
   <div style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%);border:1px solid rgba(6,182,212,0.5);border-radius:20px;max-width:440px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.9);">
     <img src="assets/icon_cinema_512.png" alt="DuarteCinema" style="width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block;box-shadow:0 0 25px rgba(6,182,212,0.4);">
     <h3 style="color:#fff;font-size:19px;font-weight:800;margin-bottom:8px;">Cómo Instalar en Android (Google Chrome)</h3>
@@ -759,7 +759,7 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <!-- iOS PWA Installation Guide Modal -->
-<div id="iosInstallModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
+<div id="iosInstallModal" onclick="if(event.target === this) this.style.display='none';" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:9999999;align-items:center;justify-content:center;padding:20px;">
   <div style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%);border:1px solid rgba(244,63,94,0.5);border-radius:20px;max-width:420px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.9);">
     <img src="assets/icon_cinema.png" alt="DuarteCinema" style="width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block;box-shadow:0 0 25px rgba(244,63,94,0.4);">
     <h3 style="color:#fff;font-size:19px;font-weight:800;margin-bottom:8px;">Instalar DuarteCinema en iPhone / iPad</h3>
@@ -901,6 +901,6 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <div id="cinemaToast" role="status" aria-live="polite" style="position:fixed;bottom:22px;right:22px;z-index:99999999;max-width:380px;padding:12px 18px;border-radius:14px;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid rgba(6,182,212,0.65);box-shadow:0 16px 40px rgba(0,0,0,0.75);font-size:13px;font-weight:600;line-height:1.4;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 0.25s ease, transform 0.25s ease;"></div>
-<script src="assets/cinema.js?v=4.0.2"></script></script>
+<script src="assets/cinema.js?v=4.0.3"></script>
 </body>
 </html>
