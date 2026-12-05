@@ -1,0 +1,55 @@
+{
+  "name": "DuarteLabs - VTEX Universal Store Price, Stock & EAN Competitor Monitor (LATAM & Global)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/duartelabs~vtex-universal-price-stock-spy/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    {\"url\": \"https://www.chedraui.com.mx\"},\n    {\"url\": \"https://www.tiendasjumbo.co\"},\n    {\"url\": \"https://www.carrefour.com.ar\"}\n  ],\n  \"searchQuery\": \"cafe\",\n  \"sortOrder\": \"OrderByBestDiscountDESC\",\n  \"maxProductsPerStore\": 25,\n  \"onlyInStock\": true,\n  \"reportLanguage\": \"auto\"\n}"
+      },
+      "id": "2",
+      "name": "DuarteLabs VTEX Universal Price & Stock Spy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "DuarteLabs VTEX Universal Price & Stock Spy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

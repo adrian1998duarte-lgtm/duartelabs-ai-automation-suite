@@ -8,7 +8,8 @@ All Actors use lightweight HTTP requests (no headless browser) and return a summ
 | :--- | :--- |
 | [B2B Lead, WhatsApp, Email & Ad-Pixel Scraper](https://apify.com/duartelabs/b2b-lead-whatsapp-pixel-scraper) | Enrich company domains with emails, WhatsApp links, ad pixels |
 | [Google Maps Business Email & WhatsApp Enricher](https://apify.com/duartelabs/google-maps-business-email-whatsapp-enricher) | Enrich Google Maps website URLs for local lead generation |
-| [Shopify Competitor Price & Stock Spy](https://apify.com/duartelabs/shopify-competitor-price-stock-spy) | Monitor competitor catalogs, prices, discounts, stock |
+| [Shopify Competitor Price & Stock Spy](https://apify.com/duartelabs/shopify-competitor-price-stock-spy) | Monitor competitor catalogs, multi-variant prices, collections, discounts, stock |
+| [VTEX Universal Store Price, Stock & EAN Spy](https://apify.com/duartelabs/vtex-universal-price-stock-spy) | Extract live prices, exact unit stock, EAN barcodes & sellers from 3,500+ VTEX retail stores (Chedraui, Carrefour, Jumbo, Elektra) |
 | [Website to Clean Markdown & RAG Chunker](https://apify.com/duartelabs/ai-website-to-markdown-rag-chunker) | Prepare web pages for LLMs and vector databases |
 | [Technical SEO & Broken Links Auditor](https://apify.com/duartelabs/seo-meta-schema-broken-links-auditor) | Audit meta tags, Schema.org, ALT text, 404 links |
 

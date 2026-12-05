@@ -27,7 +27,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"storeUrls\": [{\"url\": \"https://hiutdenim.co.uk\"}],\n  \"maxProductsPerStore\": 50,\n  \"reportLanguage\": \"en\"\n}"
+        "jsonBody": "{\n  \"storeUrls\": [{\"url\": \"https://www.allbirds.com\"}, {\"url\": \"https://colourpop.com\"}],\n  \"maxProductsPerStore\": 50,\n  \"onlyOnSale\": false,\n  \"reportLanguage\": \"en\"\n}"
       },
       "id": "2",
       "name": "DuarteLabs Shopify Competitor Spy",
