@@ -3008,9 +3008,11 @@ function triggerPwaInstall(){
 
 // Initial Boot & Master Upgrade Initializer
 document.addEventListener('DOMContentLoaded', function(){
+  initCinemaSelfHealer();
   var cinemaFrame = document.getElementById('cinemaIframe');
   if(cinemaFrame){
     cinemaFrame.addEventListener('load', onIframeStreamLoaded);
+    cinemaFrame.addEventListener('error', onIframeStreamError);
   }
   var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   var pwaBtn = document.getElementById('pwaHeaderBtn');
@@ -5382,4 +5384,145 @@ function initNetflixContinuity(){
   document.addEventListener('visibilitychange', function(){
     if(document.visibilityState === 'hidden') flushSession();
   });
+}
+
+// ==========================================
+// SELF-HEALING RUNTIME GUARDIAN (v4.1.0)
+// Auto-repairs corrupted localStorage, catches runtime exceptions safely,
+// prevents UI freezes, and auto-recovers on iframe load failures.
+// ==========================================
+var _selfHealErrorCount = 0;
+var _iframeAutoRecoverKey = '';
+var _iframeAutoRecoverAttempts = 0;
+
+function recordCinemaHealthEvent(kind, detail){
+  try {
+    var raw = JSON.parse(localStorage.getItem('duartecinema_health_log') || '[]');
+    var list = Array.isArray(raw) ? raw : [];
+    list.unshift({
+      ts: new Date().toISOString(),
+      kind: String(kind || 'info'),
+      detail: String(detail || '').slice(0, 240)
+    });
+    if(list.length > 25) list = list.slice(0, 25);
+    localStorage.setItem('duartecinema_health_log', JSON.stringify(list));
+  } catch(e){}
+}
+
+function runCinemaSelfHealthCheck(){
+  var repairs = 0;
+  var arrayKeys = ['duartecinema_favorites', 'duartecinema_history', 'duartecinema_recent_searches'];
+  var objectKeys = ['duartecinema_progress', 'duartecinema_watched', 'duartecinema_title_servers'];
+
+  arrayKeys.forEach(function(k){
+    try {
+      var raw = localStorage.getItem(k);
+      if(raw === null) return;
+      var parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)){
+        localStorage.setItem(k, '[]');
+        repairs++;
+      } else if(k === 'duartecinema_history'){
+        var cleaned = parsed.filter(function(h){ return h && h.item && (h.item.id || h.item.tmdbId); });
+        if(cleaned.length !== parsed.length){
+          localStorage.setItem(k, JSON.stringify(cleaned));
+          repairs++;
+        }
+      } else if(k === 'duartecinema_favorites'){
+        var cleanFavs = parsed.filter(function(f){ return f && (f.id || f.tmdbId); });
+        if(cleanFavs.length !== parsed.length){
+          localStorage.setItem(k, JSON.stringify(cleanFavs));
+          repairs++;
+        }
+      }
+    } catch(e){
+      try { localStorage.setItem(k, '[]'); repairs++; } catch(e2){}
+    }
+  });
+
+  objectKeys.forEach(function(k){
+    try {
+      var raw = localStorage.getItem(k);
+      if(raw === null) return;
+      var parsed = JSON.parse(raw);
+      if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)){
+        localStorage.setItem(k, k === 'duartecinema_watched' ? '{"movies":{},"tv":{}}' : '{}');
+        repairs++;
+      }
+    } catch(e){
+      try { localStorage.setItem(k, k === 'duartecinema_watched' ? '{"movies":{},"tv":{}}' : '{}'); repairs++; } catch(e2){}
+    }
+  });
+
+  if(repairs > 0){
+    recordCinemaHealthEvent('storage_repaired', 'Reparadas ' + repairs + ' entradas dañadas de almacenamiento local.');
+  }
+  return repairs;
+}
+
+function recoverUiFromRuntimeError(){
+  try {
+    var overlay = document.getElementById('playerBufferingOverlay');
+    if(overlay){
+      overlay.style.opacity = '0';
+      overlay.style.display = 'none';
+    }
+    if(typeof resetLoadMoreButtonState === 'function') resetLoadMoreButtonState();
+    if(!isTheaterOpen && document.body.classList.contains('cinema-lights-dimmed')){
+      document.body.classList.remove('cinema-lights-dimmed');
+      cinemaLightsOn = true;
+    }
+  } catch(e){}
+}
+
+function onIframeStreamError(){
+  if(!isTheaterOpen || !currentItem) return;
+  var key = getMediaKey(currentItem) + '_' + currentSeason + '_' + currentEpisode;
+  if(_iframeAutoRecoverKey !== key){
+    _iframeAutoRecoverKey = key;
+    _iframeAutoRecoverAttempts = 0;
+  }
+  if(_iframeAutoRecoverAttempts < 2){
+    _iframeAutoRecoverAttempts++;
+    recordCinemaHealthEvent('iframe_auto_failover', 'Servidor ' + activeServer + ' falló en ' + (currentItem.title || key));
+    autoSwitchWorkingServer();
+  }
+}
+
+function initCinemaSelfHealer(){
+  runCinemaSelfHealthCheck();
+
+  window.addEventListener('error', function(ev){
+    if(!ev) return;
+    var src = String(ev.filename || '');
+    // Ignore third-party cross-origin script errors outside our origin
+    if(src && src.indexOf(window.location.origin) === -1) return;
+    _selfHealErrorCount++;
+    recordCinemaHealthEvent('js_error', (ev.message || 'Unknown error') + ' @ L' + (ev.lineno || 0));
+    recoverUiFromRuntimeError();
+    if(_selfHealErrorCount === 1){
+      runCinemaSelfHealthCheck();
+    }
+  });
+
+  window.addEventListener('unhandledrejection', function(ev){
+    var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Promise rejected';
+    if(reason && reason.indexOf('AbortError') !== -1) return;
+    recordCinemaHealthEvent('promise_rejection', reason);
+    recoverUiFromRuntimeError();
+  });
+
+  window.getDuarteCinemaHealthReport = function(){
+    var logs = [];
+    try { logs = JSON.parse(localStorage.getItem('duartecinema_health_log') || '[]'); } catch(e){}
+    return {
+      version: '4.1.0',
+      errorsThisSession: _selfHealErrorCount,
+      theaterOpen: isTheaterOpen,
+      activeServer: activeServer,
+      activeLang: activeLang,
+      strictSandbox: isAdShieldActive,
+      recentEvents: Array.isArray(logs) ? logs : []
+    };
+  };
 }
