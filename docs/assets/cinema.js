@@ -712,8 +712,18 @@ function closeTheaterPlayer(){
   var anchor = document.getElementById('cinemaVideoAnchor');
   if(wrap) wrap.classList.remove('is-mini-floating', 'has-top-lang-overlay');
   if(anchor) anchor.classList.remove('has-floating');
+  if(document.body.classList.contains('cinema-lights-dimmed')){
+    document.body.classList.remove('cinema-lights-dimmed');
+    var lBtn = document.getElementById('cinemaLightsBtn');
+    if(lBtn) lBtn.innerHTML = '💡 Modo Cine: OFF';
+  }
   var region = document.getElementById('cinemaPlayerRegion');
   if(region) region.style.display = 'none';
+  try {
+    if(window.location.search && window.history && window.history.replaceState){
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  } catch(e){}
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showCinemaToast('🏠 Reproductor cerrado · De vuelta en tu Inicio.', 'info');
 }
@@ -1892,10 +1902,53 @@ function switchPlatformSub(subId, btn){
   var countEl = document.getElementById('resultsCount');
   if(countEl) countEl.innerText = 'Cargando sección...';
   hideActorBanner();
+  syncHomeHubVisibility(false, (CATEGORY_TITLES[currentCategory] || '<span>🎬</span> <span>Catálogo</span>') + (btn ? (' · ' + escapeHtml(btn.textContent.trim())) : ''));
   renderCatalogSkeletons(12);
 
   activeItemsList = [];
   fetchCategoryPage(currentCategory, 1, false);
+}
+
+var isHomeHubCollapsed = false;
+
+var CATEGORY_TITLES = {
+  all: '<span>🎬</span> <span>Explorar Catálogo Completo</span>',
+  movie: '<span>🍿</span> <span>Películas Populares</span>',
+  tv: '<span>📺</span> <span>Series Populares</span>',
+  estrenos: '<span>⚡</span> <span>Últimos Estrenos</span>',
+  favorites: '<span>❤️</span> <span>Mi Lista Completa</span>',
+  netflix: '<span>🔴</span> <span>Catálogo Netflix</span>',
+  disney: '<span>🏰</span> <span>Catálogo Disney+</span>',
+  hbo: '<span>👑</span> <span>Catálogo HBO Max</span>',
+  apple: '<span>🍏</span> <span>Catálogo Apple TV+</span>',
+  prime: '<span>📦</span> <span>Catálogo Prime Video</span>',
+  kdoramas: '<span>🇰🇷</span> <span>K-Doramas Populares</span>',
+  accion: '<span>💥</span> <span>Acción &amp; Marvel</span>',
+  'ciencia-ficcion': '<span>🚀</span> <span>Ciencia Ficción</span>',
+  terror: '<span>😱</span> <span>Terror &amp; Suspenso</span>',
+  animacion: '<span>🎨</span> <span>Animación &amp; Anime</span>',
+  clasicos: '<span>✨</span> <span>Clásicos Inolvidables</span>'
+};
+
+function syncHomeHubVisibility(showHomeHub, customTitleHtml){
+  isHomeHubCollapsed = !showHomeHub;
+  var myListSec = document.getElementById('myListShowcaseSection');
+  var cwSec = document.getElementById('continueWatchingShelf');
+  var shelvesWrap = document.getElementById('horizontalShelvesContainer');
+  var titleEl = document.getElementById('catalogSectionTitle');
+
+  if(myListSec) myListSec.style.display = showHomeHub ? '' : 'none';
+  if(shelvesWrap) shelvesWrap.style.display = showHomeHub ? '' : 'none';
+  if(cwSec){
+    if(!showHomeHub){
+      cwSec.style.display = 'none';
+    } else {
+      renderContinueWatching();
+    }
+  }
+  if(titleEl && customTitleHtml){
+    titleEl.innerHTML = customTitleHtml;
+  }
 }
 
 function filterCatalog(cat, btn){
@@ -1922,6 +1975,7 @@ function filterCatalog(cat, btn){
   if(searchInput) searchInput.value = '';
 
   renderSubmenu(cat);
+  syncHomeHubVisibility(cat === 'all', CATEGORY_TITLES[cat] || ('<span>🎬</span> <span>' + escapeHtml(cat.toUpperCase()) + '</span>'));
 
   if(cat === 'all'){
     activeItemsList = catalog.slice();
@@ -2290,6 +2344,9 @@ function onSearchInput(query){
     renderRecentSearchDropdown();
     var isFavTab = (currentCategory === 'favorites');
     if(loadWrap) loadWrap.style.display = (isFavTab || activeActorFilter) ? 'none' : 'block';
+    if(!activeActorFilter){
+      syncHomeHubVisibility(currentCategory === 'all', CATEGORY_TITLES[currentCategory] || CATEGORY_TITLES.all);
+    }
     var srcList = isFavTab ? getFavorites() : activeItemsList;
     var displayed = applySortAndRating(srcList);
     renderCatalog(displayed, false);
@@ -2325,6 +2382,7 @@ function fetchLiveTmdbSearch(q){
   if(loadWrap) loadWrap.style.display = 'none';
 
   hideActorBanner();
+  syncHomeHubVisibility(false, '<span>🔍</span> <span>Resultados para "' + escapeHtml(q) + '"</span>');
   renderCatalogSkeletons(12);
   if(countEl) countEl.innerText = 'Consultando base de datos mundial...';
 
@@ -2626,12 +2684,15 @@ document.addEventListener('keydown', function(e){
   if(activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
 
   if(e.key === 'f' || e.key === 'F'){
+    if(!isTheaterOpen) return;
     e.preventDefault();
     theaterFullscreen();
   } else if(e.key === '['){
+    if(!isTheaterOpen) return;
     e.preventDefault();
     prevEpisode();
   } else if(e.key === ']'){
+    if(!isTheaterOpen) return;
     e.preventDefault();
     nextEpisode();
   } else if(e.key === '/'){
@@ -3234,7 +3295,7 @@ function renderContinueWatching(){
   var row = document.getElementById('continueWatchingRow');
   if(!shelf || !row) return;
 
-  if(history.length === 0){
+  if(history.length === 0 || isHomeHubCollapsed){
     shelf.style.display = 'none';
     return;
   }
@@ -3895,6 +3956,7 @@ function openActorFilmography(personId, personName, avatarUrl){
         });
       });
       activeItemsList = mapped;
+      syncHomeHubVisibility(false, '<span>🎭</span> <span>Filmografía de ' + escapeHtml(personName) + '</span>');
       var displayed = applySortAndRating(activeItemsList);
       renderCatalog(displayed, false);
       if(countEl) countEl.innerText = displayed.length + ' títulos con ' + personName;
@@ -3913,7 +3975,7 @@ function hideActorBanner(){
 
 function clearActorFilter(){
   hideActorBanner();
-  var allPill = document.querySelector('.catalog-pill');
+  var allPill = document.querySelector('.catalog-pill[data-cat="all"]');
   filterCatalog('all', allPill);
 }
 
@@ -4678,11 +4740,15 @@ function navigateCinemaMenu(section, ev){
   syncPrimaryMenuHighlight(section);
 
   if(section === 'home'){
+    if(currentCategory !== 'all' || isHomeHubCollapsed){
+      filterCatalog('all', null);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
   if(section === 'favorites'){
+    syncHomeHubVisibility(true, CATEGORY_TITLES.favorites);
     filterFavorites(null);
     var myListSec = document.getElementById('myListShowcaseSection');
     if(myListSec){
@@ -4693,7 +4759,7 @@ function navigateCinemaMenu(section, ev){
     filterCatalog(section, null);
   }
 
-  var targetSec = document.getElementById('catalogGridSection') || document.querySelector('.catalog-controls');
+  var targetSec = document.querySelector('.top-discovery-controls') || document.getElementById('catalogGridSection');
   if(targetSec){
     targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
