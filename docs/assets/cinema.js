@@ -748,6 +748,7 @@ function closeTheaterPlayer(){
   cinemaAnchorOut = false;
   cinemaMiniDismissed = true;
   clearTimeout(window.overlayTimer);
+  clearTimeout(window.overlayHideTimer);
   var overlay = document.getElementById('playerBufferingOverlay');
   if(overlay){
     overlay.style.opacity = '0';
@@ -918,11 +919,16 @@ function selectMedia(item, opts){
       if(warnBtn) {
         warnBtn.style.display = 'inline-flex';
         warnBtn.innerHTML = '🍄 Ver "Super Mario Bros (2023)" Película Oficial 4K';
+        warnBtn.onclick = function(){ switchToOfficialMario(); };
       }
     } else if(isFuture){
       warnBanner.style.display = 'flex';
-      if(warnText) warnText.innerHTML = '⚠️ <strong>"' + escapeHtml(item.title) + '"</strong> está programada para ' + escapeHtml(item.releaseDate || item.year) + ' y aún no llega a cines ni streaming.';
-      if(warnBtn) warnBtn.style.display = 'none';
+      if(warnText) warnText.innerHTML = '⚠️ <strong>"' + escapeHtml(item.title) + '"</strong> aún no se estrena (fecha oficial: <strong>' + escapeHtml(item.releaseDate || item.year) + '</strong>). Todavía no existe en servidores externos.';
+      if(warnBtn) {
+        warnBtn.style.display = 'inline-flex';
+        warnBtn.innerHTML = '🎬 Ver Tráiler Oficial';
+        warnBtn.onclick = function(){ openCurrentDetailTrailer(); };
+      }
     } else {
       warnBanner.style.display = 'none';
     }
@@ -954,7 +960,12 @@ function selectMedia(item, opts){
           if(Array.isArray(tvData.seasons)){
             item.episodesPerSeason = tvData.seasons.filter(function(s){ return s.season_number > 0; }).map(function(s){ return s.episode_count || 10; });
           }
-          if(currentSeason > item.seasons) currentSeason = 1;
+          var seasonClamped = false;
+          if(currentSeason > item.seasons){
+            currentSeason = 1;
+            currentEpisode = 1;
+            seasonClamped = true;
+          }
           var sSelect = document.getElementById('seasonSelect');
           if(sSelect){
             sSelect.innerHTML = '';
@@ -969,6 +980,12 @@ function selectMedia(item, opts){
           renderEpisodePills(currentSeason);
           updateEpisodeNavButtons();
           fetchSeasonEpisodes(item.tmdbId, currentSeason, myMetaReq);
+          if(seasonClamped){
+            updateCinemaMiniTitle();
+            saveToHistory(item, currentSeason, currentEpisode);
+            updateUrlDeepLink(item, currentSeason, currentEpisode);
+            loadVideoSource();
+          }
         }
       })
       .catch(function(e){ console.warn('Could not fetch TV structure:', e); });
@@ -987,6 +1004,7 @@ function selectMedia(item, opts){
 function renderEpisodePills(seasonNum){
   var epList = document.getElementById('episodesList');
   if(!epList || !currentItem || currentItem.type !== 'tv') return;
+  var prevScrollLeft = epList.scrollLeft;
   epList.innerHTML = '';
 
   var cacheKey = currentItem.tmdbId + '_' + seasonNum;
@@ -1015,6 +1033,11 @@ function renderEpisodePills(seasonNum){
       };
     })(e);
     epList.appendChild(btn);
+  }
+  epList.scrollLeft = prevScrollLeft;
+  var activeEpBtn = epList.querySelector('.episode-pill.active');
+  if(activeEpBtn && typeof activeEpBtn.scrollIntoView === 'function'){
+    try { activeEpBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); } catch(e){}
   }
   updateEpisodeNavButtons();
   updateSeasonProgressUI(seasonNum);
@@ -1470,6 +1493,7 @@ function resolveAndLoadBestServer(item, reqId, explicitServer){
   // Show buffering spinner immediately while TMDB intel resolves (~120ms, 950ms max timeout)
   var overlay = document.getElementById('playerBufferingOverlay');
   if(overlay){
+    clearTimeout(window.overlayHideTimer);
     overlay.style.display = 'flex';
     overlay.style.opacity = '1';
   }
@@ -1516,8 +1540,11 @@ function resolveAndLoadBestServer(item, reqId, explicitServer){
         clearTimeout(fallbackTimer);
         finalizeServer(intel);
       } else if(reqId === tvMetaRequestId && intel.imdbId && !item.imdbId){
+        // Slow TMDB response arrived after 950ms fallback: upgrade cleanly to Latino server
         item.imdbId = intel.imdbId;
-        if(activeLang !== 'subtitulado' && (activeServer === 1 || activeServer === 2)){
+        if(!remembered && activeLang !== 'subtitulado'){
+          finalizeServer(intel);
+        } else if(activeLang !== 'subtitulado' && (activeServer === 1 || activeServer === 2)){
           loadVideoSource();
         }
       }
@@ -1535,7 +1562,8 @@ function onIframeStreamLoaded(){
   var overlay = document.getElementById('playerBufferingOverlay');
   if(overlay){
     overlay.style.opacity = '0';
-    setTimeout(function(){ overlay.style.display = 'none'; }, 300);
+    clearTimeout(window.overlayHideTimer);
+    window.overlayHideTimer = setTimeout(function(){ overlay.style.display = 'none'; }, 300);
   }
 }
 
@@ -1553,6 +1581,7 @@ function loadVideoSource(){
 
   // Show buffer loading overlay
   if(overlay){
+    clearTimeout(window.overlayHideTimer);
     overlay.style.display = 'flex';
     overlay.style.opacity = '1';
     clearTimeout(window.overlayTimer);
@@ -1585,7 +1614,7 @@ function loadVideoSource(){
     } else {
       url = isKdrama
         ? (isTv ? 'https://player.smashystream.com/tv/' + tmdbId + '?s=' + currentSeason + '&e=' + currentEpisode : 'https://player.smashystream.com/movie/' + tmdbId)
-        : (isTv ? 'https://vidsrc.to/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode : 'https://vidsrc.to/embed/movie/' + tmdbId);
+        : (isTv ? 'https://vidsrc.me/embed/tv?tmdb=' + tmdbId + '&season=' + currentSeason + '&episode=' + currentEpisode : 'https://vidsrc.me/embed/movie?tmdb=' + tmdbId);
     }
   } else {
     // Unified Español Latino / Castellano server rack
@@ -2552,7 +2581,7 @@ function fetchLiveTmdbSearch(q){
 
       if(valid.length === 0){
         var localMatches = activeItemsList.filter(function(m){
-          return m.title.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+          return Boolean(m && m.title && String(m.title).toLowerCase().indexOf(q.toLowerCase()) !== -1);
         });
         if(localMatches.length > 0){
           lastSearchResults = localMatches;
@@ -2621,7 +2650,7 @@ function fetchLiveTmdbSearch(q){
     .catch(function(err){
       console.warn('TMDB live search error, fallback:', err);
       var localMatches = activeItemsList.filter(function(m){
-        return m.title.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+        return Boolean(m && m.title && String(m.title).toLowerCase().indexOf(q.toLowerCase()) !== -1);
       });
       renderCatalog(localMatches, false);
     });
@@ -3931,17 +3960,41 @@ function removeFromHistory(item){
   showCinemaToast('🗑️ "' + item.title + '" quitado de Continuar Viendo.', 'info');
 }
 
-function clearWatchHistory(){
+var _clearHistoryArmTimer = null;
+function clearWatchHistory(btn){
   var history = getHistory();
   if(history.length === 0) return;
-  if(confirm('¿Deseas borrar todo tu historial de "Continuar Viendo"?')){
-    try {
-      localStorage.removeItem('duartecinema_history');
-      localStorage.removeItem('duartecinema_last_session');
-    } catch(e){}
-    renderContinueWatching();
-    showCinemaToast('🧹 Historial de reproducción limpiado.', 'info');
+  var targetBtn = btn || document.getElementById('clearHistoryBtn');
+  if(targetBtn && targetBtn.getAttribute('data-confirm-armed') !== '1'){
+    targetBtn.setAttribute('data-confirm-armed', '1');
+    targetBtn.innerHTML = '⚠️ ¿Borrar todo?';
+    targetBtn.style.background = 'rgba(239,68,68,0.45)';
+    targetBtn.style.color = '#fff';
+    clearTimeout(_clearHistoryArmTimer);
+    _clearHistoryArmTimer = setTimeout(function(){
+      if(targetBtn){
+        targetBtn.removeAttribute('data-confirm-armed');
+        targetBtn.innerHTML = '🗑️ Limpiar';
+        targetBtn.style.background = '';
+        targetBtn.style.color = '';
+      }
+    }, 4000);
+    showCinemaToast('⚠️ Toca de nuevo "Borrar todo" para confirmar.', 'info');
+    return;
   }
+  clearTimeout(_clearHistoryArmTimer);
+  if(targetBtn){
+    targetBtn.removeAttribute('data-confirm-armed');
+    targetBtn.innerHTML = '🗑️ Limpiar';
+    targetBtn.style.background = '';
+    targetBtn.style.color = '';
+  }
+  try {
+    localStorage.removeItem('duartecinema_history');
+    localStorage.removeItem('duartecinema_last_session');
+  } catch(e){}
+  renderContinueWatching();
+  showCinemaToast('🧹 Historial de reproducción limpiado.', 'info');
 }
 
 // 4. Dynamic Similar / Recommendations Shelf
