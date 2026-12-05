@@ -989,7 +989,7 @@ footer {
   inset: 0;
   background: rgba(3, 7, 18, 0.88);
   backdrop-filter: blur(14px);
-  z-index: 99999;
+  z-index: 9999990;
   display: none;
   align-items: center;
   justify-content: center;

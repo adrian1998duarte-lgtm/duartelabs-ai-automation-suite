@@ -1,5 +1,5 @@
 // DuarteCinema & DuarteTV Pro - High Performance PWA Service Worker
-const CACHE_NAME = 'duartelabs-media-v1.9.2';
+const CACHE_NAME = 'duartelabs-media-v1.9.3';
 const STATIC_ASSETS = [
   './cinema.html',
   './tv.html',
@@ -63,7 +63,8 @@ self.addEventListener('fetch', (event) => {
   const isDocOrCode =
     (req.headers.get('accept') && req.headers.get('accept').includes('text/html')) ||
     url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.js');
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.json');
 
   if (isDocOrCode) {
     event.respondWith(

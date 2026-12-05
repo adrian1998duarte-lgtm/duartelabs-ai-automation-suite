@@ -49,12 +49,12 @@
       "name": "DuarteTV en Vivo",
       "short_name": "DuarteTV",
       "description": "Televisión en Vivo y Reproductor IPTV",
-      "url": "/tv",
+      "url": "./tv.html",
       "icons": [
         {
-          "src": "assets/icon_tv.jpg",
+          "src": "assets/icon_tv_512.png",
           "sizes": "512x512",
-          "type": "image/jpeg"
+          "type": "image/png"
         }
       ]
     },
