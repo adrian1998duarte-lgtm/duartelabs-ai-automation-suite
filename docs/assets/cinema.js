@@ -1270,8 +1270,13 @@ function updateServerButtonLabels(){
     if(b4) b4.innerHTML = '🚀 Servidor 4 (VidSrc PM HD)';
   } else {
     // Unified Español Latino mode: Latino-first + 4K/HD English Sub ES automatic fallback
-    if(b1) b1.innerHTML = isKdrama ? '🇲🇽 Servidor 1 (PlayLatin · Dorama Latino)' : '🇲🇽 Servidor 1 (PlayLatin · Español Latino)';
-    if(b2) b2.innerHTML = isKdrama ? '🔥 Servidor 2 (Embed69 · Doblaje Latino)' : '🔥 Servidor 2 (Embed69 · Español Latino)';
+    var isTvItem = currentItem && currentItem.type === 'tv';
+    if(b1) b1.innerHTML = isKdrama
+      ? '🇲🇽 Servidor 1 (PlayLatin · Dorama)'
+      : (isTvItem ? '🇲🇽 Servidor 1 (PlayLatin · Respaldo Series)' : '🇲🇽 Servidor 1 (PlayLatin · Español Latino)');
+    if(b2) b2.innerHTML = isKdrama
+      ? '⭐ Servidor 2 (Embed69 · Doblaje Latino)'
+      : (isTvItem ? '⭐ Servidor 2 (Embed69 · Mejor Series Latino)' : '🔥 Servidor 2 (Embed69 · Español Latino)');
     if(b3) b3.innerHTML = '⚡ Servidor 3 (VidLink Pro 4K · Sub ES)';
     if(b4) b4.innerHTML = isKdrama ? '🚀 Servidor 4 (VidSrc PM · Coreano Sub ES)' : '🚀 Servidor 4 (VidSrc PM · HD Sub ES)';
   }
@@ -1640,9 +1645,21 @@ function switchToOfficialMario(){
 }
 
 function autoSwitchWorkingServer(){
+  if(isAdShieldActive){
+    // Strict sandbox breaks VidLink & Embed69 mirrors; disable it automatically on server recovery
+    isAdShieldActive = false;
+    var shieldBtn = document.getElementById('adShieldBtn');
+    if(shieldBtn){
+      shieldBtn.innerHTML = '🎬 Reproducción: COMPATIBLE';
+      shieldBtn.style.color = '#34d399';
+      shieldBtn.style.borderColor = 'rgba(52,211,153,0.45)';
+      shieldBtn.style.boxShadow = 'none';
+    }
+  }
   var nextServer = (activeServer % 4) + 1;
   var btn = document.getElementById('btnServer' + nextServer);
   switchServer(nextServer, btn);
+  showCinemaToast('🔄 Cambiando al Servidor ' + nextServer + ' en modo compatible...', 'info');
 }
 
 function syncServerButtonHighlight(){
@@ -2613,9 +2630,12 @@ function fetchLiveTmdbSearch(q){
 
 
 // ==========================================
-// ANTI-POPUP & ANTI-REDIRECT SHIELD ENGINE
+// COMPATIBLE PLAYBACK & OPTIONAL STRICT SANDBOX ENGINE
 // ==========================================
-var isAdShieldActive = true;
+// Default false (Compatible Mode): allows Embed69 (vidhide/voe/streamwish), VidLink Pro 4K,
+// and VidSrc PM to play cleanly without triggering "Disable Sandbox" errors.
+// Page-level window.open guardian in <head> still blocks unwanted page redirects.
+var isAdShieldActive = false;
 
 function toggleAdShield(){
   var iframe = document.getElementById('cinemaIframe');
@@ -2632,18 +2652,21 @@ function toggleAdShield(){
 
   if(btn){
     if(isAdShieldActive){
-      btn.innerHTML = '🛡️ Escudo Anti-Popups: ACTIVO (Sin Anuncios)';
-      btn.style.color = '#34d399';
-      btn.style.borderColor = 'rgba(52,211,153,0.5)';
-      btn.style.boxShadow = '0 0 12px rgba(52,211,153,0.3)';
-    } else {
-      btn.innerHTML = '⚠️ Escudo: PERMISIVO (Permite Popups)';
+      btn.innerHTML = '🔒 Sandbox Estricto: ON';
       btn.style.color = '#fbbf24';
       btn.style.borderColor = 'rgba(251,191,36,0.5)';
+      btn.style.boxShadow = '0 0 12px rgba(251,191,36,0.25)';
+    } else {
+      btn.innerHTML = '🎬 Reproducción: COMPATIBLE';
+      btn.style.color = '#34d399';
+      btn.style.borderColor = 'rgba(52,211,153,0.45)';
       btn.style.boxShadow = 'none';
     }
   }
 
+  showCinemaToast(isAdShieldActive
+    ? '🔒 Sandbox estricto activado (algunos servidores como VidLink pueden pedir desactivarlo).'
+    : '🎬 Modo Compatible activado: Embed69, VidLink 4K y VidSrc desbloqueados.', 'info');
   loadVideoSource();
 }
 
