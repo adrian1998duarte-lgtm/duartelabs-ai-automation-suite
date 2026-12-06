@@ -1,0 +1,92 @@
+{
+  "name": "DuarteLabs - B2B Lead, WhatsApp & Active Ad-Pixel CRM Enricher",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2b-trigger-1",
+      "name": "Manual / Webhook Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/duartelabs~b2b-lead-whatsapp-pixel-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\n    {\"url\": \"https://www.allbirds.com\"},\n    {\"url\": \"https://www.hubspot.com\"},\n    {\"url\": \"https://colourpop.com\"}\n  ],\n  \"scanContactPages\": true,\n  \"maxContactPagesPerDomain\": 2,\n  \"onlyRunningAds\": true,\n  \"onlyWithWhatsapp\": false,\n  \"reportLanguage\": \"auto\"\n}"
+      },
+      "id": "b2b-apify-2",
+      "name": "DuarteLabs B2B Lead & Ad-Pixel Spy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "has-contact",
+              "leftValue": "={{ ($json.emails && $json.emails.length > 0) || ($json.whatsappLinks && $json.whatsappLinks.length > 0) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b2b-filter-3",
+      "name": "Filter Verified Email or WhatsApp",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "crm-lead",
+              "name": "crmPayload",
+              "value": "={{ { domain: $json.domain, emails: $json.emails, whatsapp: $json.whatsappLinks, activeAds: $json.adPixels, icebreaker: $json.outreachIcebreaker } }}",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "id": "b2b-crm-4",
+      "name": "Map Lead for HubSpot / Pipedrive / Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 220]
+    }
+  ],
+  "connections": {
+    "Manual / Webhook Trigger": {
+      "main": [[{"node": "DuarteLabs B2B Lead & Ad-Pixel Spy", "type": "main", "index": 0}]]
+    },
+    "DuarteLabs B2B Lead & Ad-Pixel Spy": {
+      "main": [[{"node": "Filter Verified Email or WhatsApp", "type": "main", "index": 0}]]
+    },
+    "Filter Verified Email or WhatsApp": {
+      "main": [[{"node": "Map Lead for HubSpot / Pipedrive / Sheets", "type": "main", "index": 0}], []]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

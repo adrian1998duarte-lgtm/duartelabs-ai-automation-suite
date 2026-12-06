@@ -1,8 +1,10 @@
 // Run one DuarteLabs Actor with apify-client.
-// Usage: node run-actor.mjs <vtex|b2b|gmaps|shopify|rag|seo|sitemap>   (needs APIFY_TOKEN)
+// Usage: node run-actor.mjs <woocommerce|vtex|b2b|gmaps|shopify|rag|seo|sitemap>   (needs APIFY_TOKEN)
 import { ApifyClient } from 'apify-client';
 
 const PRESETS = {
+  woocommerce: ['duartelabs/woocommerce-universal-price-stock-spy',
+    { storeUrls: ['https://www.nalgene.com', 'https://pine64.com'], maxProductsPerStore: 10, sortBy: 'date_desc' }],
   vtex: ['duartelabs/vtex-universal-price-stock-spy',
     { storeUrls: [{ url: 'https://www.chedraui.com.mx' }, { url: 'https://www.tiendasjumbo.co' }], searchQuery: 'cafe', maxProductsPerStore: 10, reportLanguage: 'auto' }],
   b2b: ['duartelabs/b2b-lead-whatsapp-pixel-scraper',

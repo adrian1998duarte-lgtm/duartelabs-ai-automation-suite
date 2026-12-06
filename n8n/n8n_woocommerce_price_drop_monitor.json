@@ -1,0 +1,115 @@
+{
+  "name": "DuarteLabs - WooCommerce Daily Price Drop & Out-of-Stock Alert Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "wc-schedule-1",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/duartelabs~woocommerce-universal-price-stock-spy/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    \"https://www.nalgene.com\",\n    \"https://pine64.com\",\n    \"https://jococups.com\"\n  ],\n  \"maxProductsPerStore\": 50,\n  \"onlyOnSale\": false,\n  \"sortBy\": \"date_desc\",\n  \"includeDescription\": false,\n  \"includeVariations\": true\n}"
+      },
+      "id": "wc-apify-2",
+      "name": "DuarteLabs WooCommerce Universal Spy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-discount",
+              "leftValue": "={{ $json.discountPct }}",
+              "rightValue": 15,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "cond-oos",
+              "leftValue": "={{ $json.inStock }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        }
+      },
+      "id": "wc-filter-3",
+      "name": "Filter Deals (>=15% OFF) or Out-of-Stock",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-msg",
+              "name": "alertText",
+              "value": "={{ ($json.inStock ? 'PRICE DROP' : 'OUT OF STOCK') + ' | ' + $json.store + ' | ' + $json.name + ' (' + $json.sku + ') -> ' + $json.currencySymbol + $json.price + ' ' + $json.currency + ' (' + $json.discountPct + '% OFF) ' + $json.productUrl }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "wc-format-4",
+      "name": "Format Slack / Telegram Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 220]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [[{"node": "DuarteLabs WooCommerce Universal Spy", "type": "main", "index": 0}]]
+    },
+    "DuarteLabs WooCommerce Universal Spy": {
+      "main": [[{"node": "Filter Deals (>=15% OFF) or Out-of-Stock", "type": "main", "index": 0}]]
+    },
+    "Filter Deals (>=15% OFF) or Out-of-Stock": {
+      "main": [[{"node": "Format Slack / Telegram Alert", "type": "main", "index": 0}], []]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

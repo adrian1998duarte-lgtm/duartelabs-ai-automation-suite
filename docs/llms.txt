@@ -1,17 +1,19 @@
 # DuarteLabs
 
-> Lightweight HTTP/2 data Actors on Apify Store for B2B lead generation, Shopify & VTEX enterprise e-commerce price/stock monitoring, technical SEO and AI/RAG pipelines. Output summaries in 6 languages (EN, ES, PT, FR, DE, IT). Compatible with n8n, Make, Clay and MCP clients (Claude Desktop, Cursor).
+> Lightweight HTTP/2 data Actors on Apify Store for B2B lead generation, Universal E-Commerce monitoring (Shopify, WooCommerce & VTEX enterprise stores), technical SEO and AI/RAG pipelines. Output summaries in 6 languages (EN, ES, PT, FR, DE, IT). Compatible with n8n, Make, Clay and MCP clients (Claude Desktop, Cursor).
 
-## Actors (Apify Store — 7 Public Monetized Actors)
+## Actors (Apify Store — 8 Public Monetized Actors)
+- [WooCommerce Universal Store Price, Stock & Competitor Spy](https://apify.com/duartelabs/woocommerce-universal-price-stock-spy): live prices, % OFF discounts, stock status, low-stock counts, SKUs, ratings, reviews & variations from any WooCommerce store worldwide via fast Store JSON API. Dedicated guide: https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/woocommerce-scraper.html
 - [VTEX Universal Store Price, Stock, EAN & Competitor Spy](https://apify.com/duartelabs/vtex-universal-price-stock-spy): live prices, exact unit stock (availableQuantity), EAN barcodes, % OFF discounts, sellers & installments across 3,500+ VTEX stores (Chedraui MX, Carrefour AR, Tiendas Jumbo CO, Elektra MX & Brazil/Global VTEX). Dedicated guide: https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/vtex-scraper.html
-- [B2B Lead, WhatsApp, Email & Ad-Pixel Intelligence Scraper](https://apify.com/duartelabs/b2b-lead-whatsapp-pixel-scraper): decision-maker emails, direct WhatsApp links, Meta/TikTok/Google Ad Pixels, onlyRunningAds & onlyWithWhatsapp filters, Schema.org data, 6-language outreach icebreaker.
 - [Shopify Competitor Price, Stock, Discount & Best-Sellers Spy](https://apify.com/duartelabs/shopify-competitor-price-stock-spy): multi-variant prices, compare-at discounts, collection & keyword targeting, variant stock ratios, SKUs.
+- [B2B Lead, WhatsApp, Email & Ad-Pixel Intelligence Scraper](https://apify.com/duartelabs/b2b-lead-whatsapp-pixel-scraper): decision-maker emails, direct WhatsApp links, Meta/TikTok/Google Ad Pixels, onlyRunningAds & onlyWithWhatsapp filters, Schema.org data, 6-language outreach icebreaker.
 - [Google Maps Local Business Email, WhatsApp & Ad-Pixel Enricher](https://apify.com/duartelabs/google-maps-business-email-whatsapp-enricher): enrich Google Maps website URLs with owner emails, WhatsApp, booking widgets and ad-pixel gaps.
 - [AI-Ready Website to Clean Markdown, Token Counter & RAG Chunker](https://apify.com/duartelabs/ai-website-to-markdown-rag-chunker): clean Markdown, token counts, Q&A extraction, RAG chunks.
 - [Sitemap & Website to llms.txt, Markdown & RAG Dataset Builder](https://apify.com/duartelabs/sitemap-to-llms-txt-markdown-rag-builder): discover sitemaps, generate standard /llms.txt files for AI crawlers, build unified Markdown datasets.
 - [Technical SEO, Meta, Schema.org & Broken Links Auditor](https://apify.com/duartelabs/seo-meta-schema-broken-links-auditor): 0-100 SEO score, meta/H1/OpenGraph/Schema checks, 404 detection.
 
-## Integration
-- [MCP configuration](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/blob/main/mcp/claude_cursor_mcp_config.json): connect all 7 Actors to Claude Desktop or Cursor.
-- [n8n workflows](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/tree/main/n8n): importable workflow templates (including VTEX, Shopify & B2B Lead+WhatsApp).
-- [Python and Node examples](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/tree/main/examples): run any Actor with apify-client.
+## Integration & Free Templates
+- [Free n8n Automation Templates Hub](https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/n8n-templates.html): plug-and-play .json workflows for daily WooCommerce, VTEX, Shopify price alerts & B2B WhatsApp CRM enrichment.
+- [MCP configuration](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/blob/main/mcp/claude_cursor_mcp_config.json): connect all 8 Actors to Claude Desktop or Cursor.
+- [n8n workflows folder](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/tree/main/n8n): importable JSON workflow files.
+- [Python and Node examples](https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/tree/main/examples): run any of the 8 Actors with apify-client.

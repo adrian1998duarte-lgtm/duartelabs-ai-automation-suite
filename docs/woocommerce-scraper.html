@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Universal Store Price, Stock &amp; Competitor Scraper API | DuarteLabs on Apify</title>
+<meta name="description" content="Extract live prices, compare-at discounts (% OFF), stock availability, low-stock remaining counts, SKUs, customer ratings, reviews, and variations from any WooCommerce store worldwide via fast JSON API — no browser or proxy needed.">
+<meta name="keywords" content="WooCommerce scraper, WooCommerce Store API scraper, WooCommerce price monitor, competitor stock tracker, WooCommerce product extractor, Apify Actor, n8n ecommerce workflow, Clay enrichment">
+<link rel="canonical" href="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/woocommerce-scraper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WooCommerce Universal Store Price, Stock &amp; Competitor Spy | DuarteLabs on Apify">
+<meta property="og:description" content="Scrape live prices, % OFF discounts, stock status, low-stock counts, SKUs, ratings &amp; variations from any WooCommerce store worldwide. $0.0015/SKU.">
+<meta property="og:image" content="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/assets/icon_woocommerce_spy.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/icon_woocommerce_spy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "WooCommerce Universal Store Price, Stock & Competitor Spy",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloud / Web API (Apify, n8n, Make, Clay, MCP)",
+      "url": "https://apify.com/duartelabs/woocommerce-universal-price-stock-spy",
+      "author": { "@type": "Organization", "name": "DuarteLabs", "url": "https://apify.com/duartelabs" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.0015",
+        "priceCurrency": "USD",
+        "description": "Pay-per-event pricing: $0.005 actor start + $0.0015 per extracted WooCommerce SKU."
+      },
+      "description": "Universal HTTP JSON scraper for any WooCommerce store worldwide. Extracts live prices, regular vs sale prices, % OFF discounts, stock availability, low-stock remaining counts, SKUs, ratings, reviews, categories, attributes, and variations with zero browser overhead."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does WooCommerce Universal Price & Stock Spy work without headless browsers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It connects directly to WooCommerce's native Store JSON API (/wp-json/wc/store/v1/products), automatically converts minor currency units into exact decimals, computes compare-at discount percentages, and returns structured JSON 10x faster than Puppeteer or Playwright scrapers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I monitor competitor price drops and out-of-stock SKUs automatically in n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download our free importable n8n workflow template to run WooCommerce Universal Spy daily and send automatic Slack, Telegram, or Google Sheets alerts whenever a competitor drops prices by >=15% or goes out of stock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my competitors use Shopify or VTEX instead of WooCommerce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DuarteLabs offers the full Universal E-Commerce Trilogy on Apify Store: WooCommerce Universal Spy, Shopify Competitor Price & Stock Spy, and VTEX Universal Price, Stock & EAN Spy."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#030712;--card:#0b1222;--border:rgba(168,85,247,.28);--txt:#f8fafc;--muted:#94a3b8;--violet:#a855f7;--cyan:#38bdf8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:radial-gradient(circle at 20% 0%,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 85% 20%,rgba(56,189,248,.12),transparent 45%),var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px;}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:36px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:19px;}
+.brand img{width:36px;height:36px;border-radius:10px;border:1px solid rgba(168,85,247,.45);}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600;}
+.nav-links a{color:var(--muted);text-decoration:none;}
+.nav-links a:hover{color:#fff;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.45);color:#d8b4fe;font-size:12px;font-weight:800;margin-bottom:14px;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1.12;font-weight:800;margin-bottom:14px;}
+h1 span{background:linear-gradient(135deg,#c084fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.lead{font-size:16.5px;color:#cbd5e1;max-width:780px;margin-bottom:24px;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;transition:transform .18s ease;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(135deg,#a855f7,#38bdf8);color:#020617;box-shadow:0 10px 28px rgba(168,85,247,.35);}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:36px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;}
+.card h3{font-size:15px;font-weight:800;margin-bottom:6px;color:#fff;}
+.card p{font-size:13.5px;color:var(--muted);}
+section{margin-bottom:36px;}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:12px;}
+pre{background:#020617;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#e2e8f0;line-height:1.55;}
+.trilogy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px;}
+.trilogy a{text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;transition:border-color .18s ease;}
+.trilogy a:hover{border-color:#38bdf8;}
+.trilogy h4{font-size:15px;font-weight:800;margin-bottom:4px;color:#fff;}
+.trilogy p{font-size:13px;color:var(--muted);}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);}
+footer a{color:#c084fc;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html">
+      <img src="assets/icon_woocommerce_spy.jpg" alt="WooCommerce Spy Icon">
+      <span>DuarteLabs · WooCommerce Spy</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">All 8 Apify Actors</a>
+      <a href="vtex-scraper.html">VTEX Spy</a>
+      <a href="n8n-templates.html">Free n8n Templates</a>
+      <a href="https://apify.com/duartelabs/woocommerce-universal-price-stock-spy" target="_blank" rel="noopener noreferrer">Open on Apify Store →</a>
+    </div>
+  </nav>
+
+  <div class="pill">🛍️ LIVE ON APIFY STORE · PAY-PER-EVENT ($0.0015 / SKU)</div>
+  <h1><span>WooCommerce Universal Store</span> Price, Stock &amp; Competitor Spy</h1>
+  <p class="lead">Extract live product prices, compare-at discounts (<code>% OFF</code>), stock availability, low-stock remaining counts, SKUs, customer ratings, reviews, attributes &amp; variations from <strong>any WooCommerce storefront worldwide</strong> — directly via fast Store JSON API with zero headless browser or proxy overhead.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://apify.com/duartelabs/woocommerce-universal-price-stock-spy" target="_blank" rel="noopener noreferrer">Try Free on Apify Store →</a>
+    <a class="btn btn-ghost" href="n8n-templates.html">Download Free n8n Template (.json)</a>
+    <a class="btn btn-ghost" href="index.html">Explore All 8 Actors</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Native Store API Speed</h3>
+      <p>Queries <code>/wp-json/wc/store/v1/products</code> directly — 10x faster and cheaper than Puppeteer/Playwright scrapers, with automatic minor-unit decimal conversion.</p>
+    </div>
+    <div class="card">
+      <h3>🏷️ Exact % OFF &amp; Pricing</h3>
+      <p>Extracts <code>price</code>, <code>regularPrice</code>, <code>salePrice</code>, <code>minPrice</code>/<code>maxPrice</code>, currency symbol &amp; computed <code>discountPct</code>.</p>
+    </div>
+    <div class="card">
+      <h3>📦 Stock &amp; Scarcity Signals</h3>
+      <p>Tracks <code>inStock</code>, <code>isOnBackorder</code>, <code>stockStatus</code>, and exact <code>lowStockRemaining</code> counts whenever exposed by the store.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 Ready for n8n, Clay &amp; MCP</h3>
+      <p>Includes a clean Apify Dataset Overview table, 1-click n8n price-drop workflow, Python/Node SDK presets, and native Claude/Cursor MCP support.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Verified Live Output Sample (Nalgene.com)</h2>
+<pre>{
+  "store": "www.nalgene.com",
+  "productId": 929986,
+  "sku": "32OZWMMCB2-0",
+  "name": "32oz Wide Mouth Mythical Creatures Bottle",
+  "productType": "variable",
+  "price": 18.99,
+  "regularPrice": 18.99,
+  "discountPct": 0.0,
+  "onSale": false,
+  "currency": "USD",
+  "inStock": true,
+  "lowStockRemaining": null,
+  "averageRating": 0.0,
+  "reviewCount": 0,
+  "primaryCategory": "Water Bottles",
+  "productUrl": "https://nalgene.com/product/32oz-wide-mouth-mythical-creatures-2-0/"
+}</pre>
+  </section>
+
+  <section>
+    <h2>1-Line API Call (cURL / n8n / Make / Clay)</h2>
+<pre>curl -X POST "https://api.apify.com/v2/acts/duartelabs~woocommerce-universal-price-stock-spy/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "storeUrls": ["https://www.nalgene.com", "https://pine64.com", "https://jococups.com"],
+    "maxProductsPerStore": 25,
+    "onlyOnSale": false,
+    "sortBy": "date_desc"
+  }'</pre>
+  </section>
+
+  <section>
+    <h2>The Universal E-Commerce Trilogy by DuarteLabs</h2>
+    <div class="trilogy">
+      <a href="https://apify.com/duartelabs/woocommerce-universal-price-stock-spy" target="_blank" rel="noopener noreferrer">
+        <h4>🛍️ WooCommerce Universal Spy</h4>
+        <p>35%+ of global stores. Live prices, % OFF, stock, ratings &amp; variations via Store API.</p>
+      </a>
+      <a href="https://apify.com/duartelabs/shopify-competitor-price-stock-spy" target="_blank" rel="noopener noreferrer">
+        <h4>⚡ Shopify Competitor Spy v1.2</h4>
+        <p>Full Shopify catalogs, multi-variant prices, collections, stock ratios &amp; best-sellers.</p>
+      </a>
+      <a href="vtex-scraper.html">
+        <h4>🌎 VTEX Enterprise Retail Spy</h4>
+        <p>3,500+ LATAM &amp; global stores (Chedraui, Carrefour, Jumbo, Elektra) with EAN &amp; exact unit stock.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Crafted by <a href="index.html">DuarteLabs</a> · Powered by Apify Cloud</span>
+    <span><a href="n8n-templates.html">Free n8n Workflows →</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "name": "DuarteLabs - Shopify Competitor Discount & Best-Seller Alert Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "shop-sched-1",
+      "name": "Daily Competitor Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/duartelabs~shopify-competitor-price-stock-spy/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\n    {\"url\": \"https://www.allbirds.com\"},\n    {\"url\": \"https://colourpop.com\"}\n  ],\n  \"maxProductsPerStore\": 50,\n  \"onlyOnSale\": true,\n  \"minDiscountPct\": 20,\n  \"reportLanguage\": \"en\"\n}"
+      },
+      "id": "shop-apify-2",
+      "name": "DuarteLabs Shopify Competitor Spy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "tg-msg",
+              "name": "telegramMessage",
+              "value": "={{ 'SHOPIFY DEAL (' + $json.discountPercentage + '% OFF) | ' + $json.storeDomain + ' | ' + $json.title + ' -> $' + $json.price + ' (was $' + $json.compareAtPrice + ') | Stock Ratio: ' + $json.variantStockRatio + ' | ' + $json.productUrl }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "shop-format-3",
+      "name": "Format Telegram / Slack Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Competitor Check": {
+      "main": [[{"node": "DuarteLabs Shopify Competitor Spy", "type": "main", "index": 0}]]
+    },
+    "DuarteLabs Shopify Competitor Spy": {
+      "main": [[{"node": "Format Telegram / Slack Notification", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
