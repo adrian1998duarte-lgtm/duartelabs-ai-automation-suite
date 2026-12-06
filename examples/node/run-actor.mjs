@@ -1,18 +1,22 @@
 // Run one DuarteLabs Actor with apify-client.
-// Usage: node run-actor.mjs <b2b|gmaps|shopify|rag|seo>   (needs APIFY_TOKEN)
+// Usage: node run-actor.mjs <vtex|b2b|gmaps|shopify|rag|seo|sitemap>   (needs APIFY_TOKEN)
 import { ApifyClient } from 'apify-client';
 
 const PRESETS = {
+  vtex: ['duartelabs/vtex-universal-price-stock-spy',
+    { storeUrls: [{ url: 'https://www.chedraui.com.mx' }, { url: 'https://www.tiendasjumbo.co' }], searchQuery: 'cafe', maxProductsPerStore: 10, reportLanguage: 'auto' }],
   b2b: ['duartelabs/b2b-lead-whatsapp-pixel-scraper',
-    { startUrls: [{ url: 'https://apify.com' }], scanContactPages: true, maxPagesPerDomain: 2 }],
+    { startUrls: [{ url: 'https://www.allbirds.com' }], scanContactPages: true, maxContactPagesPerDomain: 2 }],
   gmaps: ['duartelabs/google-maps-business-email-whatsapp-enricher',
-    { businessWebsites: [{ url: 'https://apify.com' }], scanContactPage: true, reportLanguage: 'en' }],
+    { businessWebsites: [{ url: 'https://www.allbirds.com' }], scanContactPage: true, reportLanguage: 'en' }],
   shopify: ['duartelabs/shopify-competitor-price-stock-spy',
-    { storeUrls: [{ url: 'https://hiutdenim.co.uk' }], maxProductsPerStore: 10, reportLanguage: 'en' }],
+    { storeUrls: [{ url: 'https://www.allbirds.com' }], maxProductsPerStore: 10, reportLanguage: 'en' }],
   rag: ['duartelabs/ai-website-to-markdown-rag-chunker',
     { targetUrls: [{ url: 'https://apify.com/about' }], chunkSizeTokens: 500, reportLanguage: 'en' }],
   seo: ['duartelabs/seo-meta-schema-broken-links-auditor',
     { targetUrls: [{ url: 'https://apify.com' }], verifyLinksLimit: 8, reportLanguage: 'en' }],
+  sitemap: ['duartelabs/sitemap-to-llms-txt-markdown-rag-builder',
+    { startUrls: [{ url: 'https://apify.com' }], maxPages: 10 }],
 };
 
 const key = process.argv[2];

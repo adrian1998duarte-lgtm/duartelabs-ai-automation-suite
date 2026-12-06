@@ -1,6 +1,6 @@
 """Run one DuarteLabs Actor with apify-client.
 
-Usage:  python run_actor.py <b2b|gmaps|shopify|rag|seo>
+Usage:  python run_actor.py <vtex|b2b|gmaps|shopify|rag|seo|sitemap>
 Needs the APIFY_TOKEN environment variable.
 """
 import os
@@ -9,16 +9,20 @@ import sys
 from apify_client import ApifyClient
 
 PRESETS = {
+    "vtex": ("duartelabs/vtex-universal-price-stock-spy",
+             {"storeUrls": [{"url": "https://www.chedraui.com.mx"}, {"url": "https://www.tiendasjumbo.co"}], "searchQuery": "cafe", "maxProductsPerStore": 10, "reportLanguage": "auto"}),
     "b2b": ("duartelabs/b2b-lead-whatsapp-pixel-scraper",
-            {"startUrls": [{"url": "https://apify.com"}], "scanContactPages": True, "maxPagesPerDomain": 2}),
+            {"startUrls": [{"url": "https://www.allbirds.com"}], "scanContactPages": True, "maxContactPagesPerDomain": 2}),
     "gmaps": ("duartelabs/google-maps-business-email-whatsapp-enricher",
-              {"businessWebsites": [{"url": "https://apify.com"}], "scanContactPage": True, "reportLanguage": "en"}),
+              {"businessWebsites": [{"url": "https://www.allbirds.com"}], "scanContactPage": True, "reportLanguage": "en"}),
     "shopify": ("duartelabs/shopify-competitor-price-stock-spy",
-                {"storeUrls": [{"url": "https://hiutdenim.co.uk"}], "maxProductsPerStore": 10, "reportLanguage": "en"}),
+                {"storeUrls": [{"url": "https://www.allbirds.com"}], "maxProductsPerStore": 10, "reportLanguage": "en"}),
     "rag": ("duartelabs/ai-website-to-markdown-rag-chunker",
             {"targetUrls": [{"url": "https://apify.com/about"}], "chunkSizeTokens": 500, "reportLanguage": "en"}),
     "seo": ("duartelabs/seo-meta-schema-broken-links-auditor",
             {"targetUrls": [{"url": "https://apify.com"}], "verifyLinksLimit": 8, "reportLanguage": "en"}),
+    "sitemap": ("duartelabs/sitemap-to-llms-txt-markdown-rag-builder",
+                {"startUrls": [{"url": "https://apify.com"}], "maxPages": 10}),
 }
 
 if len(sys.argv) != 2 or sys.argv[1] not in PRESETS:

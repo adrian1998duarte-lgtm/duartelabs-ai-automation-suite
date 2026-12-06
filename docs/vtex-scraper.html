@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTEX Universal Store Price, Stock &amp; EAN Scraper API | Chedraui, Carrefour, Jumbo, Elektra · DuarteLabs</title>
+<meta name="description" content="Extract live prices, exact unit stock (availableQuantity), EAN barcodes, compare-at discounts (% OFF), sellers, and installments from 3,500+ VTEX enterprise retail stores across Mexico, Colombia, Argentina, Chile, Peru, Brazil &amp; US via ultra-fast HTTP JSON API on Apify Store.">
+<meta name="keywords" content="VTEX scraper, VTEX API, Chedraui price scraper, Carrefour Argentina API, Tiendas Jumbo scraper, Elektra MX scraper, LATAM retail price monitoring, EAN barcode matching, Apify Actor, n8n ecommerce workflow">
+<link rel="canonical" href="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/vtex-scraper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VTEX Universal Store Price, Stock &amp; EAN Spy | DuarteLabs on Apify">
+<meta property="og:description" content="Monitor live prices, % OFF discounts, EAN barcodes, and exact unit stock across 3,500+ VTEX retail stores in Mexico, Colombia, Argentina, Chile, Peru &amp; Brazil. $0.0015/SKU.">
+<meta property="og:image" content="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/assets/icon_vtex_spy.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/icon_vtex_spy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "VTEX Universal Store Price, Stock, EAN & Competitor Spy",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloud / Web API (Apify, n8n, Make, Clay, MCP)",
+      "url": "https://apify.com/duartelabs/vtex-universal-price-stock-spy",
+      "author": { "@type": "Organization", "name": "DuarteLabs", "url": "https://apify.com/duartelabs" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.0015",
+        "priceCurrency": "USD",
+        "description": "Pay-per-event pricing: $0.005 actor start + $0.0015 per extracted VTEX SKU."
+      },
+      "description": "Universal HTTP JSON scraper for 3,500+ VTEX enterprise retail stores (Chedraui, Carrefour, Tiendas Jumbo, Elektra, Farmacity, Oechsle). Extracts live prices, list prices, % OFF discounts, exact unit stock (availableQuantity), EAN barcodes, sellers, and installments."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which stores work with VTEX Universal Price & Stock Spy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any enterprise storefront running VTEX Catalog Search API across Mexico, Colombia, Argentina, Chile, Peru, Brazil, US, and Europe — including Chedraui MX, Tiendas Jumbo CO, Carrefour AR, Elektra MX, Farmacity, Oechsle, and thousands of brand stores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it extract exact inventory counts and EAN barcodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each returned JSON record includes exact availableQuantity units, EAN/GTIN barcode for cross-retailer price matching, selling price, listPrice, discountPercentage, sellerName, and maximum installment plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect this VTEX scraper to n8n, Make, Clay, or Claude MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Apify REST API run-sync-get-dataset-items endpoint in n8n, Make, or Clay, or load duartelabs/vtex-universal-price-stock-spy directly via @apify/actors-mcp-server in Claude Desktop and Cursor."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#030712;--card:#0b1222;--border:rgba(16,185,129,.25);--txt:#f8fafc;--muted:#94a3b8;--emerald:#10b981;--cyan:#06b6d4;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:radial-gradient(circle at 20% 0%,rgba(16,185,129,.14),transparent 45%),radial-gradient(circle at 85% 20%,rgba(6,182,212,.12),transparent 45%),var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px;}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:36px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:19px;}
+.brand img{width:36px;height:36px;border-radius:10px;border:1px solid rgba(16,185,129,.4);}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600;}
+.nav-links a{color:var(--muted);text-decoration:none;}
+.nav-links a:hover{color:#fff;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;font-size:12px;font-weight:800;margin-bottom:14px;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1.12;font-weight:800;margin-bottom:14px;}
+h1 span{background:linear-gradient(135deg,#34d399,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.lead{font-size:16.5px;color:#cbd5e1;max-width:780px;margin-bottom:24px;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;transition:transform .18s ease;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#020617;box-shadow:0 10px 28px rgba(16,185,129,.35);}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:36px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;}
+.card h3{font-size:15px;font-weight:800;margin-bottom:6px;color:#fff;}
+.card p{font-size:13.5px;color:var(--muted);}
+section{margin-bottom:36px;}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:12px;}
+pre{background:#020617;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#e2e8f0;line-height:1.55;}
+.stores{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.store-chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#e2e8f0;}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);}
+footer a{color:#34d399;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html">
+      <img src="assets/icon_vtex_spy.jpg" alt="VTEX Spy Icon" onerror="this.src='assets/icon_shopify_spy.jpg'">
+      <span>DuarteLabs · VTEX Spy</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">All 7 Apify Actors</a>
+      <a href="https://apify.com/duartelabs/vtex-universal-price-stock-spy" target="_blank" rel="noopener noreferrer">Open on Apify Store →</a>
+      <a href="https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite" target="_blank" rel="noopener noreferrer">GitHub &amp; n8n Templates</a>
+    </div>
+  </nav>
+
+  <div class="pill">🌎 LIVE ON APIFY STORE · PAY-PER-EVENT ($0.0015 / SKU)</div>
+  <h1><span>VTEX Universal Store</span> Price, Stock, EAN &amp; Competitor Spy</h1>
+  <p class="lead">Extract live prices, list prices, % OFF discounts, <strong>exact unit inventory (<code>availableQuantity</code>)</strong>, <strong>EAN barcodes</strong>, 1P/3P sellers, and installment plans from <strong>3,500+ enterprise VTEX retail stores</strong> across Mexico, Colombia, Argentina, Chile, Peru, Brazil, US &amp; Europe — using pure HTTP JSON with zero headless browser overhead.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://apify.com/duartelabs/vtex-universal-price-stock-spy" target="_blank" rel="noopener noreferrer">🚀 Try Free Demo on Apify Store</a>
+    <a class="btn btn-ghost" href="https://github.com/adrian1998duarte-lgtm/duartelabs-ai-automation-suite/blob/main/n8n/n8n_vtex_competitor_price_alert_workflow.json" target="_blank" rel="noopener noreferrer">⚡ Download n8n Workflow JSON</a>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>📦 Exact Unit Stock</h3><p>Reads VTEX <code>availableQuantity</code> directly per SKU so you spot stock-outs and fast-moving products before competitors restock.</p></div>
+    <div class="card"><h3>🔢 Cross-Store EAN Matching</h3><p>Extracts official EAN/GTIN barcodes to compare the exact same SKU across Chedraui, Jumbo, Carrefour, Elektra, and more.</p></div>
+    <div class="card"><h3>💵 Live Discounts &amp; Installments</h3><p>Calculates <code>discountPercentage</code>, flags <code>isOnSale</code>, and captures seller names plus max monthly installments.</p></div>
+    <div class="card"><h3>🤖 Ready for n8n, Clay &amp; MCP</h3><p>Connect in 1 click to n8n, Make.com, Clay HTTP API, Python, Node.js, or Claude Desktop / Cursor MCP agents.</p></div>
+  </div>
+
+  <section>
+    <h2>🏪 Verified Enterprise VTEX Stores</h2>
+    <div class="stores">
+      <span class="store-chip">🇲🇽 Chedraui MX</span>
+      <span class="store-chip">🇲🇽 Elektra MX</span>
+      <span class="store-chip">🇨🇴 Tiendas Jumbo CO</span>
+      <span class="store-chip">🇦🇷 Carrefour AR</span>
+      <span class="store-chip">🇦🇷 Farmacity</span>
+      <span class="store-chip">🇵🇪 Oechsle / PlazaVea</span>
+      <span class="store-chip">🇧🇷 Brazil VTEX Retailers</span>
+      <span class="store-chip">🌎 3,500+ VTEX IO Stores</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 Live Sample JSON Output (Tiendas Jumbo Colombia)</h2>
+    <pre>{
+  "storeDomain": "tiendasjumbo.co",
+  "productId": "148920",
+  "skuId": "148920",
+  "ean": "7701362015956",
+  "title": "Café Juan Valdez Colina Molido 454gr",
+  "brand": "JUAN VALDEZ",
+  "price": 32712,
+  "listPrice": 40890,
+  "isOnSale": true,
+  "discountPercentage": 20.0,
+  "inStock": true,
+  "availableQuantity": 775,
+  "pricingInsight": "🏷️ Descuento activo del 20.0% (775 uds en stock a $32,712.00)."
+}</pre>
+  </section>
+
+  <section>
+    <h2>⚡ Quick Start (cURL / n8n / Clay HTTP API)</h2>
+    <pre>curl -X POST "https://api.apify.com/v2/acts/duartelabs~vtex-universal-price-stock-spy/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "storeUrls": [
+      {"url": "https://www.chedraui.com.mx"},
+      {"url": "https://www.tiendasjumbo.co"},
+      {"url": "https://www.carrefour.com.ar"}
+    ],
+    "searchQuery": "cafe",
+    "sortOrder": "OrderByBestDiscountDESC",
+    "maxProductsPerStore": 30,
+    "onlyInStock": true
+  }'</pre>
+  </section>
+
+  <footer>
+    <div>© 2026 DuarteLabs · Cristian Duarte.</div>
+    <div><a href="https://apify.com/duartelabs" target="_blank" rel="noopener noreferrer">All 7 DuarteLabs Actors on Apify Store →</a></div>
+  </footer>
+</div>
+</body>
+</html>
