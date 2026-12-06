@@ -1,0 +1,75 @@
+{
+  "name": "DuarteLabs - ATS B2B Hiring Signals to Sales Outreach Pipeline (Greenhouse, Lever, Ashby)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "ats-sched-1",
+      "name": "Daily Hiring Signals Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/duartelabs~ats-universal-jobs-hiring-spy/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\n    \"https://boards.greenhouse.io/stripe\",\n    \"https://jobs.lever.co/palantir\",\n    \"https://jobs.ashbyhq.com/linear\",\n    \"openai\"\n  ],\n  \"maxJobsPerCompany\": 20,\n  \"buyingSignalFilter\": \"AI & Data\",\n  \"includeDescription\": true\n}"
+      },
+      "id": "ats-apify-2",
+      "name": "DuarteLabs ATS Hiring Signals Spy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "signal-msg",
+              "name": "buyingSignalAlert",
+              "value": "={{ '[BUYING SIGNAL: ' + $json.buyingSignal + '] ' + $json.company + ' (' + $json.atsPlatform + ') is hiring ' + $json.title + ' (' + $json.seniority + ') in ' + $json.location + ($json.compensationSummary ? ' | ' + $json.compensationSummary : '') + ' -> ' + $json.jobUrl }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "ats-format-3",
+      "name": "Format Slack / Clay / CRM Signal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Hiring Signals Trigger": {
+      "main": [[{"node": "DuarteLabs ATS Hiring Signals Spy", "type": "main", "index": 0}]]
+    },
+    "DuarteLabs ATS Hiring Signals Spy": {
+      "main": [[{"node": "Format Slack / Clay / CRM Signal", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

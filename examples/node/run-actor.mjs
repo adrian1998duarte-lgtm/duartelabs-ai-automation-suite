@@ -1,8 +1,10 @@
 // Run one DuarteLabs Actor with apify-client.
-// Usage: node run-actor.mjs <woocommerce|vtex|b2b|gmaps|shopify|rag|seo|sitemap>   (needs APIFY_TOKEN)
+// Usage: node run-actor.mjs <ats|woocommerce|vtex|b2b|gmaps|shopify|rag|seo|sitemap>   (needs APIFY_TOKEN)
 import { ApifyClient } from 'apify-client';
 
 const PRESETS = {
+  ats: ['duartelabs/ats-universal-jobs-hiring-spy',
+    { targets: ['https://boards.greenhouse.io/stripe', 'https://jobs.lever.co/palantir', 'https://jobs.ashbyhq.com/linear'], maxJobsPerCompany: 10 }],
   woocommerce: ['duartelabs/woocommerce-universal-price-stock-spy',
     { storeUrls: ['https://www.nalgene.com', 'https://pine64.com'], maxProductsPerStore: 10, sortBy: 'date_desc' }],
   vtex: ['duartelabs/vtex-universal-price-stock-spy',

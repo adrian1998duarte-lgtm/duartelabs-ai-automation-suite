@@ -1,6 +1,6 @@
 """Run one DuarteLabs Actor with apify-client.
 
-Usage:  python run_actor.py <woocommerce|vtex|b2b|gmaps|shopify|rag|seo|sitemap>
+Usage:  python run_actor.py <ats|woocommerce|vtex|b2b|gmaps|shopify|rag|seo|sitemap>
 Needs the APIFY_TOKEN environment variable.
 """
 import os
@@ -9,6 +9,8 @@ import sys
 from apify_client import ApifyClient
 
 PRESETS = {
+    "ats": ("duartelabs/ats-universal-jobs-hiring-spy",
+            {"targets": ["https://boards.greenhouse.io/stripe", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/linear"], "maxJobsPerCompany": 10}),
     "woocommerce": ("duartelabs/woocommerce-universal-price-stock-spy",
                     {"storeUrls": ["https://www.nalgene.com", "https://pine64.com"], "maxProductsPerStore": 10, "sortBy": "date_desc"}),
     "vtex": ("duartelabs/vtex-universal-price-stock-spy",

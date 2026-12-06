@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Universal Jobs &amp; B2B Hiring Signals Scraper API (Greenhouse, Lever, Ashby) | DuarteLabs</title>
+<meta name="description" content="Extract live job openings, salary ranges, remote flags, seniority &amp; B2B hiring intent signals (AI, Engineering, Sales/GTM, Executive) from Greenhouse, Lever &amp; Ashby career boards via fast JSON API on Apify Store.">
+<meta name="keywords" content="Greenhouse job scraper, Lever API scraper, Ashby job board scraper, ATS jobs API, B2B hiring signals Clay, n8n recruiting automation, Apify Actor">
+<link rel="canonical" href="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/ats-jobs-scraper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATS Universal Jobs &amp; Hiring Signals Spy (Greenhouse, Lever, Ashby) | DuarteLabs">
+<meta property="og:description" content="Scrape live jobs, salary ranges &amp; B2B buying signals across Greenhouse, Lever &amp; Ashby with automatic ATS detection from bare company slugs. $0.0015/job.">
+<meta property="og:image" content="https://adrian1998duarte-lgtm.github.io/duartelabs-ai-automation-suite/assets/icon_ats_jobs_spy.jpg">
+<link rel="icon" type="image/jpeg" href="assets/icon_ats_jobs_spy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ATS Universal Jobs & B2B Hiring Signals Spy (Greenhouse, Lever, Ashby)",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloud / Web API (Apify, n8n, Make, Clay, MCP)",
+      "url": "https://apify.com/duartelabs/ats-universal-jobs-hiring-spy",
+      "author": { "@type": "Organization", "name": "DuarteLabs", "url": "https://apify.com/duartelabs" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.0015",
+        "priceCurrency": "USD",
+        "description": "Pay-per-event pricing: $0.005 actor start + $0.0015 per extracted ATS job posting."
+      },
+      "description": "Universal HTTP JSON scraper for Greenhouse, Lever, and Ashby ATS job boards. Auto-detects the ATS platform from bare company slugs and classifies every job by B2B buying signal, seniority, remote eligibility, and compensation."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which ATS platforms does ATS Universal Jobs Spy support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It natively queries Greenhouse (boards-api.greenhouse.io), Lever US & EU (api.lever.co), and Ashby (api.ashbyhq.com) via fast public JSON APIs with zero browser overhead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know which ATS a target company uses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Simply pass a bare company slug like 'stripe', 'palantir', 'linear', or 'openai' and the Actor probes all 3 ATS platforms concurrently and auto-detects the live board."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#030712;--card:#0b1222;--border:rgba(245,158,11,.28);--txt:#f8fafc;--muted:#94a3b8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:radial-gradient(circle at 20% 0%,rgba(245,158,11,.15),transparent 45%),radial-gradient(circle at 85% 20%,rgba(56,189,248,.12),transparent 45%),var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px;}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:36px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:19px;}
+.brand img{width:36px;height:36px;border-radius:10px;border:1px solid rgba(245,158,11,.45);}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600;}
+.nav-links a{color:var(--muted);text-decoration:none;}
+.nav-links a:hover{color:#fff;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#fcd34d;font-size:12px;font-weight:800;margin-bottom:14px;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1.12;font-weight:800;margin-bottom:14px;}
+h1 span{background:linear-gradient(135deg,#fbbf24,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.lead{font-size:16.5px;color:#cbd5e1;max-width:780px;margin-bottom:24px;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;transition:transform .18s ease;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(135deg,#f59e0b,#38bdf8);color:#020617;box-shadow:0 10px 28px rgba(245,158,11,.32);}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:36px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;}
+.card h3{font-size:15px;font-weight:800;margin-bottom:6px;color:#fff;}
+.card p{font-size:13.5px;color:var(--muted);}
+section{margin-bottom:36px;}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:12px;}
+pre{background:#020617;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#e2e8f0;line-height:1.55;}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);}
+footer a{color:#fbbf24;text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html">
+      <img src="assets/icon_ats_jobs_spy.jpg" alt="ATS Jobs Spy Icon">
+      <span>DuarteLabs · ATS Hiring Spy</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">All 9 Apify Actors</a>
+      <a href="n8n-templates.html">Free n8n Templates</a>
+      <a href="https://apify.com/duartelabs/ats-universal-jobs-hiring-spy" target="_blank" rel="noopener noreferrer">Open on Apify Store →</a>
+    </div>
+  </nav>
+
+  <div class="pill">🎯 LIVE ON APIFY STORE · B2B HIRING SIGNALS ($0.0015 / JOB)</div>
+  <h1><span>ATS Universal Jobs &amp; Hiring Signals Spy</span> (Greenhouse, Lever &amp; Ashby)</h1>
+  <p class="lead">Turn live hiring velocity into high-intent <strong>B2B buying signals</strong>. Extract real-time job postings, compensation ranges, remote flags, seniority levels, and hiring categories (<code>AI &amp; Data</code>, <code>Sales &amp; GTM</code>, <code>Engineering</code>, <code>Executive</code>) across <strong>Greenhouse, Lever &amp; Ashby</strong> with automatic ATS detection.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://apify.com/duartelabs/ats-universal-jobs-hiring-spy" target="_blank" rel="noopener noreferrer">Try Free on Apify Store →</a>
+    <a class="btn btn-ghost" href="n8n-templates.html">Download Free n8n Template (.json)</a>
+    <a class="btn btn-ghost" href="index.html">Explore All 9 Actors</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🔎 3 ATS Engines Auto-Detected</h3>
+      <p>Pass full URLs or bare company slugs (<code>stripe</code>, <code>openai</code>, <code>palantir</code>, <code>linear</code>) — probes Greenhouse, Lever &amp; Ashby concurrently.</p>
+    </div>
+    <div class="card">
+      <h3>📈 B2B Buying Signal Tags</h3>
+      <p>Auto-classifies openings into <code>AI &amp; Data</code>, <code>Sales &amp; GTM</code>, <code>Engineering</code>, <code>Executive</code>, plus exact <code>seniority</code>.</p>
+    </div>
+    <div class="card">
+      <h3>💰 Salary &amp; Remote Detection</h3>
+      <p>Pulls native Ashby compensation summaries plus regex salary extraction and remote eligibility flags.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Built for Clay, n8n &amp; MCP</h3>
+      <p>Pair with DuarteLabs B2B Lead &amp; WhatsApp Enricher to automate end-to-end signal-based outbound outreach.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>1-Line API Call (Clay / n8n / cURL)</h2>
+<pre>curl -X POST "https://api.apify.com/v2/acts/duartelabs~ats-universal-jobs-hiring-spy/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "targets": ["https://boards.greenhouse.io/stripe", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/linear", "openai"],
+    "maxJobsPerCompany": 15,
+    "buyingSignalFilter": "AI & Data"
+  }'</pre>
+  </section>
+
+  <footer>
+    <span>Crafted by <a href="index.html">DuarteLabs</a> · 9 Monetized Actors on Apify Store</span>
+    <span><a href="n8n-templates.html">Free n8n Workflows →</a></span>
+  </footer>
+</div>
+</body>
+</html>
