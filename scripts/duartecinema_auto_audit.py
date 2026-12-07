@@ -123,14 +123,15 @@ def main():
     except Exception as e:
         issues.append(f'MANIFEST_INVALID_JSON: {e}')
 
-    # 7. Live network checks: TMDB API, 5 Embed Servers, 4 Radio Lofi streams
+    # 7. Live network checks: TMDB API, Active Embed Servers, 4 Radio Lofi streams
     probes = [
         ('TMDB API', f'https://api.themoviedb.org/3/movie/693134?api_key={TMDB_KEY}&language=es-MX', 100),
         ('PlayLatin (Movie)', 'https://playlatinsrc.co/embed/movie/tt15239678', 1000),
         ('Embed69 (Series)', 'https://embed69.org/f/tt38201910-1x04/', 1000),
         ('VidLink Pro 4K', 'https://vidlink.pro/movie/693134?sub_lang=es', 500),
-        ('VidSrc PM', 'https://vidsrc.pm/embed/movie/693134?ds_lang=es', 500),
-        ('VidSrc ME (Sub S4)', 'https://vidsrc.me/embed/movie?tmdb=693134', 500),
+        ('VidSrc ME (HD)', 'https://vidsrc.me/embed/movie?tmdb=693134&ds_lang=es', 500),
+        ('VidFast Pro 4K', 'https://vidfast.pro/movie/693134?theme=f43f5e', 500),
+        ('VidSrc SU (Sub S4)', 'https://vidsrc.su/embed/movie/693134', 500),
     ]
     for idx, rurl in enumerate(re.findall(r"streamUrl:\s*'([^']+)'", js), 1):
         probes.append((f'Radio Lofi #{idx}', rurl, 64))

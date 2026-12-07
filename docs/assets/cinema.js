@@ -1282,15 +1282,15 @@ function updateServerButtonLabels(){
   var isKdrama = currentItem && (currentItem.isKdorama || currentItem.originalLanguage === 'ko' || (currentItem.genres && currentItem.genres.indexOf('kdoramas') !== -1) || (currentItem.originCountry && currentItem.originCountry.indexOf('KR') !== -1));
 
   if(activeLang === 'subtitulado'){
-    if(b1) b1.innerHTML = isKdrama ? '⚡ Servidor 1 (VidSrc PM · Coreano Sub ES)' : '⚡ Servidor 1 (VidLink Pro 4K · Sub ES)';
-    if(b2) b2.innerHTML = isKdrama ? '🚀 Servidor 2 (VidLink Pro 4K · Sub ES)' : '🚀 Servidor 2 (VidSrc PM · Sub ES)';
+    if(b1) b1.innerHTML = isKdrama ? '⚡ Servidor 1 (VidSrc ME · Coreano Sub ES)' : '⚡ Servidor 1 (VidLink Pro 4K · Sub ES)';
+    if(b2) b2.innerHTML = isKdrama ? '🚀 Servidor 2 (VidLink Pro 4K · Sub ES)' : '🚀 Servidor 2 (VidSrc ME · Sub ES)';
     if(b3) b3.innerHTML = '🛡️ Servidor 3 (VidFast Pro 4K · Sub ES)';
-    if(b4) b4.innerHTML = isKdrama ? '🌐 Servidor 4 (Smashy Multi-Host)' : '🌐 Servidor 4 (VidSrc Global Sub)';
+    if(b4) b4.innerHTML = isKdrama ? '🌐 Servidor 4 (Smashy Multi-Host)' : '🌐 Servidor 4 (VidSrc SU · Global Sub)';
   } else if(activeLang === 'castellano'){
     if(b1) b1.innerHTML = '🇪🇸 Servidor 1 (PlayLatin · Español)';
     if(b2) b2.innerHTML = '🔥 Servidor 2 (Embed69 · Español)';
     if(b3) b3.innerHTML = '⚡ Servidor 3 (VidLink Pro 4K)';
-    if(b4) b4.innerHTML = '🚀 Servidor 4 (VidSrc PM HD)';
+    if(b4) b4.innerHTML = '🚀 Servidor 4 (VidSrc ME HD)';
   } else {
     // Unified Español Latino mode: Latino-first + 4K/HD English Sub ES automatic fallback
     var isTvItem = currentItem && currentItem.type === 'tv';
@@ -1301,7 +1301,7 @@ function updateServerButtonLabels(){
       ? '⭐ Servidor 2 (Embed69 · Doblaje Latino)'
       : (isTvItem ? '⭐ Servidor 2 (Embed69 · Mejor Series Latino)' : '🔥 Servidor 2 (Embed69 · Español Latino)');
     if(b3) b3.innerHTML = '⚡ Servidor 3 (VidLink Pro 4K · Sub ES)';
-    if(b4) b4.innerHTML = isKdrama ? '🚀 Servidor 4 (VidSrc PM · Coreano Sub ES)' : '🚀 Servidor 4 (VidSrc PM · HD Sub ES)';
+    if(b4) b4.innerHTML = isKdrama ? '🚀 Servidor 4 (VidSrc ME · Coreano Sub ES)' : '🚀 Servidor 4 (VidSrc ME · HD Sub ES)';
   }
 }
 
@@ -1336,7 +1336,7 @@ function saveTitlePreferredServer(item, serverNum){
 
 // Empirically verified winning Español Latino server map for featured catalog titles
 // Namespaced by media type (movie_<tmdbId> / tv_<tmdbId>) to avoid TMDB movie/TV ID collisions
-// (1 = PlayLatin Latino, 2 = Embed69 Doblaje Latino, 3 = VidLink Pro 4K Sub ES, 4 = VidSrc PM Sub ES)
+// (1 = PlayLatin Latino, 2 = Embed69 Doblaje Latino, 3 = VidLink Pro 4K Sub ES, 4 = VidSrc ME Sub ES)
 var VERIFIED_BEST_SERVERS = {
   'movie_533535': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_693134': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
@@ -1379,7 +1379,7 @@ function chooseOptimalServerFromIntel(item, intel){
   if(activeLang === 'subtitulado'){
     return {
       server: 1,
-      reason: isKdrama ? '🤖 Auto: VidSrc PM (Coreano + Sub Español)' : '🤖 Auto: VidLink Pro 4K (Inglés + Sub Español)'
+      reason: isKdrama ? '🤖 Auto: VidSrc ME (Coreano + Sub Español)' : '🤖 Auto: VidLink Pro 4K (Inglés + Sub Español)'
     };
   }
 
@@ -1407,7 +1407,7 @@ function chooseOptimalServerFromIntel(item, intel){
   if(!imdbId){
     return {
       server: isKdrama ? 4 : 3,
-      reason: isKdrama ? '🤖 Auto: VidSrc PM (Sin doblaje · Sub Español)' : '🤖 Auto: VidLink Pro 4K (Solo Inglés · Sub Español)'
+      reason: isKdrama ? '🤖 Auto: VidSrc ME (Sin doblaje · Sub Español)' : '🤖 Auto: VidLink Pro 4K (Solo Inglés · Sub Español)'
     };
   }
 
@@ -1421,7 +1421,7 @@ function chooseOptimalServerFromIntel(item, intel){
     }
     return {
       server: 4,
-      reason: '🤖 Auto: VidSrc PM (Dorama solo en coreano · Sub Español)'
+      reason: '🤖 Auto: VidSrc ME (Dorama solo en coreano · Sub Español)'
     };
   }
 
@@ -1601,12 +1601,12 @@ function loadVideoSource(){
   if(activeLang === 'subtitulado'){
     if(activeServer === 1){
       url = isKdrama
-        ? (isTv ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es' : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es')
+        ? (isTv ? 'https://vidsrc.me/embed/tv?tmdb=' + tmdbId + '&season=' + currentSeason + '&episode=' + currentEpisode + '&ds_lang=es' : 'https://vidsrc.me/embed/movie?tmdb=' + tmdbId + '&ds_lang=es')
         : (isTv ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam);
     } else if(activeServer === 2){
       url = isKdrama
         ? (isTv ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam)
-        : (isTv ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es' : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es');
+        : (isTv ? 'https://vidsrc.me/embed/tv?tmdb=' + tmdbId + '&season=' + currentSeason + '&episode=' + currentEpisode + '&ds_lang=es' : 'https://vidsrc.me/embed/movie?tmdb=' + tmdbId + '&ds_lang=es');
     } else if(activeServer === 3){
       url = isTv
         ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e' + startAtParam
@@ -1614,7 +1614,7 @@ function loadVideoSource(){
     } else {
       url = isKdrama
         ? (isTv ? 'https://player.smashystream.com/tv/' + tmdbId + '?s=' + currentSeason + '&e=' + currentEpisode : 'https://player.smashystream.com/movie/' + tmdbId)
-        : (isTv ? 'https://vidsrc.me/embed/tv?tmdb=' + tmdbId + '&season=' + currentSeason + '&episode=' + currentEpisode : 'https://vidsrc.me/embed/movie?tmdb=' + tmdbId);
+        : (isTv ? 'https://vidsrc.su/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode : 'https://vidsrc.su/embed/movie/' + tmdbId);
     }
   } else {
     // Unified Español Latino / Castellano server rack
@@ -1640,10 +1640,10 @@ function loadVideoSource(){
         ? 'https://vidlink.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam
         : 'https://vidlink.pro/movie/' + tmdbId + '?primaryColor=f43f5e&secondaryColor=06b6d4&autoplay=false' + subLangParam + startAtParam;
     } else {
-      // Servidor 4: VidSrc PM (HD Global / Coreano + Sub Español)
+      // Servidor 4: VidSrc ME (HD Global / Coreano + Sub Español)
       url = isTv
-        ? 'https://vidsrc.pm/embed/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?ds_lang=es'
-        : 'https://vidsrc.pm/embed/movie/' + tmdbId + '?ds_lang=es';
+        ? 'https://vidsrc.me/embed/tv?tmdb=' + tmdbId + '&season=' + currentSeason + '&episode=' + currentEpisode + '&ds_lang=es'
+        : 'https://vidsrc.me/embed/movie?tmdb=' + tmdbId + '&ds_lang=es';
     }
   }
 
@@ -2662,7 +2662,7 @@ function fetchLiveTmdbSearch(q){
 // COMPATIBLE PLAYBACK & OPTIONAL STRICT SANDBOX ENGINE
 // ==========================================
 // Default false (Compatible Mode): allows Embed69 (vidhide/voe/streamwish), VidLink Pro 4K,
-// and VidSrc PM to play cleanly without triggering "Disable Sandbox" errors.
+// and VidSrc ME to play cleanly without triggering "Disable Sandbox" errors.
 // Page-level window.open guardian in <head> still blocks unwanted page redirects.
 var isAdShieldActive = false;
 
@@ -5307,10 +5307,12 @@ function isTrustedPlayerOrigin(originStr){
     var host = new URL(originStr).hostname.toLowerCase();
     return host === 'vidlink.pro' || host.endsWith('.vidlink.pro') ||
            host === 'vidfast.pro' || host.endsWith('.vidfast.pro') ||
-           host === 'vidsrc.pm' || host.endsWith('.vidsrc.pm') ||
+           host === 'vidfast.vc' || host.endsWith('.vidfast.vc') ||
+           host === 'vidsrc.me' || host.endsWith('.vidsrc.me') ||
+           host === 'vidsrc.sh' || host.endsWith('.vidsrc.sh') ||
+           host === 'vidsrc.su' || host.endsWith('.vidsrc.su') ||
            host === 'vidsrc.to' || host.endsWith('.vidsrc.to') ||
            host === 'vidsrc.cc' || host.endsWith('.vidsrc.cc') ||
-           host === 'vidsrc.me' || host.endsWith('.vidsrc.me') ||
            host === 'playlatinsrc.co' || host.endsWith('.playlatinsrc.co') ||
            host === 'embed69.org' || host.endsWith('.embed69.org') ||
            host === 'smashystream.com' || host.endsWith('.smashystream.com');
@@ -5387,7 +5389,7 @@ function initNetflixContinuity(){
 }
 
 // ==========================================
-// SELF-HEALING RUNTIME GUARDIAN (v4.1.0)
+// SELF-HEALING RUNTIME GUARDIAN (v4.1.1)
 // Auto-repairs corrupted localStorage, catches runtime exceptions safely,
 // prevents UI freezes, and auto-recovers on iframe load failures.
 // ==========================================
@@ -5516,7 +5518,7 @@ function initCinemaSelfHealer(){
     var logs = [];
     try { logs = JSON.parse(localStorage.getItem('duartecinema_health_log') || '[]'); } catch(e){}
     return {
-      version: '4.1.0',
+      version: '4.1.1',
       errorsThisSession: _selfHealErrorCount,
       theaterOpen: isTheaterOpen,
       activeServer: activeServer,
