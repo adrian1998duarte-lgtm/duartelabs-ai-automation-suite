@@ -2881,7 +2881,7 @@ var radioChannels = {
   lofi: { name: 'Canal: Lofi Hip Hop Study & Code Beats', streamUrl: 'https://play.streamafrica.net/lofiradio' },
   synthwave: { name: 'Canal: Cyberpunk Synthwave & Retrowave', streamUrl: 'https://stream.nightride.fm/nightride.mp3' },
   ambient: { name: 'Canal: Deep Space Chill & Ambient', streamUrl: 'https://stream.nightride.fm/chillsynth.mp3' },
-  chiptune: { name: 'Canal: Retro Vaporwave & Arcade Beats', streamUrl: 'https://radio.plaza.one/mp3' }
+  chiptune: { name: 'Canal: Retro Vaporwave & Arcade Beats', streamUrl: 'https://stream.nightride.fm/datawave.mp3' }
 };
 var currentRadioKey = 'lofi';
 var isRadioPlaying = false;
