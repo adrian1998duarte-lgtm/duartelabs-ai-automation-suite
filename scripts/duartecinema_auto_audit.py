@@ -11,6 +11,7 @@ import re
 import ssl
 import subprocess
 import sys
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,15 +31,21 @@ HEADERS = {
 }
 
 
-def http_probe(label, url, timeout=10, expect_min_len=200):
+def http_probe(label, url, timeout=15, expect_min_len=200, retries=1):
     req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-            body = r.read(8192)
-            ok = (200 <= r.status < 400) and (len(body) >= expect_min_len)
-            return (label, ok, f'HTTP {r.status} ({len(body)}B)')
-    except Exception as e:
-        return (label, False, str(e))
+    read_size = 8192 if expect_min_len >= 200 else max(expect_min_len, 256)
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+                body = r.read(read_size)
+                ok = (200 <= r.status < 400) and (len(body) >= expect_min_len)
+                return (label, ok, f'HTTP {r.status} ({len(body)}B)')
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep(1.5)
+    return (label, False, str(last_err))
 
 
 def main():
@@ -127,7 +134,7 @@ def main():
     probes = [
         ('TMDB API', f'https://api.themoviedb.org/3/movie/693134?api_key={TMDB_KEY}&language=es-MX', 100),
         ('PlayLatin (Movie)', 'https://playlatinsrc.co/embed/movie/tt15239678', 1000),
-        ('Embed69 (Series)', 'https://embed69.org/f/tt38201910-1x04/', 1000),
+        ('PlayLatin (Series)', 'https://playlatinsrc.co/custom/serial/tt38201910/1/4', 1000),
         ('VidLink Pro 4K', 'https://vidlink.pro/movie/693134?sub_lang=es', 500),
         ('VidSrc ME (HD)', 'https://vidsrc.me/embed/movie?tmdb=693134&ds_lang=es', 500),
         ('VidFast Pro 4K', 'https://vidfast.pro/movie/693134?theme=f43f5e', 500),
@@ -137,7 +144,7 @@ def main():
         probes.append((f'Radio Lofi #{idx}', rurl, 64))
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-        futs = [ex.submit(http_probe, lbl, u, 10, min_l) for lbl, u, min_l in probes]
+        futs = [ex.submit(http_probe, lbl, u, 15, min_l) for lbl, u, min_l in probes]
         for fut in futs:
             lbl, ok, info = fut.result()
             status_tag = 'OK' if ok else 'FAIL'

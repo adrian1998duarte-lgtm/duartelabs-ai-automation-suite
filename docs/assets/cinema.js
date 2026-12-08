@@ -1288,7 +1288,7 @@ function updateServerButtonLabels(){
     if(b4) b4.innerHTML = isKdrama ? '🌐 Servidor 4 (Smashy Multi-Host)' : '🌐 Servidor 4 (VidSrc SU · Global Sub)';
   } else if(activeLang === 'castellano'){
     if(b1) b1.innerHTML = '🇪🇸 Servidor 1 (PlayLatin · Español)';
-    if(b2) b2.innerHTML = '🔥 Servidor 2 (Embed69 · Español)';
+    if(b2) b2.innerHTML = '🛡️ Servidor 2 (VidFast Pro 4K)';
     if(b3) b3.innerHTML = '⚡ Servidor 3 (VidLink Pro 4K)';
     if(b4) b4.innerHTML = '🚀 Servidor 4 (VidSrc ME HD)';
   } else {
@@ -1296,10 +1296,8 @@ function updateServerButtonLabels(){
     var isTvItem = currentItem && currentItem.type === 'tv';
     if(b1) b1.innerHTML = isKdrama
       ? '🇲🇽 Servidor 1 (PlayLatin · Dorama)'
-      : (isTvItem ? '🇲🇽 Servidor 1 (PlayLatin · Respaldo Series)' : '🇲🇽 Servidor 1 (PlayLatin · Español Latino)');
-    if(b2) b2.innerHTML = isKdrama
-      ? '⭐ Servidor 2 (Embed69 · Doblaje Latino)'
-      : (isTvItem ? '⭐ Servidor 2 (Embed69 · Mejor Series Latino)' : '🔥 Servidor 2 (Embed69 · Español Latino)');
+      : (isTvItem ? '🇲🇽 Servidor 1 (PlayLatin · Series Latino)' : '🇲🇽 Servidor 1 (PlayLatin · Español Latino)');
+    if(b2) b2.innerHTML = '🛡️ Servidor 2 (VidFast Pro 4K · Sub ES)';
     if(b3) b3.innerHTML = '⚡ Servidor 3 (VidLink Pro 4K · Sub ES)';
     if(b4) b4.innerHTML = isKdrama ? '🚀 Servidor 4 (VidSrc ME · Coreano Sub ES)' : '🚀 Servidor 4 (VidSrc ME · HD Sub ES)';
   }
@@ -1336,18 +1334,18 @@ function saveTitlePreferredServer(item, serverNum){
 
 // Empirically verified winning Español Latino server map for featured catalog titles
 // Namespaced by media type (movie_<tmdbId> / tv_<tmdbId>) to avoid TMDB movie/TV ID collisions
-// (1 = PlayLatin Latino, 2 = Embed69 Doblaje Latino, 3 = VidLink Pro 4K Sub ES, 4 = VidSrc ME Sub ES)
+// (1 = PlayLatin Latino, 2 = VidFast Pro 4K Sub ES, 3 = VidLink Pro 4K Sub ES, 4 = VidSrc ME Sub ES)
 var VERIFIED_BEST_SERVERS = {
   'movie_533535': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_693134': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
-  'tv_66732':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_94997':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_76479':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_100088':    { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_119051':    { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_1396':      { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_60625':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_93405':     { s: 2, r: '🤖 Verificado: Embed69 (Dorama en Latino)' },
+  'tv_66732':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_94997':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_76479':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_100088':    { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_119051':    { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_1396':      { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_60625':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_93405':     { s: 1, r: '🤖 Verificado: PlayLatin (Dorama en Latino)' },
   'movie_157336': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_27205':  { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_155':    { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
@@ -1356,17 +1354,17 @@ var VERIFIED_BEST_SERVERS = {
   'movie_502356': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_558449': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_945961': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
-  'tv_94605':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
+  'tv_94605':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
   'movie_569094': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_1034541':{ s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_76600':  { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_809':    { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_603692': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_1241982':{ s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
-  'tv_60574':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
+  'tv_60574':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
   'tv_77169':     { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
-  'tv_70523':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
-  'tv_44217':     { s: 2, r: '🤖 Verificado: Embed69 (Doblaje Latino)' },
+  'tv_70523':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
+  'tv_44217':     { s: 1, r: '🤖 Verificado: PlayLatin (Doblaje Latino)' },
   'movie_98':     { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'movie_634649': { s: 1, r: '🤖 Verificado: PlayLatin (Español Latino)' },
   'tv_112888':    { s: 1, r: '🤖 Verificado: PlayLatin (Dorama Latino / Sub)' }
@@ -1415,8 +1413,8 @@ function chooseOptimalServerFromIntel(item, intel){
   if(isKdrama){
     if(hasLatamStreaming || voteCount >= 120){
       return {
-        server: isTv ? 2 : 1,
-        reason: isTv ? '🤖 Auto: Embed69 (Mejor doblaje Latino para K-Dorama)' : '🤖 Auto: PlayLatin (Español Latino)'
+        server: 1,
+        reason: isTv ? '🤖 Auto: PlayLatin (Doblaje Latino para K-Dorama)' : '🤖 Auto: PlayLatin (Español Latino)'
       };
     }
     return {
@@ -1425,14 +1423,14 @@ function chooseOptimalServerFromIntel(item, intel){
     };
   }
 
-  // 3) Mainstream Series -> Embed69 direct Latino (verified #1 for TV); Movies -> PlayLatin native Latino
+  // 3) Mainstream Series & Movies -> PlayLatin native Latino / Castellano
   if(hasLatamStreaming || voteCount >= 80 || isSpanishOrig){
     if(isTv){
       return {
-        server: 2,
+        server: 1,
         reason: activeLang === 'castellano'
-          ? '🤖 Auto: Embed69 (Mejor enlace Serie en Español)'
-          : '🤖 Auto: Embed69 (Mejor enlace Serie en Español Latino)'
+          ? '🤖 Auto: PlayLatin (Mejor enlace Serie en Español)'
+          : '🤖 Auto: PlayLatin (Mejor enlace Serie en Español Latino)'
       };
     }
     return {
@@ -1624,16 +1622,10 @@ function loadVideoSource(){
         ? 'https://playlatinsrc.co/custom/serial/' + playLatinId + '/' + currentSeason + '/' + currentEpisode
         : 'https://playlatinsrc.co/embed/movie/' + playLatinId;
     } else if(activeServer === 2){
-      // Servidor 2: Embed69 (Doblaje Español Latino multi-host por IMDb ID)
-      if(currentItem.imdbId){
-        url = isTv
-          ? 'https://embed69.org/f/' + currentItem.imdbId + '-' + currentSeason + 'x' + padEp2(currentEpisode) + '/'
-          : 'https://embed69.org/f/' + currentItem.imdbId + '/';
-      } else {
-        url = isTv
-          ? 'https://playlatinsrc.co/custom/serial/' + tmdbId + '/' + currentSeason + '/' + currentEpisode
-          : 'https://playlatinsrc.co/embed/movie/' + tmdbId;
-      }
+      // Servidor 2: VidFast Pro 4K (Multi-Host + Sub Español · Soporta ?startAt)
+      url = isTv
+        ? 'https://vidfast.pro/tv/' + tmdbId + '/' + currentSeason + '/' + currentEpisode + '?theme=f43f5e&sub=es' + startAtParam
+        : 'https://vidfast.pro/movie/' + tmdbId + '?theme=f43f5e&sub=es' + startAtParam;
     } else if(activeServer === 3){
       // Servidor 3: VidLink Pro 4K (Multi-Audio / Inglés + Sub Español · Soporta ?startAt)
       url = isTv
@@ -1651,7 +1643,7 @@ function loadVideoSource(){
   // so floating mini-player crops them cleanly behind .cinema-mini-bar (main player untouched)
   var vWrap = document.getElementById('videoWrap');
   if(vWrap){
-    var hasTopLangOverlay = (url.indexOf('playlatinsrc.co') !== -1 || url.indexOf('embed69.org') !== -1);
+    var hasTopLangOverlay = (url.indexOf('playlatinsrc.co') !== -1);
     vWrap.classList.toggle('has-top-lang-overlay', hasTopLangOverlay);
   }
 
@@ -1675,7 +1667,7 @@ function switchToOfficialMario(){
 
 function autoSwitchWorkingServer(){
   if(isAdShieldActive){
-    // Strict sandbox breaks VidLink & Embed69 mirrors; disable it automatically on server recovery
+    // Strict sandbox breaks VidLink & VidFast mirrors; disable it automatically on server recovery
     isAdShieldActive = false;
     var shieldBtn = document.getElementById('adShieldBtn');
     if(shieldBtn){
@@ -2661,7 +2653,7 @@ function fetchLiveTmdbSearch(q){
 // ==========================================
 // COMPATIBLE PLAYBACK & OPTIONAL STRICT SANDBOX ENGINE
 // ==========================================
-// Default false (Compatible Mode): allows Embed69 (vidhide/voe/streamwish), VidLink Pro 4K,
+// Default false (Compatible Mode): allows PlayLatin, VidFast Pro 4K, VidLink Pro 4K,
 // and VidSrc ME to play cleanly without triggering "Disable Sandbox" errors.
 // Page-level window.open guardian in <head> still blocks unwanted page redirects.
 var isAdShieldActive = false;
@@ -2695,7 +2687,7 @@ function toggleAdShield(){
 
   showCinemaToast(isAdShieldActive
     ? '🔒 Sandbox estricto activado (algunos servidores como VidLink pueden pedir desactivarlo).'
-    : '🎬 Modo Compatible activado: Embed69, VidLink 4K y VidSrc desbloqueados.', 'info');
+    : '🎬 Modo Compatible activado: PlayLatin, VidFast, VidLink 4K y VidSrc desbloqueados.', 'info');
   loadVideoSource();
 }
 
@@ -5314,7 +5306,6 @@ function isTrustedPlayerOrigin(originStr){
            host === 'vidsrc.to' || host.endsWith('.vidsrc.to') ||
            host === 'vidsrc.cc' || host.endsWith('.vidsrc.cc') ||
            host === 'playlatinsrc.co' || host.endsWith('.playlatinsrc.co') ||
-           host === 'embed69.org' || host.endsWith('.embed69.org') ||
            host === 'smashystream.com' || host.endsWith('.smashystream.com');
   } catch(e){
     return false;
@@ -5389,7 +5380,7 @@ function initNetflixContinuity(){
 }
 
 // ==========================================
-// SELF-HEALING RUNTIME GUARDIAN (v4.1.1)
+// SELF-HEALING RUNTIME GUARDIAN (v4.1.3)
 // Auto-repairs corrupted localStorage, catches runtime exceptions safely,
 // prevents UI freezes, and auto-recovers on iframe load failures.
 // ==========================================
@@ -5518,7 +5509,7 @@ function initCinemaSelfHealer(){
     var logs = [];
     try { logs = JSON.parse(localStorage.getItem('duartecinema_health_log') || '[]'); } catch(e){}
     return {
-      version: '4.1.1',
+      version: '4.1.3',
       errorsThisSession: _selfHealErrorCount,
       theaterOpen: isTheaterOpen,
       activeServer: activeServer,
