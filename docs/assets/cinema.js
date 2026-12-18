@@ -2878,7 +2878,7 @@ document.addEventListener('keydown', function(e){
 // 24/7 LOFI RADIO ENGINE
 // ==========================================
 var radioChannels = {
-  lofi: { name: 'Canal: Lofi Hip Hop Study & Code Beats', streamUrl: 'https://play.streamafrica.net/lofiradio' },
+  lofi: { name: 'Canal: Lofi Hip Hop Study & Code Beats', streamUrl: 'https://streams.fluxfm.de/Chillhop/mp3-128/' },
   synthwave: { name: 'Canal: Cyberpunk Synthwave & Retrowave', streamUrl: 'https://stream.nightride.fm/nightride.mp3' },
   ambient: { name: 'Canal: Deep Space Chill & Ambient', streamUrl: 'https://stream.nightride.fm/chillsynth.mp3' },
   chiptune: { name: 'Canal: Retro Vaporwave & Arcade Beats', streamUrl: 'https://stream.nightride.fm/datawave.mp3' }
